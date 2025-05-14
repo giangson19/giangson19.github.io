@@ -112,8 +112,8 @@ ninja.data = [{
             },},{id: "news-i-ve-officially-started-my-master-s-study-in-data-science-at-nanyang-technological-university",
           title: 'I’ve officially started my Master’s study in Data Science at Nanyang Technological University....',
           description: "",
-          section: "News",},{id: "news-i-ve-just-started-my-internship-at-continental-ntu-corporate-lab-working-under-the-ai-for-software-engineering-team",
-          title: 'I’ve just started my internship at Continental-NTU Corporate Lab, working under the AI...',
+          section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-team",
+          title: 'I am joining Continental-NTU Corporate Lab as an intern in the AI for...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
@@ -172,7 +172,7 @@ ninja.data = [{
         title: 'GitHub',
         section: 'Socials',
         handler: () => {
-          window.open("https://github.com/giangson19# your GitHub user name", "_blank");
+          window.open("https://github.com/giangson19", "_blank");
         },
       },{
         id: 'social-linkedin',
