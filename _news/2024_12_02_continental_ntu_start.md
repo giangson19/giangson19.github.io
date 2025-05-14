@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I've just started my internship at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu), working under the AI for Software Engineering team.
+I am joining [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu) as an intern in the AI for Software Engineering team.

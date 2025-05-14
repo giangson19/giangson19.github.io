@@ -27,8 +27,10 @@ latest_posts:
   limit: 5 # leave blank to include all the blog posts
 ---
 
-Hi, my name is **Son** and I am a MSc Data Science student at [Nanyang Technological University](https://www.ntu.edu.sg/). I am fortunate enough to have been fully sponsored by the [Vingroup Scholarship Program](https://scholarships.vinuni.edu.vn/masters-ph-d-scholarship-program/) for my study at NTU.
+Hi, my name is **Son** and I am a MSc Data Science student at [Nanyang Technological University](https://www.ntu.edu.sg/).
 
-Concurrently, I am also working as a research intern in AI at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). I'm supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://openreview.net/profile?id=~Yon_Shin_Teo1). My ongoing research project involves: vision-language models, image captioning, visual question answering.
+Concurrently, I am working as an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). I'm supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://openreview.net/profile?id=~Yon_Shin_Teo1). My [ongoing research project](./cv/#:~:text=2024.12%2DPRESENT-,Research%20Intern,-Continental%2DNTU%20Corporate) involves large vision-language models for flowchart-to-text generation.
+
+I am honored to receive sponsorship from the [Vingroup Scholarship Program](https://scholarships.vinuni.edu.vn/masters-ph-d-scholarship-program/) for my studies at NTU.
 
 *Email*: *c240066 [at] e.ntu [dot] edu.sg*

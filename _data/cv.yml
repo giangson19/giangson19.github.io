@@ -32,7 +32,12 @@
       year: 2024.12-present
       description:
         - "Supervisors: Assoc. Prof. Shang-wei Lin and Dr. Yon Shin Teo."
-        - "Ongoing: Conducting literature review on vision-language models, focusing on image captioning and flow-chart understanding. Exploring a two-stage pipeline leveraging intermediate text representations to prevent factual inconsistencies in flowchart captions."
+        - title: "Ongoing project: Large vision-language models (LVLMs) for generating natural language captions and code representations (Mermaid) of flowcharts."
+          contents:        
+            - "Reading research papers on start-of-the-art methods in LVLMs and image captioning."
+            - "Running experiments with open-source LVLMs (via Huggingface)."
+            - "Exploring evaluation methods without human-annotated reference data."
+            - "Preparing a Technology Disclosure document on evaluation methodology."
     - title: Research Assistant
       institution: Nanyang Business School
       year: 2024.09-2024.12
@@ -40,7 +45,24 @@
         - "Supervisor: Asst. Prof. Siddharth Natarajan."
         - Collected, preprocessed and managed financial data using Python and Stata.
         - Developed web crawling script to detect e-commerce sites.
-
+- title: Honors and Awards
+  type: time_table
+  contents:
+    - year: 2024
+      items:
+        - Vingroup Graduate Scholarship for Master's study
+    - year: 2020
+      items:
+        - National Economics University Merit Scholarship
+    - year: 2019
+      items:
+        - National Economics University Merit Scholarship
+    - year: 2018
+      items:
+        - National Competition for Gifted Students, 2nd Prize in English
+    - year: 2017
+      items:
+        - National Competition for Gifted Students, 3rd Prize in English
 - title: Industry Experience
   type: time_table
   contents:
@@ -48,20 +70,20 @@
       institution: One Mount Group
       year: 2021.10-2024.05
       description:
-        - title: Business Intelligence
+        - title: Machine Learning
           contents:
-            - Conducted in-depth visual and statistical analyses to uncover trends and patterns in supermarket transactions, real estate purchases, in-app and website behavior, and customer profiles.
-            - Provided data-driven insights into customer segments to inform retention and acquisition strategies.
-            - Designed and developed visualizations (Tableau, Power BI) for centralized dashboard platforms used by C-suite executives and department leads. 
+            - Applied machine learning models (CatBoost, Random Forest) for predicting customer attributes (e.g., income), interests (e.g., vouchers, tickets), and behavior (e.g., real estate purchases).
+            - Conducted exploratory data analysis and feature engineering on large-scale datasets. Performed hyper-parameter tuning (GridSearchCV, RandomSearchCV) to improve model performance.
         - title: Data Engineering
           contents:
             - Designed dimensional models for domain-specific data marts.
             - Developed, optimized, and maintained ELT pipelines (dbt, Airflow) for downstream dashboards and analytical reports.
             - Designed and implemented simple data quality checking system (Python, SQL); significantly reducing manual effort in monitoring housing transactions data.
-        - title: Machine Learning
+        - title: Business Intelligence
           contents:
-            - Applied machine learning models (CatBoost, Random Forest) for predicting customer attributes (e.g., income), interests (e.g., vouchers, tickets), and behavior (e.g., real estate purchases).
-            - Conducted exploratory data analysis and feature engineering on large-scale datasets. Performed hyper-parameter tuning (GridSearchCV, RandomSearchCV) to improve model performance.
+            - Conducted in-depth visual and statistical analyses to uncover trends and patterns in supermarket transactions, real estate purchases, in-app and website behavior, and customer profiles.
+            - Provided data-driven insights into customer segments to inform retention and acquisition strategies.
+            - Designed and developed visualizations (Tableau, Power BI) for centralized dashboard platforms used by C-suite executives and department leads. 
 # - title: Open Source Projects
 #   type: time_table
 #   contents:
@@ -69,12 +91,7 @@
 #       year: 2015-now
 #       description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
 
-- title: Honors and Awards
-  type: time_table
-  contents:
-    - year: 2024
-      items:
-        - Vingroup Science and Technology Scholarship for Master's study
+
 
 # - title: Academic Interests
 #   type: nested_list
