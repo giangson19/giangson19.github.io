@@ -4,8 +4,9 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
-  - giangson19/ai6103_assignment
+  - giangson19/ai6103_regularized_mobilenet
+  - giangson19/ai6103_regularized_transfomer_summarizer
   - giangson19/sd6123_federated_learning
-  - giangson19/DeepLearningLLM  
+  - giangson19/sd6127_academic_collaboration_network
   - giangson19/blog_website
   - giangson19/crawl_hnx
