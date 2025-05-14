@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Renting GPUs to do homework
+title: Renting GPUs to do Deep Learning homework
 date: 2025-05-03
-description: Quick tips on renting GPUs to train ML models.
+description: Quick tips on renting GPUs to train large ML models.
 tags: data-science, machine-learning
 categories: study
 giscus_comments: true
