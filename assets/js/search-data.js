@@ -30,11 +30,11 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-renting-gpus-to-do-homework",
+        },{id: "post-renting-gpus-to-do-deep-learning-homework",
         
-          title: "Renting GPUs to do homework",
+          title: "Renting GPUs to do Deep Learning homework",
         
-        description: "Quick tips on renting GPUs to train ML models.",
+        description: "Quick tips on renting GPUs to train large ML models.",
         section: "Posts",
         handler: () => {
           
