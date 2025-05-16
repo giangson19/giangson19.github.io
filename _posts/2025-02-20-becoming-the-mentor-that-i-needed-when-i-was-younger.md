@@ -1,8 +1,8 @@
 ---
 layout: post
-title: My tutoring experience
+title: Becoming the mentor that I needed when I was younger
 date: 2025-02-20
-description: Looking back at the times when I shared my knowledge
+description: Recounting some of my tutoring experience.
 tags: data-analytics, data-science, machine-learning
 categories: work
 giscus_comments: true

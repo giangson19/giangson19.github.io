@@ -31,6 +31,6 @@ Hi, my name is **Son** and I am a MSc Data Science student at [Nanyang Technolog
 
 Concurrently, I am working as an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). I'm supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://openreview.net/profile?id=~Yon_Shin_Teo1). My [ongoing research project](./cv/#:~:text=2024.12%2DPRESENT-,Research%20Intern,-Continental%2DNTU%20Corporate) involves large vision-language models for flowchart-to-text generation.
 
-Previously, I spent [3 years working as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/) at One Mount Group. Additionally, I had [tutoring experience](./blog/my-tutoring-experience/) in various topics, both as main instructor and as teaching asssistant.
+Previously, I spent [3 years working as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/) at One Mount Group. Additionally, I had [tutoring experience](./blog/becoming-the-mentor-that-i-needed-when-i-was-younger/) in various topics, both as main instructor and as teaching asssistant.
 
 *Email*: *c240066 [at] e.ntu [dot] edu.sg*
