@@ -85,15 +85,15 @@ ninja.data = [{
             window.location.href = "/blog/gentle-introduction-to-linear-regression/";
           
         },
-      },{id: "post-my-tutoring-experience",
+      },{id: "post-becoming-the-mentor-that-i-needed-when-i-was-younger",
         
-          title: "My tutoring experience",
+          title: "Becoming the mentor that I needed when I was younger",
         
-        description: "Looking back at the times when I shared my knowledge",
+        description: "Recounting some of my tutoring experience.",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/my-tutoring-experience/";
+            window.location.href = "/blog/becoming-the-mentor-that-i-needed-when-i-was-younger/";
           
         },
       },{id: "books-the-godfather",
