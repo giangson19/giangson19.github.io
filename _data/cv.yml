@@ -34,10 +34,10 @@
         - "Supervisors: Assoc. Prof. Shang-wei Lin and Dr. Yon Shin Teo."
         - title: "Ongoing project: Large vision-language models (LVLMs) for generating natural language captions and code representations (Mermaid) of flowcharts."
           contents:        
-            - "Reading research papers on start-of-the-art methods in LVLMs and image captioning."
+            - "Reading research papers on start-of-the-art methods in LVLMs and image-to-text tasks."
             - "Running experiments with open-source LVLMs (via Huggingface)."
-            - "Exploring evaluation methods without human-annotated reference data."
-            - "Preparing a Technology Disclosure document on evaluation methodology."
+            - "Exploring automated evaluation methods."
+            - "Preparing a Technology Disclosure document."
     - title: Research Assistant
       institution: Nanyang Business School
       year: 2024.09-2024.12
