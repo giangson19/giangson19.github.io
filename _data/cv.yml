@@ -84,6 +84,26 @@
             - Conducted in-depth visual and statistical analyses to uncover trends and patterns in supermarket transactions, real estate purchases, in-app and website behavior, and customer profiles.
             - Provided data-driven insights into customer segments to inform retention and acquisition strategies.
             - Designed and developed visualizations (Tableau, Power BI) for centralized dashboard platforms used by C-suite executives and department leads. 
+- title: Teaching/Tutoring Experience
+  type: time_table
+  contents:
+    - title: Teaching Assistant (Data Analytics)
+      institution: MindX Technology School
+      year: 2024.09-2024.11
+      description:
+        - "Courses: Introductory SQL, Python, Power BI"
+    - title: Instructor (Data Analytics)
+      institution: One Mount Group
+      year: 2022.12-2024.05
+      description:
+        - "Courses: Introductory SQL, Statistics, Applied Machine Learning, Dimensional Data Modeling"
+    - title: Teaching Assistant (IELTS)
+      institution: IELTS LinhUK English School 
+      year: 2019.03-2019.11
+      description:
+        - "Courses: Speaking, Listening, Reading, Writing"
+
+
 # - title: Open Source Projects
 #   type: time_table
 #   contents:
