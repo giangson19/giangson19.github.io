@@ -24,7 +24,7 @@ announcements:
 latest_posts:
   enabled: true
   scrollable: false # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 5 # leave blank to include all the blog posts
+  limit: # leave blank to include all the blog posts
 ---
 
 Hi, my name is **Son** and I am a MSc Data Science student at [Nanyang Technological University](https://www.ntu.edu.sg/). I am honored to receive sponsorship from the [Vingroup Scholarship Program](https://scholarships.vinuni.edu.vn/masters-ph-d-scholarship-program/) for my studies at NTU.
