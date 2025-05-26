@@ -27,13 +27,13 @@
 - title: Research Experience
   type: time_table
   contents:
-    - title: Research Intern
+    - title: Research Intern (AI)
       institution: Continental-NTU Corporate Lab
       year: 2024.12-present
       description:
         - "Supervisors: Assoc. Prof. Shang-wei Lin and Dr. Yon Shin Teo."
         - "Research interests: Natural Language Processing, Large Language Models And Vision-Language Models."
-    - title: Research Assistant
+    - title: Research Assistant (Data)
       institution: Nanyang Business School
       year: 2024.09-2024.12
       description:
@@ -45,7 +45,7 @@
   contents:
     - year: 2024
       items:
-        - Vingroup Science and Technology Scholarship for Master's Program (full-ride)
+        - Vingroup Graduate Scholarship for NTU Master's Program (full-ride)
     - year: 2020
       items:
         - National Economics University Merit Scholarship (2020 Spring Semester)
@@ -54,10 +54,14 @@
         - National Economics University Merit Scholarship (2019 Spring Semester)
     - year: 2018
       items:
-        - Vietnam National Competition for Gifted Students, 2nd Prize in English
+        - 2nd Prize in English, Vietnam's National Competition for Gifted Students
     - year: 2017
       items:
-        - Vietnam National Competition for Gifted Students, 3rd Prize in English
+        - 3rd Prize in English, Vietnam's National Competition for Gifted Students
+        - Silver Medal in English, Competition for Gifted Students in Coastal Region and Northern Delta (Vietnam)
+    - year: 2016
+      items:
+        - Bronze Medal in English, Competition for Gifted Students in Coastal Region and Northern Delta (Vietnam)
 - title: Industry Experience
   type: time_table
   contents:
