@@ -7,7 +7,7 @@ tags: data-analytics, data-science, machine-learning
 categories: work
 giscus_comments: true
 ---
-In addition to my industry and research experience, I'm done a fair share of knowledge sharing. To be honest, I never saw myself becoming a teacher and I generally refrain from calling myself a teacher/tutor/mentor as much as possible. 
+In addition to my industry and research experience, I've done a fair share of knowledge sharing. To be honest, I never saw myself becoming a teacher and I generally refrain from calling myself a teacher/tutor/mentor as much as possible. 
 
 That being said, there was a certain stage in my career where there was a void of mentor figure, which I found to have tremendously slowed down my growth trajectory. With no other option provided, I decided to fill in that void myself, self-learning that which I had to know and then shared it for others. It is first and foremost for my own good, but incidentally I find this to be a good way of "paying it forward", as well. In this post I'll outline my past tutoring roles.
 
