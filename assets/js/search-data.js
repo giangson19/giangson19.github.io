@@ -112,7 +112,7 @@ ninja.data = [{
             },},{id: "news-i-ve-officially-started-my-master-s-study-in-data-science-at-nanyang-technological-university",
           title: 'I’ve officially started my Master’s study in Data Science at Nanyang Technological University....',
           description: "",
-          section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-team",
+          section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-project",
           title: 'I am joining Continental-NTU Corporate Lab as an intern in the AI for...',
           description: "",
           section: "News",},{id: "projects-project-1",
