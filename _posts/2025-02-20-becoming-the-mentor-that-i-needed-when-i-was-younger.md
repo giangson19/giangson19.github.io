@@ -15,7 +15,7 @@ That being said, there was a certain stage in my career where there was a void o
 
 <p style="text-align: justify;">Between Dec 2022 and May 2024, I was a <strong>Internal Instructor</strong> at <strong>One Mount</strong>. I built a custom curriculum and taught a 5-lesson introductory SQL course for 30+ colleagues from the Marketing and Business Development department in Dec 2022. I gave practical advice on querying large datasets (billions of rows) and analytical methods specific to our business context.</p>
 
-<center><img src = 'https://media.licdn.com/dms/image/v2/D5622AQHiCYDSnAAw3Q/feedshare-shrink_800/feedshare-shrink_800/0/1717167494327?e=1748476800&v=beta&t=kwEyRJsasOTn7NBTStZfkjZhLauHeB_w26-bBSDy6jk' style = 'width:30%;'></center> 
+<center><img src = '/assets/img/posts/mentor/1717167494327.jpeg' style = 'width:30%;'></center> 
 
 <p></p>
 <p style="text-align: justify;">Within my data analytics team of 10+ (our population varied over the years), I led multiple training sessions on technical skills relevant to our projects: applied machine learning, machine learning explanability, inferential statistics, dimensional data warehouse design (most of which I self-learnt). Occasionally, I talked soft skills, namely critical thinking and problem solving – these are the skills that I encourage every person to acquire, regardless of their profession. Believe me, it would do you a world of good.</p>
