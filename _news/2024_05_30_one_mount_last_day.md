@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-My last day as Data Analyst at [One Mount Group](https://onemount.com/).
+👋 My last day as Data Analyst at [One Mount Group](https://onemount.com/).

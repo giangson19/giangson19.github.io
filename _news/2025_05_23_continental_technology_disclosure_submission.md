@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-We have submitted a Technology Disclosure for a novel multi-step VLM-based system to Contental and NTU IP office. Patent application review pending.
+💡 We have submitted a Technology Disclosure for a **novel multi-step VLM-based system** to Contental and NTU IP office. Patent application review pending.
