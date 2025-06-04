@@ -113,7 +113,7 @@ ninja.data = [{
           title: '📚 I’ve officially started my Master’s study in Data Science at Nanyang Technological...',
           description: "",
           section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-project-i-will-be-working-on-the-vlm-topic",
-          title: '🤖 I am joining Continental-NTU Corporate Lab as an intern in the AI...',
+          title: '👨🏻‍💻 I am joining Continental-NTU Corporate Lab as an intern in the AI...',
           description: "",
           section: "News",},{id: "news-we-have-submitted-a-technology-disclosure-for-a-novel-multi-step-vlm-based-system-to-continental-and-ntu-ip-office-patent-application-review-pending",
           title: '💡 We have submitted a Technology Disclosure for a novel multi-step VLM-based system...',
