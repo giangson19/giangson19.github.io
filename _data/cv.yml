@@ -17,13 +17,19 @@
       description:
         - "GPA: 4.30/5.0 (Distinction)"
         - "Relevant Coursework: Machine Learning, Deep Learning, Data Mining, Network Science, Data Systems, Data Visualization, Data Preparation, Probability & Statistics."
-    - title: Bachelor of Finance
+    - title: Bachelor of Finance, Advanced Program
       institution: National Economics University, Vietnam
       year: 2018.08-2022.09
       description:
         - "GPA: 3.71/4.0 (Highest Distinction)"
         - "Relevant Coursework: Statistics, Econometrics, Calculus, Management Information Systems."
-        
+        - Full English curriculum from CSU Long Beach, USA.
+    - title: High School Diploma, Specialized in English
+      institution: Bac Ninh High School for the Gifted, Vietnam
+      year: 2015.08-2018.05
+      description:
+        - "Coursework: Academic Writing, English Speaking."
+
 - title: Research Experience
   type: time_table
   contents:
