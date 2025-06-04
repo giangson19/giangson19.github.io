@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Aspiring AI researcher, experienced data professional, education advocate.
+subtitle: Aspiring AI researcher | NLP, LLM, VLM.
 
 profile:
   align: right
