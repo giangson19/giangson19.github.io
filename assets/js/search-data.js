@@ -115,7 +115,7 @@ ninja.data = [{
           section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-project-i-will-be-working-on-the-vlm-topic",
           title: '🤖 I am joining Continental-NTU Corporate Lab as an intern in the AI...',
           description: "",
-          section: "News",},{id: "news-we-have-submitted-a-technology-disclosure-for-a-novel-multi-step-vlm-based-system-to-contental-and-ntu-ip-office-patent-application-review-pending",
+          section: "News",},{id: "news-we-have-submitted-a-technology-disclosure-for-a-novel-multi-step-vlm-based-system-to-continental-and-ntu-ip-office-patent-application-review-pending",
           title: '💡 We have submitted a Technology Disclosure for a novel multi-step VLM-based system...',
           description: "",
           section: "News",},{id: "news-i-have-been-nominated-as-class-champion-for-ms-data-science-class-of-2025-assisting-with-alumni-outreach-for-our-graduating-class",
