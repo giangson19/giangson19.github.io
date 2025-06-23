@@ -30,15 +30,15 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-recent-advances-in-flowchart-understanding-with-vlms",
+        },{id: "post-recent-papers-in-flowchart-understanding-with-vlms",
         
-          title: "Recent advances in flowchart understanding with VLMs",
+          title: "Recent papers in flowchart understanding with VLMs",
         
         description: "Summaries of recent papers about flowchart-to-code task. Adapted from my knowledge sharing session at Continental-NTU Corplab.",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/recent-advances-in-flowchart-understanding-with-vlms/";
+            window.location.href = "/blog/recent-papers-in-flowchart-understanding-with-vlms/";
           
         },
       },{id: "post-renting-gpus-to-do-deep-learning-homework",
