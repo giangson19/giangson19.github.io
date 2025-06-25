@@ -33,7 +33,7 @@ Currently, I am an AI research intern at [Continental-NTU Corporate Lab](https:/
 
 <!-- <ins>I'm currently seeking research opportunities in these areas and plan to pursue a PhD in the near future.</ins> -->
 
-Prior to my graduate studies, I was [a Data Analyst with 3 years of experience](./blog/969-days-in-the-life-of-a-data-analyst/) in the tech industry, where I worked on a wide range of business intelligence and applied machine learning tasks. 
+Prior to my graduate studies, I was [a Data Analyst with 3 years of experience](./blog/969-days-in-the-life-of-a-data-analyst/) in the tech industry, where I worked on a wide range of business intelligence and applied machine learning tasks. I graduated with a First class degree in Finance (Advanced Program) from National Economics University, Vietnam in 2022.
 <!-- I have also been actively contributing to [various educational activities](./blog/becoming-the-mentor-that-i-needed-when-i-was-younger/) aimed at young professionals, both as main instructor and as teaching asssistant.  -->
 
 <!-- Additionally, I had a decade-long [track record of academic exellence](./cv/#honors-and-awards), including a First-class Bachelor’s degree in Finance, two undergraduate scholarships for top GPA, and multiple national and regional awards in English competitions in Vietnam. -->
