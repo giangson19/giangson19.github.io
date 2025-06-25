@@ -1,7 +1,8 @@
 ---
 layout: post
 title: 969 days in the life of a Data Analyst
-date: 2025-04-10
+date: 2025-02-25
+
 description: A summary of what I did in my previous industry job.
 tags: data-analytics, data-science, machine-learning
 categories: work
