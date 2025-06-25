@@ -11,7 +11,7 @@ toc:
 related_publications: true
 ---
 
-> This post is neither definitive nor comprehensive. It is only my takeaway from reading these papers. 
+> This post does not contain my own research, just my takeaways from reading these papers.
 
 # Flowcharts
 
@@ -138,7 +138,7 @@ They employ a 3-part architecture similar to LLaVA 1.5, but they switch out key 
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623095947.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 
-During training, they update the Adapter (stage 1) and Adapter & CodeLLM (stage 2) using the SkeTikZ dataset listed above. During inference, they use both iterative generation (IG - keeps generating 1 code version until it compiles) and multi-candidate generation (MCG - generate multiple code versions and uses another model to choose the best one as output). The model they uses as selector for the MCG strategy is D-SigLIP (Diagram-Specialized SigLIP), which is the SigLIP with an additional layer that they fine-tune via contrastive learning, also using data from the SkeTikZ set.
+During training, they update the Adapter (stage 1) and Adapter & CodeLLM (stage 2) using the SkeTikZ dataset listed above. During inference, they use both iterative generation (IG - keeps generating 1 code version until it compiles) and multi-candidate generation (MCG - generate multiple code versions and uses another model to choose the best one as output). The model they use as selector for the MCG strategy is D-SigLIP (Diagram-Specialized SigLIP), which is the SigLIP with an additional layer that they fine-tune via contrastive learning, also using data from the SkeTikZ set.
 
 For evaluation, they use both automatic metrics and human-annotated scores.
 
@@ -179,7 +179,7 @@ On the 90-question, 30-image dataset that they tested, this technique helped imp
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623110710.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623110800.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 
-However, a shortcoming of this paper is that they only experimented with a very small and closed dataset (90 questions). They are also solving the VQA task, not the flowchart-to-code task per se. However, I still think this idea may prove useful for a wide variety of flowchart understanding tasks.
+However, a shortcoming of this paper is that they only experimented with a very small and closed dataset (90 questions). They are also solving the VQA task, not the flowchart-to-code task per se. That said, I still think this idea may prove useful for a wide variety of flowchart understanding tasks.
 
 # Conclusion
 
