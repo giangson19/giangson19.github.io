@@ -29,7 +29,7 @@ latest_posts:
 
 Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/), where my study was fully funded by the [Vingroup Scholarship Program](https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship/).
 
-Currently, I am an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu), supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://openreview.net/profile?id=~Yon_Shin_Teo1). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
+Currently, I am an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu), supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://www.linkedin.com/in/yon-shin-teo-246bb0b8/). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
 
 <!-- <ins>I'm currently seeking research opportunities in these areas and plan to pursue a PhD in the near future.</ins> -->
 
