@@ -52,17 +52,6 @@ ninja.data = [{
             window.location.href = "/blog/renting-gpus-to-do-homework/";
           
         },
-      },{id: "post-969-days-in-the-life-of-a-data-analyst",
-        
-          title: "969 days in the life of a Data Analyst",
-        
-        description: "A summary of what I did in my previous industry job.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/969-days-in-the-life-of-a-data-analyst/";
-          
-        },
       },{id: "post-quick-introduction-to-federated-learning",
         
           title: "Quick introduction to Federated Learning",
@@ -94,6 +83,17 @@ ninja.data = [{
         handler: () => {
           
             window.location.href = "/blog/gentle-introduction-to-linear-regression/";
+          
+        },
+      },{id: "post-969-days-in-the-life-of-a-data-analyst",
+        
+          title: "969 days in the life of a Data Analyst",
+        
+        description: "A summary of what I did in my previous industry job.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/969-days-in-the-life-of-a-data-analyst/";
           
         },
       },{id: "post-becoming-the-mentor-that-i-needed-when-i-was-younger",
