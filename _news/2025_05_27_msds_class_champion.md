@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🏆 I have been nominated as **Class Champion** for MS Data Science Class of 2025, assisting with alumni outreach for our graduating class.
+🏆 I have been nominated as **Class Champion** for MSc Data Science Class of 2025.
