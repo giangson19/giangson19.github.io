@@ -202,8 +202,8 @@ ninja.data = [{
           window.open("https://twitter.com/nguyengiang_son", "_blank");
         },
       },{
-        id: 'social-custom_social',
-        title: 'Custom_social',
+        id: 'social-personal blog',
+        title: 'Personal blog',
         section: 'Socials',
         handler: () => {
           window.open("https://www.giangson.me/", "_blank");
