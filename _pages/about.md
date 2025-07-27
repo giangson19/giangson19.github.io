@@ -27,15 +27,13 @@ latest_posts:
   limit: # leave blank to include all the blog posts
 ---
 
-Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/). Currently, I am an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu), supervised by [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/) and [Dr. Yon Shin Teo](https://www.linkedin.com/in/yon-shin-teo-246bb0b8/). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
+Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/), where I was fully funded by the [Vingroup Scholarship Program](https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship/).
 
-I am honored to be fully funded by the [Vingroup Scholarship Program](https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship/) for my study at NTU.
+I'm currently an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu), working with [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/), [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/), and [Dr. Yon Shin Teo](https://www.linkedin.com/in/yon-shin-teo-246bb0b8/). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
 
 <!-- <ins>I'm currently seeking research opportunities in these areas and plan to pursue a PhD in the near future.</ins> -->
 
-Previously, I was [a Data Analyst with 3 years of experience](./blog/969-days-in-the-life-of-a-data-analyst/) in the tech industry, where I worked on a wide range of business intelligence and applied machine learning tasks. I graduated with a First class degree in Finance (Advanced Program) from National Economics University, Vietnam.
-<!-- I have also been actively contributing to [various educational activities](./blog/becoming-the-mentor-that-i-needed-when-i-was-younger/) aimed at young professionals, both as main instructor and as teaching asssistant.  -->
+Before graduate school, I worked for [three years as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/), specializing in business intelligence and applied machine learning. I hold a High Distinction Bachelor’s degree in Finance from the National Economics University, Vietnam. (strange background, I know 😅)
 
-<!-- Additionally, I had a decade-long [track record of academic exellence](./cv/#honors-and-awards), including a First-class Bachelor’s degree in Finance, two undergraduate scholarships for top GPA, and multiple national and regional awards in English competitions in Vietnam. -->
 
-*Email*: *c240066 [at] e.ntu [dot] edu.sg*
+*Email*: *c240066 [at] e.ntu.edu.sg*
