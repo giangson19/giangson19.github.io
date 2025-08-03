@@ -127,8 +127,11 @@ ninja.data = [{
           section: "News",},{id: "news-i-have-been-nominated-as-class-champion-for-msc-data-science-class-of-2025",
           title: '🏆 I have been nominated as Class Champion for MSc Data Science Class...',
           description: "",
-          section: "News",},{id: "news-i-graduated-from-ntu-39-s-msc-data-science-program",
-          title: '🎓 I graduated from NTU&amp;#39;s MSc Data Science program.',
+          section: "News",},{id: "news-i-graduated-from-ntu-s-msc-data-science-program",
+          title: '🎓 I graduated from NTU’s MSc Data Science program.',
+          description: "",
+          section: "News",},{id: "news-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
+          title: '📸 My story was featured in NTU CCDS’s newsletter: From Finance to Future-Facing...',
           description: "",
           section: "News",},{
         id: 'social-github',
