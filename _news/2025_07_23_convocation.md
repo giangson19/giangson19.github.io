@@ -16,7 +16,7 @@ Joining the convocation with me is my family. It is a great privilege that not m
 
 I am extremely thankful for the journey at NTU. The mentorship and friendship I received have been life-changing. 
 
-My appreciation goes to Prof. Sourav Bhownmick – my program director who also taught me for three courses, Prof. Boyang Li for inspiring me so much in the Deep Learning, along with other professors who have guided me during my study. I am extremely grateful for the research opportunities as well, first with Prof. Siddharth Natarajan from NBS, and then at Continental-NTU Corplab with Prof. Shang-wei Lin, Yon Shin and Prof. Wenya Wang. 
+My appreciation goes to Prof. Sourav Bhownmick – my program director who also taught me for three courses, Prof. Boyang Li for inspiring me so much in the Deep Learning, along with other professors who have guided me during my study. I am extremely grateful for the research opportunities as well, first with Prof. Siddharth Natarajan from NBS, and then at Continental-NTU Corplab with Prof. Shang-wei Lin, Dr. Yon Shin Teo and Prof. Wenya Wang. 
 
 Huge shoutouts to my MSDS classmates Anh Tuan, Catherine, Yuheng, Kelvin, Mark, Ali and others; and my dear friends Minh Truong, Giang Le and Vy Le.
 
