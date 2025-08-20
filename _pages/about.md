@@ -35,7 +35,6 @@ I'm an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu
 
 <!-- <ins>I'm currently seeking research opportunities in these areas and plan to pursue a PhD in the near future.</ins> -->
 
-Before graduate school, I worked for [three years as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/), specializing in business intelligence and applied machine learning. I hold a High Distinction Bachelor’s degree in Finance from National Economics University, Vietnam. (strange background, I know 😅)
-
+Before graduate school, I worked for [three years as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/). I hold a High Distinction Bachelor’s degree in Finance from National Economics University, Vietnam. (strange background, I know 😅)
 
 *Email*: *c240066 [at] e.ntu.edu.sg*

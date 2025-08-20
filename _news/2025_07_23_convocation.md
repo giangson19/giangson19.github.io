@@ -14,10 +14,10 @@ The graduation is just a formal ceremony: my degree had been conferred a month p
 
 Joining the convocation with me is my family. It is a great privilege that not many international students have, I will cherish this for years to come.
 
+<center><img src="/assets/img/posts/convocation/10730_EO9_2811.jpg" style="width:80%;"/></center>
+
 I am extremely thankful for the journey at NTU. The mentorship and friendship I received have been life-changing. 
 
-My appreciation goes to Prof. Sourav Bhownmick – my program director who also taught me for three courses, Prof. Boyang Li for inspiring me so much in the Deep Learning, along with other professors who have guided me during my study. I am extremely grateful for the research opportunities as well, first with Prof. Siddharth Natarajan from NBS, and then at Continental-NTU Corplab with Prof. Shang-wei Lin, Dr. Yon Shin Teo and Prof. Wenya Wang. 
+My appreciation goes to Prof. Sourav Bhownmick – my program director who also taught me for three courses, Prof. Boyang Li for inspiring me so much in the Deep Learning, along with other professors who have guided me during my study. I am extremely grateful for the research opportunities as well, first with Prof. Siddharth Natarajan from NBS, and then at Continental-NTU Corplab with Prof. Shang-wei Lin, Dr. Yon Shin Teo and Prof. Wenya Wang.
 
 Huge shoutouts to my MSDS classmates Anh Tuan, Catherine, Yuheng, Kelvin, Mark, Ali and others; and my dear friends Minh Truong, Giang Le and Vy Le.
-
-As for my next steps, I am still staying with Continental-NTU Corplab through the summer to try and wrap up my current research project. I have further plans afterwards but right now I am not sure how things will turn out. Just have to wait and see!
