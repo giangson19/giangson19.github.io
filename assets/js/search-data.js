@@ -127,8 +127,8 @@ ninja.data = [{
           section: "News",},{id: "news-i-have-been-nominated-as-class-champion-for-msc-data-science-class-of-2025",
           title: '🏆 I have been nominated as Class Champion for MSc Data Science Class...',
           description: "",
-          section: "News",},{id: "news-i-graduated-from-ntu-39-s-msc-data-science-program",
-          title: '🎓 I graduated from NTU&amp;#39;s MSc Data Science program.',
+          section: "News",},{id: "news-i-graduated-from-ntu-39-s-msc-data-science",
+          title: '🎓 I graduated from NTU&amp;#39;s MSc Data Science.',
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2025_07_23_convocation/";
