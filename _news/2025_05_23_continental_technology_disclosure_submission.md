@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-💡 We submitted a Technology Disclosure for a **novel multi-step VLM-based system**. Patent application review pending.
+💡 We submitted a Technology Disclosure for a **novel multi-step VLM-based system**.

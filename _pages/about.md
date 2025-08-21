@@ -27,14 +27,12 @@ latest_posts:
   limit: # leave blank to include all the blog posts
 ---
 
-Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/), where my study was fully funded by the [Vingroup Scholarship Program](https://scholarships.vinuni.edu.vn/vingroup-graduate-scholarship-at-ntu/).
+Hi, my name is **Son**<sup>*</sup>. I am a Master's graduate in **Data Science** from [Nanyang Technological University](https://www.ntu.edu.sg/) and research intern in **AI** at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). 
 
-I'm an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
+My ongoing research project focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
 
-<!-- , working with [Assoc. Prof. Shang-wei Lin](https://shangweilin.github.io/), [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/), and [Dr. Yon Shin Teo](https://www.linkedin.com/in/yon-shin-teo-246bb0b8/) -->
-
-<!-- <ins>I'm currently seeking research opportunities in these areas and plan to pursue a PhD in the near future.</ins> -->
-
-Before graduate school, I worked for [three years as a Data Analyst](./blog/969-days-in-the-life-of-a-data-analyst/). I hold a High Distinction Bachelor’s degree in Finance from National Economics University, Vietnam. (strange background, I know 😅)
+In 2024, I was fortunate to receive the [Vingroup Graduate Scholarship](https://scholarships.vinuni.edu.vn/vingroup-graduate-scholarship-at-ntu/) which funded my study at NTU. Before that, I worked for three years as a [Data Analyst at One Mount](./blog/969-days-in-the-life-of-a-data-analyst/). I hold a High Distinction Bachelor’s degree in Finance from [National Economics University](https://en.neu.edu.vn/) in Vietnam. (strange background, I know 😅)
 
 *Email*: *c240066 [at] e.ntu.edu.sg*
+
+*<sup>(*)</sup> My full name "Giang Son" literally means "rivers and mountains", but is often used poetically to refer to a country or nation.*
