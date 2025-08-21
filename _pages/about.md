@@ -27,7 +27,7 @@ latest_posts:
   limit: # leave blank to include all the blog posts
 ---
 
-Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/), where my study was fully funded by the [Vingroup Scholarship Program](https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship/).
+Hi, I am **Son** — a Master's graduate in Data Science from [Nanyang Technological University](https://www.ntu.edu.sg/), where my study was fully funded by the [Vingroup Scholarship Program](https://scholarships.vinuni.edu.vn/vingroup-graduate-scholarship-at-ntu/).
 
 I'm an AI research intern at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). My research focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in *natural language processing* and *large language models*. 
 
