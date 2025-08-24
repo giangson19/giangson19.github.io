@@ -24,9 +24,9 @@
         # - "GPA: 3.71/4.0 (Highest Distinction)"
         # - "Relevant Coursework: Statistics, Econometrics, Calculus, Management Information Systems."
         # - Full English curriculum from CSU Long Beach, USA.
-    - title: High School Diploma, Specialized in English
-      institution: Bac Ninh High School for the Gifted, Vietnam
-      year: 2015.08-2018.05
+    # - title: High School Diploma, Specialized in English
+    #   institution: Bac Ninh High School for the Gifted, Vietnam
+    #   year: 2015.08-2018.05
       # description:
         # - "Coursework: Academic Writing, English Speaking."
 
