@@ -29,8 +29,8 @@ latest_posts:
 
 Hi, my name is **Son**. I am a Master's graduate in **Data Science** from [Nanyang Technological University](https://www.ntu.edu.sg/) and research intern in **AI** at [Continental-NTU Corporate Lab](https://www.ntu.edu.sg/continental-ntu). 
 
-My ongoing research project focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/), with broader interests in ***natural language processing*** and ***large language models***. 
+My ongoing research project focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/). I also have broader interests in ***natural language processing*** and ***large language models***. 
 
-In 2024, I was fortunate to receive the [Vingroup Graduate Scholarship](https://scholarships.vinuni.edu.vn/vingroup-graduate-scholarship-at-ntu/) which funded my study at NTU. Before that, I worked for three years as a [Data Analyst at One Mount](./blog/969-days-in-the-life-of-a-data-analyst/). I hold a High Distinction Bachelor’s degree in Finance from [National Economics University](https://en.neu.edu.vn/) in Vietnam. (strange background, I know 😅 [let me explain](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai))
+In 2024, I was fortunate to receive the [Vingroup Graduate Scholarship](https://scholarships.vinuni.edu.vn/vingroup-graduate-scholarship-at-ntu/) which funded my study at NTU. Before that, I worked for three years as a [Data Analyst at One Mount](./blog/969-days-in-the-life-of-a-data-analyst/). I hold a Bachelor’s degree in Finance from [National Economics University](https://en.neu.edu.vn/) in Vietnam. (strange background, I know 😅 [let me explain](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai))
 
 *Email*: *c240066 [at] e.ntu.edu.sg*
