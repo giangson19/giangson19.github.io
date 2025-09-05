@@ -13,7 +13,7 @@
   contents:
     - title: Master of Science in Data Science
       institution: Nanyang Technological University, Singapore
-      year: 2024.08-2025.08
+      year: 2024.08-2025.07
       # description:
         # - "GPA: 4.30/5.0 (Distinction)"
         # - "Relevant Coursework: Machine Learning, Deep Learning, Data Mining, Network Science, Data Systems, Data Visualization, Data Preparation, Probability & Statistics."
@@ -33,6 +33,9 @@
 - title: Research Experience
   type: time_table
   contents:
+    - title: Research Assistant (NLP)
+      institution: VinUniversity
+      year: 2025.09-present
     - title: Research Intern (AI)
       institution: Continental-NTU Corporate Lab
       year: 2024.12-present
@@ -105,6 +108,11 @@
 - title: Teaching/Tutoring Experience
   type: time_table
   contents:
+    - title: Teaching Assistant
+      institution: VinUniversity
+      year: 2025.09-present
+      description:
+        - "Fall 2025: CECS1031 Computational Thinking, CECS1050 Introduction to Data Literacy"
     - title: Teaching Assistant (SQL, Python, Power BI)
       institution: MindX
       year: 2024.09-2024.11
