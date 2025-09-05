@@ -27,7 +27,7 @@ latest_posts:
   limit: # leave blank to include all the blog posts
 ---
 
-Hi, my name is **Son**. I am an incoming Research and Teaching Assistant at <a href="https://vinuni.edu.vn/" rel="external nofollow noopener" target="_blank" style="font-weight:bold">VinUniversity</a>, where I will be primarily working on NLP for medical translation.
+Hi, my name is **Son**. I am an incoming Research Assistant in **NLP** at <a href="https://vinuni.edu.vn/" rel="external nofollow noopener" target="_blank" style="font-weight:bold">VinUniversity</a>.
 
 I recently completed my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" rel="external nofollow noopener" target="_blank" style="font-weight:bold">Nanyang Technological University</a>, and I am a research intern in **AI** at <a href="https://www.ntu.edu.sg/continental-ntu" rel="external nofollow noopener" target="_blank" style="font-weight:bold">Continental-NTU Corporate Lab</a>, where my work focuses on [vision-language models for flowchart understanding](./blog/recent-papers-in-flowchart-understanding-with-vlms/).
 
