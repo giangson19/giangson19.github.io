@@ -40,6 +40,33 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
+    <!-- CV -->
+  <div class="news">
+      {% if page.cv and page.cv.enabled %}
+        {% for entry in site.data.cv %}
+          {% if entry.title == "Education" or entry.title == "Research Experience" %}
+            <h2>
+              <a href="{{ '/cv/' | relative_url }}" style="color: inherit">{{entry.title | downcase}}</a>
+              </h2>
+              
+              <div class="table-responsive" >
+                <table class="table table-sm table-borderless">
+                {% for content in entry.contents %}
+                  <tr>
+                    <th scope="row" style="width: 20%">{{ content.year }}</th>
+                    <td>
+                        {{ content.title }}{% if content.institution %} @ {{content.institution}}{% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+                </table>  
+              </div>
+              {% endif %}
+          {% endfor %}
+      {% endif %}
+  </div>
+
+
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>

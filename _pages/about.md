@@ -4,6 +4,9 @@ title: about
 permalink: /
 subtitle: Research Assistant in NLP.
 
+cv:
+  enabled: true
+
 profile:
   align: right
   image: prof_pic.jpeg
