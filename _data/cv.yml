@@ -11,14 +11,14 @@
 - title: Education
   type: time_table
   contents:
-    - title: Master of Science in Data Science
-      institution: Nanyang Technological University, Singapore
+    - title: MSc Data Science
+      institution: Nanyang Technological University, SG
       year: 2024.08-2025.07
       # description:
         # - "GPA: 4.30/5.0 (Distinction)"
         # - "Relevant Coursework: Machine Learning, Deep Learning, Data Mining, Network Science, Data Systems, Data Visualization, Data Preparation, Probability & Statistics."
-    - title: Bachelor of Finance, Advanced Program
-      institution: National Economics University, Vietnam
+    - title: BSc Finance, Advanced Program
+      institution: National Economics University, VN
       year: 2018.08-2022.09
       # description:
         # - "GPA: 3.71/4.0 (Highest Distinction)"
@@ -108,25 +108,25 @@
 - title: Teaching/Tutoring Experience
   type: time_table
   contents:
-    - title: Teaching Assistant
+    - title: Teaching Assistant (Computer Science)
       institution: VinUniversity
       year: 2025.09-present
       description:
         - "Fall 2025: CECS1031 Computational Thinking, CECS1050 Introduction to Data Literacy"
-    - title: Teaching Assistant (SQL, Python, Power BI)
+    - title: Teaching Assistant (Data Analytics)
       institution: MindX
       year: 2024.09-2024.11
-      # description:
-        # - "Courses: Introductory SQL, Python, Power BI"
-    - title: Instructor (SQL, Statistics, Machine Learning, Data Modeling)
+      description:
+        - "Courses: Introductory SQL, Python, Power BI"
+    - title: Instructor (Data Analytics)
       institution: One Mount Group
       year: 2022.12-2024.05
-      # description:
-        # - "Courses: Introductory SQL"
-        # - "Training sessions: Statistics, Applied Machine Learning, Dimensional Data Modeling"
-    - title: Teaching Assistant (IELTS)
-      institution: IELTS LinhUK English School 
-      year: 2019.03-2019.11
+      description:
+        - "Courses: Introductory SQL"
+        - "Workshops: Statistics, Applied Machine Learning, Dimensional Data Modeling"
+    # - title: Teaching Assistant (IELTS)
+    #   institution: IELTS LinhUK English School 
+    #   year: 2019.03-2019.11
       # description:
         # - "Courses: Speaking, Listening, Reading, Writing"
 - title: Test Scores
