@@ -46,7 +46,7 @@ layout: default
         {% for entry in site.data.cv %}
           {% if entry.title == "Education" or entry.title == "Research Experience" or entry.title == "Teaching/Tutoring Experience" %}
             <h2>
-              <a href="{{ '/cv/' | relative_url }}" style="color: inherit">{{entry.title | downcase}}</a>
+              <a href="{{ '/cv/' | relative_url  }}#{{entry.title |downcase | replace: " ", "-"}}" style="color: inherit">{{entry.title | downcase}}</a>
               </h2>
               
               <div class="table-responsive" >

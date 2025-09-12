@@ -50,6 +50,30 @@
         # - "Supervisor: Asst. Prof. Siddharth Natarajan."
         # - Collected, preprocessed and managed financial data using Python and Stata.
         # - Developed web crawling script to detect e-commerce sites.
+- title: Teaching/Tutoring Experience
+  type: time_table
+  contents:
+    - title: Teaching Assistant (Computer Science)
+      institution: VinUniversity
+      year: 2025.09-present
+      description:
+        - "Fall 2025: CECS1031 Computational Thinking, CECS1050 Introduction to Data Literacy"
+    - title: Teaching Assistant (Data Analytics)
+      institution: MindX
+      year: 2024.09-2024.11
+      description:
+        - "Courses: Introductory SQL, Python, Power BI"
+    - title: Instructor (Data Analytics)
+      institution: One Mount Group
+      year: 2022.12-2024.05
+      description:
+        - "Courses: Introductory SQL"
+        - "Workshops: Statistics, Applied Machine Learning, Dimensional Data Modeling"
+    # - title: Teaching Assistant (IELTS)
+    #   institution: IELTS LinhUK English School 
+    #   year: 2019.03-2019.11
+      # description:
+        # - "Courses: Speaking, Listening, Reading, Writing"
 - title: Honors and Awards
   type: time_table
   contents:
@@ -105,30 +129,7 @@
     - title: Data Analyst Intern
       institution: Palos Institute
       year: 2020.10-2021.03
-- title: Teaching/Tutoring Experience
-  type: time_table
-  contents:
-    - title: Teaching Assistant (Computer Science)
-      institution: VinUniversity
-      year: 2025.09-present
-      description:
-        - "Fall 2025: CECS1031 Computational Thinking, CECS1050 Introduction to Data Literacy"
-    - title: Teaching Assistant (Data Analytics)
-      institution: MindX
-      year: 2024.09-2024.11
-      description:
-        - "Courses: Introductory SQL, Python, Power BI"
-    - title: Instructor (Data Analytics)
-      institution: One Mount Group
-      year: 2022.12-2024.05
-      description:
-        - "Courses: Introductory SQL"
-        - "Workshops: Statistics, Applied Machine Learning, Dimensional Data Modeling"
-    # - title: Teaching Assistant (IELTS)
-    #   institution: IELTS LinhUK English School 
-    #   year: 2019.03-2019.11
-      # description:
-        # - "Courses: Speaking, Listening, Reading, Writing"
+
 - title: Test Scores
   type: time_table
   contents:
