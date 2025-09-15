@@ -135,6 +135,9 @@ ninja.data = [{
             },},{id: "news-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
           title: '📸 My story was featured in NTU CCDS’s newsletter: From Finance to Future-Facing...',
           description: "",
+          section: "News",},{id: "news-i-m-joining-vinuni-as-a-research-assistant-amp-amp-teaching-assistant-i-ll-be-working-on-nlp-topics",
+          title: '🏫 I’m joining VinUni as a Research Assistant &amp;amp;amp; Teaching Assistant. I’ll be...',
+          description: "",
           section: "News",},{
         id: 'social-github',
         title: 'GitHub',
