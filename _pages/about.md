@@ -30,7 +30,7 @@ latest_posts:
   limit: # leave blank to include all the blog posts
 ---
 
-Hi, my name is **Son**. I am a Research and Teaching Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, where my research focuses on **NLP**.
+Hi, my name is **Son**. I am a Research Assistant and Teaching Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, where my research focuses on **NLP**.
 
 I recently graduated with a Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a> and was a Research Intern in **AI** (specifically VLMs) at <a href="https://www.ntu.edu.sg/continental-ntu" style="font-weight:bold">Continental-NTU Corporate Lab</a>. My graduate study was fully funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship @ NTU</a>.
 
