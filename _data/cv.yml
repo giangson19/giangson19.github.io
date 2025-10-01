@@ -38,7 +38,7 @@
       year: 2025.09-present
     - title: Research Intern (AI)
       institution: Continental-NTU Corporate Lab
-      year: 2024.12-2025.10
+      year: 2024.12-2025.09
       # description:
         # - "Supervisors: Assoc. Prof. Shang-wei Lin and Dr. Yon Shin Teo."
         # - "Research project: Vision-language models for flowchart understanding."
@@ -53,7 +53,7 @@
 - title: Teaching/Tutoring Experience
   type: time_table
   contents:
-    - title: Teaching Assistant (Computer Science)
+    - title: Teaching Assistant (Data Science)
       institution: VinUniversity
       year: 2025.09-present
       description:
