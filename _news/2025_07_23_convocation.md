@@ -17,7 +17,7 @@ Joining the convocation with me is my family. It is a great privilege that not m
 <center><img src="/assets/img/posts/convocation/10730_EO9_2811.jpg" style="width:80%;"/></center>
 <br>
 
-I am, of course, extremely thankful for the journey at NTU. The mentorship and friendship I received have been life-changing. 
+I am, of course, extremely thankful for the journey at NTU. The mentorship and friendship I received have been life-changing.
 
 My appreciation goes to Prof. [Sourav Bhowmick](https://personal.ntu.edu.sg/assourav/) – my program director who also taught me for three courses, Prof. [Boyang Li](http://www.boyangli.org/) and Prof. [Wooi Boon Goh](https://personal.ntu.edu.sg/aswbgoh/) for inspiring me so much in the Deep Learning and Data Visualization course respectively, along with other professors who have guided me during my study. I am extremely grateful for the research opportunities as well, first with Prof. [Siddharth Natarajan](https://dr.ntu.edu.sg/entities/person/Siddharth-Natarajan) from NBS, and then at Continental-NTU Corplab with Prof. [Shang-wei Lin](https://shangweilin.github.io/), Dr. [Yon Shin Teo](https://openreview.net/profile?id=~Yon_Shin_Teo1) and Prof. [Wenya Wang](https://personal.ntu.edu.sg/wangwy/).
 
