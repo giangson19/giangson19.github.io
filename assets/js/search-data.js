@@ -108,8 +108,8 @@ ninja.data = [{
           description: "",
           section: "News",handler: () => {
               window.location.href = "/news/2024_07_06_vingroup_scholarship/";
-            },},{id: "news-i-ve-started-my-master-s-study-in-data-science-at-nanyang-technological-university",
-          title: '📚 I’ve started my Master’s study in Data Science at Nanyang Technological University....',
+            },},{id: "news-i-have-started-my-master-s-study-in-data-science-at-nanyang-technological-university",
+          title: '📚 I have started my Master’s study in Data Science at Nanyang Technological...',
           description: "",
           section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-project",
           title: '👨🏻‍💻 I am joining Continental-NTU Corporate Lab as an intern in the AI...',
@@ -117,16 +117,8 @@ ninja.data = [{
           section: "News",},{id: "news-we-submitted-a-technology-disclosure-for-a-novel-multi-step-vlm-based-system",
           title: '💡 We submitted a Technology Disclosure for a novel multi-step VLM-based system.',
           description: "",
-          section: "News",},{id: "news-i-have-been-nominated-as-class-champion-for-msc-data-science-class-of-2025",
-          title: '🏆 I have been nominated as Class Champion for MSc Data Science Class...',
-          description: "",
-          section: "News",},{id: "news-i-graduated-from-ntu-39-s-msc-data-science",
-          title: '🎓 I graduated from NTU&amp;#39;s MSc Data Science.',
-          description: "",
-          section: "News",handler: () => {
-              window.location.href = "/news/2025_07_23_convocation/";
-            },},{id: "news-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
-          title: '📸 My story was featured in NTU CCDS’s newsletter: From Finance to Future-Facing...',
+          section: "News",},{id: "news-i-graduated-from-ntu-s-msc-data-science-i-was-nominated-class-champion-of-the-msc-data-science-class-of-2025-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
+          title: '🎓 I graduated from NTU’s MSc Data Science. 🏆 I was nominated Class...',
           description: "",
           section: "News",},{id: "news-i-m-joining-vinuni-cecs-as-a-research-assistant-working-on-nlp-topics",
           title: '🏫 I’m joining VinUni CECS as a Research Assistant, working on NLP topics....',
