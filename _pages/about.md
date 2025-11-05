@@ -5,7 +5,7 @@ permalink: /
 subtitle: Research Assistant in NLP.
 
 cv:
-  enabled: true
+  enabled: false
 
 profile:
   align: right
