@@ -145,13 +145,6 @@ ninja.data = [{
           window.open("https://twitter.com/nguyengiang_son", "_blank");
         },
       },{
-        id: 'social-personal blog',
-        title: 'Personal blog',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://www.giangson.me/", "_blank");
-        },
-      },{
       id: 'light-theme',
       title: 'Change theme to light',
       description: 'Change the theme of the site to Light',
