@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Gentle introduction to Linear Regression
+title: Gentle Introduction to Linear Regression
 date: 2025-03-01
-description: A gentle introduction to the simplest machine learning problem, linear regression.
+description: A gentle introduction to linear regression.
 tags: data-science, machine-learning
 categories: study
 giscus_comments: true
@@ -77,11 +77,11 @@ toc:
 <p>In this function, we already know \(X\) and \(y\) (that is our given data), so the only unknown variable is \(\beta\). Our objective now is to find the values for \(\beta\) that will minimize MSE. Our machine learning problem (and most ML models) can be viewed as a function optimization problem (i.e: we are always trying to minimize some loss function).</p>
 <p><span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">This particular loss function for linear regression is convex, which we can find a closed form solution to this minimization problem. We obtain the solution by setting the partial derivative of function with respect to \(\beta\) to \(0\) and solve for \(\beta\). Formally:</span></p>
 <p style="text-align: center;">\( \frac{\delta \frac{1}{n}(X \beta - y)^T(X\beta - y)}{\delta{\beta}} = 0 \)</p>
-<p>Using vector calculus magic we can get the left hand side of the equation to the following. I will leave out the step by step details because it&rsquo;s quite complicated, so comment or DM me if you want to know how to actually derive this.</p>
+<p>Using vector calculus magic we can get the left hand side of the equation to the following. I will leave out the step by step details.</p>
 <p style="text-align: center;">\( X^TX\beta - X^Ty = 0 \)</p>
 <p>Solving for \(\beta\) we will get: (*)</p>
 <p style="text-align: center;">\( \beta = (X^TX)^{-1}X^Ty \) (**)</p>
-<p>This, ladies and gentlemen<strong>, is our machine learning model.</strong></p>
+<p>The value of \(\beta\) is model parameters learnt from data.</p>
 <p>(*) The method we are using is equivalent to the Ordinary Least Squares method in Statistics.</p>
 <p>(**) The implicit implication in writing \((X^TX)^{-1}\) is that the matrix \( X^TX \) has an inverse. The informed readers may realize not all matrices are invertible. However, dealing with this is another topic I won't cover in this post.</p>
 <h1>Evaluation</h1>
@@ -123,5 +123,5 @@ $$
 <li>Define a loss function</li>
 <li>Find the parameters that minimize the loss function</li>
 </ul>
-<p>And even some of the math that we did here will come up again in other models, assuming that I will continue writing on machine learning. Do drop a comment if you want to see more.</p>
-<p>Until then, you may find the Python code for this model <a href="https://github.com/giangson19/gentle_ml/blob/main/linear_regression_housing_prices.ipynb">at this link</a> (for those unfamiliar with Python, please comment if you want some explanation).</p>
+
+<p>You may find the Python code for this model <a href="https://github.com/giangson19/gentle_ml/blob/main/linear_regression_housing_prices.ipynb">at this link</a>.</p>
