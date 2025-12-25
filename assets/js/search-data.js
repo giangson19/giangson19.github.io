@@ -69,9 +69,9 @@ ninja.data = [{
         },
       },{id: "post-gentle-introduction-to-linear-regression",
         
-          title: "Gentle introduction to Linear Regression",
+          title: "Gentle Introduction to Linear Regression",
         
-        description: "A gentle introduction to the simplest machine learning problem, linear regression.",
+        description: "A gentle introduction to linear regression.",
         section: "Posts",
         handler: () => {
           
