@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
+        },{id: "nav-people",
+          title: "people",
+          description: "supervisors and mentees",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/people/";
+          },
         },{id: "post-recent-papers-in-flowchart-understanding-with-vlms",
         
           title: "Recent papers in flowchart understanding with VLMs",
