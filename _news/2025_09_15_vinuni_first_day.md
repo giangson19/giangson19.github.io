@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🏫 I'm joining [VinUni CECS](https://cecs.vinuni.edu.vn/) as a Research Assistant, working on NLP topics.
+🏫 I'm joining [VinUni CECS](https://cecs.vinuni.edu.vn/) as a Research Assistant, working on the Machine Translation project.
