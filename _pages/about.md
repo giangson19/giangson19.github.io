@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Research Assistant in NLP.
+subtitle: NLP Researcher.
 
 cv:
   enabled: false
