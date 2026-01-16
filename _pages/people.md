@@ -9,8 +9,8 @@ Research Supervisors
 
 Teaching Supervisors
 - Prof. [Sungdeok Cha](https://vinuni.edu.vn/people/sungdeok-steve-cha/): CECS1031 at VinUni, Fall 25
-- Asst. Prof. [Nguyen T. Binh](https://tbng.github.io/): CECS1050 at VinUni, Fall 25
-- Asst. Prof. [Nguyen P.Q. Duy](https://linkedin.com/in/nguyen-phuoc-q-duy-71078a90): CECS1050 at VinUni, Fall 25
+- Asst. Prof. [Nguyen Tuan Binh](https://tbng.github.io/): CECS1050 at VinUni, Fall 25
+- Asst. Prof. [Nguyen Phuoc Quy Duy](https://linkedin.com/in/nguyen-phuoc-q-duy-71078a90): CECS1050 at VinUni, Fall 25
 
 Mentees:
-- [Chinh Le](https://www.linkedin.com/in/chinh02/): Vingroup Scholarship recipient. Admitted to NTU MSDS and SMU MITB (Fall 2025). Now MITB student at SMU.
+- [Chinh Le](https://www.linkedin.com/in/chinh02/) (co-mentored with [Minh Binh Tran](https://www.linkedin.com/in/trabm/)): Grad school & scholarship mentee . Admitted to NTU MSDS and SMU MITB (Fall 2025). Now MITB student and Vingroup Scholarship recipient at SMU.
