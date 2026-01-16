@@ -9,6 +9,8 @@ giscus_comments: true
 toc:
   beginning: true
 related_publications: true
+scholar:
+  bibliography: recent_vlm_flowchart_papers.bib
 ---
 
 > This post does not contain my own research, just my takeaways from reading these papers.
