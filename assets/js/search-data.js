@@ -16,12 +16,26 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/blog/";
           },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "coming soon.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
         },{id: "nav-cv",
           title: "cv",
           description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
           },
         },{id: "nav-people",
           title: "people",
@@ -30,7 +44,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
-        },{id: "post-recent-papers-in-flowchart-understanding-with-vlms",
+        },{id: "post-assorted-notes-from-cecs1031",
+        
+          title: "Assorted Notes from CECS1031",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/cecs1031-assorted-notes/";
+          
+        },
+      },{id: "post-recent-papers-in-flowchart-understanding-with-vlms",
         
           title: "Recent papers in flowchart understanding with VLMs",
         
