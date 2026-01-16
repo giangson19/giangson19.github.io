@@ -9,4 +9,4 @@ nav_order: 6
 
 Teaching Assistant at VinUni, Fall 2025: 
 - CECS1031 Computational Thinking (with Prof. Sungdeok Cha)
-- CECS1050 Introduction to Data Literacy (with Asst. Prof. Nguyen Tuan Binh and Asst. Prof. Nguyen Phuoc Quy Duy)
+- CECS1050 Introduction to Data Literacy (with Asst. Prof. Nguyen Tuan Binh and Assoc. Prof. Nguyen Phuoc Quy Duy)
