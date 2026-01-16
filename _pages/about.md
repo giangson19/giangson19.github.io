@@ -35,7 +35,7 @@ I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight
 
 I studied at <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a> and earned my Master's degree in **Data Science** in 2025. My study was generously funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>.
 
-I was a Research Intern in **AI** at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, researching VLMs for flowchart understanding under the guidance of [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). 
+I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working on evaluation of VLMs for flowchart understanding under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). 
 
 <!-- Prior my graduate studies, I spent three years at [One Mount](https://onemount.com/) as a **Data Analyst**. Before that, I did my Bachelor's in **Finance** at [National Economics University](https://en.neu.edu.vn/). (strange background, I know 😅 [I can explain](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai)) -->
 
