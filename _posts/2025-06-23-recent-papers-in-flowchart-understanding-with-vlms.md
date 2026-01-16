@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: distill
 title: Recent papers in flowchart understanding with VLMs
 date: 2025-06-23
 description: Summaries of recent papers about flowchart-to-code task. Adapted from my knowledge sharing session at Continental-NTU Corplab.
@@ -7,17 +7,33 @@ tags: data-science, machine-learning, deep-learning, flowchart-understanding, vl
 categories: research
 giscus_comments: true
 toc:
-  beginning: true
+  - name: Flowcharts
+  - name: Flowchart Visual Question Answering
+  - name: Flowchart Image-to-Code
+  - name: Recent advances
+    subsections:
+      - name: "BigDocs - Image2Flow (Rodriguez et al., 2025)"
+      - name: "Sketch2Diagram - Img2TikZ (Saito et al., 2025)"
+      - name: "Arrow-guided VLM (Omasa et al., 2025)"
+  - name: "Conclusion"
+
+
+authors:
+  - name: Giang Son Nguyen
+    url: "https://giangson19.github.io/"
+    affiliations:
+      name: Continental-NTU Corporate Lab <br> Nanyang Technological University
+
 related_publications: true
-scholar:
-  bibliography: recent_vlm_flowchart_papers.bib
+bibliography: recent_vlm_flowchart_papers.bib
+featured: true
 ---
 
 > This post does not contain my own research, just my takeaways from reading these papers.
 
 # Flowcharts
 
-**Flowcharts** are documents that are most frequently used to depict the sequence of steps in a process. For example, the following flowchart is describing an algorithm to find the first occurence of a number within a sorted array. Image is from the FlowVQA dataset {% cite flowvqa %}.
+**Flowcharts** are documents that are most frequently used to depict the sequence of steps in a process. For example, the following flowchart is describing an algorithm to find the first occurence of a number within a sorted array. Image is from the FlowVQA dataset <d-cite key="flowvqa"></d-cite>.
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/code00383.png" class="img-fluid rounded" zoomable=true width="70%"%}</center> 
 
@@ -31,9 +47,9 @@ One popular research direction is **flowchart Visual Question Answering** (VQA).
 - "How many nodes exist in the given flowchart?"
 - "Is the node \"\"Update left to mid + 1\"\" direct predecessor of the node \"\"left <= right?\"\"?"
 
-This topic has been covered in papers such as: FlowVQA {% cite flowvqa %}, FlowLearn {% cite flowlearn %}, TextFlow {% cite textflow %}, etc. The general consensus is that off-the-shelf VLMs are useful to some extent in "understanding" and answering such questions on simple flowcharts, but they struggle against large and complex images (flowcharts with lots of nodes and edges, etc.). This seems to be the case in related structured document understanding tasks, such as VQA on data visualizations (ChartQA {% cite chartqa %}). However, data visualization VQA capabilities have been massively improved with work suggesting specialized or fine-tuned models, such as ChartT5 {% cite chartt5 %}, UniChart {% cite unichart %}, ChartVE {% cite factual_error_correction %}, etc., while in the domain of flowchart this has remained unexplored.
+This topic has been covered in papers such as: FlowVQA <d-cite key="flowvqa"></d-cite>, FlowLearn <d-cite key="flowlearn"></d-cite>, TextFlow <d-cite key="textflow"></d-cite>, etc. The general consensus is that off-the-shelf VLMs are useful to some extent in "understanding" and answering such questions on simple flowcharts, but they struggle against large and complex images (flowcharts with lots of nodes and edges, etc.). This seems to be the case in related structured document understanding tasks, such as VQA on data visualizations (ChartQA <d-cite key="chartqa"></d-cite>). However, data visualization VQA capabilities have been massively improved with work suggesting specialized or fine-tuned models, such as ChartT5 <d-cite key="chartt5"></d-cite>, UniChart <d-cite key="unichart"></d-cite>, ChartVE <d-cite key="factual_error_correction"></d-cite>, etc., while in the domain of flowchart this has remained unexplored.
 
-Some papers suggest that the inherent complexity of flowcharts (i.e., to truly understand the visuals of relations between nodes in the image) is the key challenge for VLMs. A recent paper by {% cite flowchart_failed_understanding %} makes the case that VLMs don't actually read the images at all, they merely rely on their pre-learnt knowledge to answer questions. One of their findings is that VLMs perform okay on real diagrams but significantly worse in synthetic diagrams, suggesting that they may not be able to answer when the knowledge in the images is not in their training data.
+Some papers suggest that the inherent complexity of flowcharts (i.e., to truly understand the visuals of relations between nodes in the image) is the key challenge for VLMs. A recent paper by <d-cite key="flowchart_failed_understanding"></d-cite> makes the case that VLMs don't actually read the images at all, they merely rely on their pre-learnt knowledge to answer questions. One of their findings is that VLMs perform okay on real diagrams but significantly worse in synthetic diagrams, suggesting that they may not be able to answer when the knowledge in the images is not in their training data.
 
 # Flowchart Image-to-Code
 
@@ -89,8 +105,8 @@ However, findings in this topic are generally similar to flowchart VQA tasks, wh
 # Recent advances
 While working on the VLM topic, I came across some very recent papers (2 ICLR papers, 1 arXiv preprint, all in May 2025) that involve the flowchart understanding tasks. I will summarize what I found interesting/ applicable to my use case below.
 
-## BigDocs - Image2Flow {% cite bigdocs %}
-The **BigDocs** paper is actually about another, more general problem, which is to provide an open dataset for document understanding tasks (you can see in the picture). The flowchart-to-code task makes up a small subset of this.
+## BigDocs - Image2Flow (Rodriguez et al., 2025)
+The **BigDocs** paper <d-cite key="bigdocs"></d-cite> is actually about another, more general problem, which is to provide an open dataset for document understanding tasks (you can see in the picture). The flowchart-to-code task makes up a small subset of this.
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623090719.png" class="img-fluid rounded" zoomable=true%}</center> 
 
@@ -117,11 +133,11 @@ This result, however, contradicts with an earlier finding from the TextFlow, whe
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/textflow_f1.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 
- What might cause this discrepancy? My guest guess is that it's because the flowcharts in FlowLearn are real processes while **Image2Flow** contain fake ones, so the VLMs cannot use pre-learnt knowledge for reasoning – which, if true, is consistent with the findings from {% cite flowchart_failed_understanding %}.
+ What might cause this discrepancy? My guest guess is that it's because the flowcharts in FlowLearn are real processes while **Image2Flow** contain fake ones, so the VLMs cannot use pre-learnt knowledge for reasoning – which, if true, is consistent with the findings from <d-cite key="flowchart_failed_understanding"></d-cite>.
 
-## Sketch2Diagram - Img2TikZ {% cite sketch_to_diagram %}
+## Sketch2Diagram - Img2TikZ (Saito et al., 2025)
 
-The **Sketch2Diagram** paper deals with a similar task, which is converting images of hand-drawn diagrams to computer-rendered images. They do this by first converting the sketches to code, which is then rendered using some tool.
+The **Sketch2Diagram** paper <d-cite key="sketch_to_diagram"></d-cite> deals with a similar task, which is converting images of hand-drawn diagrams to computer-rendered images. They do this by first converting the sketches to code, which is then rendered using some tool.
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623094942.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 
@@ -166,8 +182,8 @@ So overall, while models trained on diagram images performed better compared to 
 
 As a bonus, they also analyzed the model performance when training with and without data augmentation pre-processing and found that the models with data augmentation perform better, suggesting (unsurprisingly) that augmentation can be an useful technique when dealing with visual data.
 
-## Arrow-guided VLM {% cite arrow_guided_vlm %}
-The last paper I'll cover proposes a very unique idea. Whereas previous papers relied solely on the image as input for the VLM, this paper suggest using OCR and object detection model to explicitly identify relations of nodes and edges in the image before feeding all that information into a VLM. Intuitively, the reason this idea can only work (and it can work only on flowcharts) is due to the unique structure of nodes and directed edges found in these diagrams.
+## Arrow-guided VLM (Omasa et al., 2025)
+The last paper I'll cover proposes a very unique idea. Whereas previous papers relied solely on the image as input for the VLM, the Arrow-guided VLM paper <d-cite key="arrow_guided_vlm"></d-cite> suggest using OCR and object detection model to explicitly identify relations of nodes and edges in the image before feeding all that information into a VLM. Intuitively, the reason this idea can only work (and it can work only on flowcharts) is due to the unique structure of nodes and directed edges found in these diagrams.
 
 <center>{% include figure.liquid path="assets/img/posts/flowchart_understanding/Pasted image 20250623105808.png" class="img-fluid rounded" zoomable=true width = "80%" %}</center> 
 
@@ -186,3 +202,6 @@ However, a shortcoming of this paper is that they only experimented with a very 
 # Conclusion
 
 So that is my takeaways after a few months of reading on the flowchart understanding topic. Do let me know if I get something wrong. The papers I mentioned can be found in the following reference section.
+
+
+## References
