@@ -152,8 +152,8 @@ ninja.data = [{
           section: "News",},{id: "news-i-graduated-from-ntu-s-msc-data-science-i-was-nominated-class-champion-of-the-msc-data-science-class-of-2025-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
           title: '🎓 I graduated from NTU’s MSc Data Science. 🏆 I was nominated Class...',
           description: "",
-          section: "News",},{id: "news-i-m-joining-vinuni-cecs-as-a-research-assistant-working-on-nlp-topics",
-          title: '🏫 I’m joining VinUni CECS as a Research Assistant, working on NLP topics....',
+          section: "News",},{id: "news-i-m-joining-vinuni-cecs-as-a-research-assistant-working-on-the-machine-translation-project",
+          title: '🏫 I’m joining VinUni CECS as a Research Assistant, working on the Machine...',
           description: "",
           section: "News",},{
         id: 'social-github',
