@@ -3,7 +3,7 @@ Research Supervisors
 - Asst. Prof. [Le Duy Dung](https://andrew-dungle.github.io/): at VinUni, Sep 25-present
 - Prof. [Wray Buntine](https://bayesian-models.org/): at VinUni, Sep 25-present
 - Asst. Prof. [Wenya Wang](https://personal.ntu.edu.sg/wangwy/): at Continental-NTU, Dec 24-Sep 25
-- Assoc. Prof. [Shang-wei Lin](https://shangweilin.github.io/): at Continental-NTU, Dec 24-Sep 25
+- Assoc. Prof. [Shang-Wei Lin](https://shangweilin.github.io/): at Continental-NTU, Dec 24-Sep 25
 - Dr. [Yon Shin Teo](https://www.linkedin.com/in/yon-shin-teo-246bb0b8): at Continental-NTU, Dec 24-Sep 25
 - Asst. Prof. [Siddtharh Natarajan](https://linkedin.com/in/siddharth-natarajan-537564a): at NBS, Sep-Dec 24
 
