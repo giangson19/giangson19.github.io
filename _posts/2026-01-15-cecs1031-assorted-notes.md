@@ -22,7 +22,7 @@ authors:
   - name: Giang Son Nguyen
     url: "https://giangson19.github.io/"
     affiliations:
-      name: CECS, VinUni
+      name: College of Engineering and Computer Science, VinUniversity
 
 
 categories: teaching

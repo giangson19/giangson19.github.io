@@ -12,13 +12,13 @@
   type: time_table
   contents:
     - title: MSc Data Science
-      institution: Nanyang Technological University, SG
+      institution: Nanyang Technological University
       year: 2024.08-2025.07
       # description:
         # - "GPA: 4.30/5.0 (Distinction)"
         # - "Relevant Coursework: Machine Learning, Deep Learning, Data Mining, Network Science, Data Systems, Data Visualization, Data Preparation, Probability & Statistics."
     - title: BSc Finance, Advanced Program
-      institution: National Economics University, VN
+      institution: National Economics University
       year: 2018.08-2022.09
       # description:
         # - "GPA: 3.71/4.0 (Highest Distinction)"
@@ -36,11 +36,11 @@
     - title: Research Assistant (NLP)
       institution: VinUniversity
       year: 2025.09-present
-    - title: Research Intern (AI)
+    - title: Research Intern (VLM)
       institution: Continental-NTU Corporate Lab
       year: 2024.12-2025.09
       # description:
-        # - "Supervisors: Assoc. Prof. Shang-wei Lin and Dr. Yon Shin Teo."
+        # - "Supervisors: Assoc. Prof. Shang-Wei Lin and Dr. Yon Shin Teo."
         # - "Research project: Vision-language models for flowchart understanding."
         # - "Submitted a Invention Disclosure on a new VLM-based system."
     - title: Research Assistant (Data)
@@ -55,7 +55,7 @@
   contents:
     - title: Teaching Assistant (Data Science)
       institution: VinUniversity
-      year: 2025.09-present
+      year: 2025.09-2026.01
       description:
         - "Fall 2025: CECS1031 Computational Thinking, CECS1050 Introduction to Data Literacy"
     - title: Teaching Assistant (Data Analytics)
@@ -79,14 +79,14 @@
   contents:
       - title: Vingroup Graduate Scholarship for NTU Master's Program
         year: 2024
-      - title: National Economics University's Academic Excellence Scholarship
-        year: 2020
-      - title: National Economics University's Academic Excellence Scholarship
-        year: 2019
-      - title: 2nd Prize, Vietnam's National English Competition
-        year: 2018
-      - title: 3rd Prize, Vietnam's National English Competition
-        year: 2017
+      - title: National Economics University's Academic Excellence Scholarships
+        year: 2020, 2019
+      # - title: National Economics University's Academic Excellence Scholarship
+      #   year: 2019
+      - title: 2nd Prize and 3rd Prize, Vietnam's National English Competition
+        year: 2018, 2017
+      # - title: 3rd Prize, Vietnam's National English Competition
+      #   year: 2017
     # - year: 2024
         # - Vingroup Graduate Scholarship for NTU Master's Program (full-ride)
     # - year: 2020
@@ -126,18 +126,18 @@
             # - Conducted in-depth visual and statistical analyses to uncover trends and patterns in supermarket transactions, real estate purchases, in-app and website behavior, and customer profiles.
             # - Provided data-driven insights into customer segments to inform retention and acquisition strategies.
             # - Designed and developed visualizations (Tableau, Power BI) for centralized dashboard platforms used by C-suite executives and department leads. 
-    - title: Data Analyst Intern
-      institution: Palos Institute
-      year: 2020.10-2021.03
+    # - title: Data Analyst Intern
+    #   institution: Palos Institute
+    #   year: 2020.10-2021.03
 
-- title: Test Scores
-  type: time_table
-  contents:
-    - title: "GMAT Focus: 655 (Q: 80, V: 87, DI: 80 | 93rd Percentile)"
-      year: 2024
+# - title: Test Scores
+#   type: time_table
+#   contents:
+#     - title: "GMAT Focus: 655 (Q: 80, V: 87, DI: 80 | 93rd Percentile)"
+#       year: 2024
       # description: "Q: 80, V: 87, DI: 80 | 93rd Percentile"
-    - title: "IELTS: 8.0 (L: 9.0, R: 8.0, W: 7.0, S: 7.5)"
-      year: 2017
+    # - title: "IELTS: 8.0 (L: 9.0, R: 8.0, W: 7.0, S: 7.5)"
+    #   year: 2017
       # description: "L: 9.0, R: 8.0, W: 7.0, S: 7.5"
 # - title: Open Source Projects
 #   type: time_table
