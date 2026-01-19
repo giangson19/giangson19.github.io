@@ -86,14 +86,14 @@ _styles: >
 
 Dear students and readers,
 
-I had an awesome Fall 2025 semester working as Teaching Assistant for the course CECS1031 Computational Thinking at VinUni. During that time, I spent an meaningful amount of time writing guides and revision materials for the students in that course. I bundled all of them together in this megathread.
+I had an awesome Fall 2025 semester working as Teaching Assistant for the course CECS1031 Computational Thinking at VinUni. During this period, I spent an meaningful amount of time writing guides and revision materials for the students in that course. I bundled all of them together in this megathread.
 
 Some important notes: 
 - This isn't the official lecture notes. The only official materials are the content that Prof. Cha gives. This means that some of the content may be added or removed compared to what I wrote here. I have re-iterated several times throughout that this alone might not be sufficient to get full marks in the exams.
 - This isn't a complete coverage of the course. While I managed to cover a large proportion, it's inevitable that I have left out some materials. Again, please check Prof. Cha's slides for the most complete picture.
 - This isn't flawless. I might have made a few mistakes in the original posts (and some sharp-eyed students have pointed out to me). If you can spot any error, feel free to reach out and I will correct it.
 
-My original intent was to help students have a good grasp of the most challenging aspects of the course (modules 3 through 7 for the exams, and project #2 and #3) by providing them with beginner-friendly tutorials. I think I have somewhat succeed in that regards. My hope is for this to be helpful towards future students as well. 
+My original intent was to help students have a good grasp of the most challenging aspects of the course (modules 3 through 7 for the exams, and project #2 and #3) by providing them with beginner-friendly tutorials. I think I have somewhat succeeded in that regard. My hope is for this to be helpful towards future students as well. 
 
 That's all. Good luck and have fun learning.
 
