@@ -31,9 +31,9 @@ latest_posts:
 ---
 
 
-I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, supervised by [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). My current research focuses on various aspects of **neural machine translation**, with broader interests in **natural language processing**.
+I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, supervised by [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). My current research focuses on various aspects of **neural machine translation**, with broader interests in **natural language processing**. I am also broadly interested in *low-resource languages* and the *trustworthiness of language models*.
 
-I studied at <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a> and earned my Master's degree in **Data Science** in 2025. My study was generously funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>.
+Previously, I studied at <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a> and earned my Master's degree in **Data Science** in 2025. My study was generously funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>.
 
 I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working on evaluation of VLMs for flowchart understanding under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). 
 
