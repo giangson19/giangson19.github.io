@@ -93,7 +93,7 @@ Some important notes:
 - This isn't a complete coverage of the course. While I managed to cover a large proportion, it's inevitable that I have left out some materials. Again, please check Prof. Cha's slides for the most complete picture.
 - This isn't flawless. I might have made a few mistakes in the original posts (and some sharp-eyed students have pointed out to me). If you can spot any error, feel free to reach out and I will correct it.
 
-My original intent was to help students have a good grasp of the most challenging aspects of the course (modules 3 through 7 for the exams, and project #2 and #3) by providing them with beginner-friendly tutorials. I think I have somewhat succeeded in that regard. My hope is for this to be helpful towards future students as well. 
+These materials are supposed to sit between and complement the official lectures and slides (I thought if the students are Stanford and MIT have nicely organized lecture notes, the students at VinUni should too). My original intent was to help students have a good grasp of the most challenging aspects of the course (modules 3 through 7 for the exams, and project #2 and #3) by providing them with beginner-friendly tutorials. I think I have somewhat succeeded in that regard. My hope is for this to be helpful towards future students as well. 
 
 That's all. Good luck and have fun learning.
 
