@@ -7,12 +7,11 @@ related_posts: false
 categories: study
 tags: ntu, data-science
 ---
-🎓 I graduated from NTU's MSc Data Science. <br>
+🎓 I graduated from NTU. <br>
 
-🏆 I was nominated **Class Champion** of the MSc Data Science Class of 2025. <br>
+🏆 I was nominated **Class Champion** of the MSc Data Science 2025 Cohort. <br>
 
 📸 My story was featured in NTU CCDS's newsletter: [From Finance to Future-Facing AI](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai).
-
 
 <!-- Today is **NTU Convocation Day**! It means I'm no longer a Master's student – I am now a proud alumnus of the College of Computing and Data Science.
 
