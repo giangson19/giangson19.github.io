@@ -1,0 +1,15 @@
+---
+layout: page
+title: biography
+permalink: /biography/
+# description: A detailed account of my academic and professional journey
+nav: false
+---
+I am currently a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, working under the supervision of [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). My research focuses on **neural machine translation**, with broader interests in ***low-resource NLP*** and the ***trustworthiness of language models***.
+
+
+I earned my Master's degree in Data Science from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>, where my studies were generously funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>. I was nominated as the Class Champion for the MSc Data Science's Class of 2025.
+
+While at NTU, I served as a Research Intern at the <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, where I worked on the evaluation of Vision-Language Models (VLMs) under the guidance of [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). I also served as a Research Assistant for [Asst. Prof. Siddtharh Natarajan](https://linkedin.com/in/siddharth-natarajan-537564a) at Nanyang Business School, helping with data collection and transformation for econometrics analysis.
+
+Prior to my graduate studies, I spent three years at [One Mount](https://onemount.com/) as a Data Analyst, where I specialized in business intelligence, machine learning and data engineering. Before transitioning to data science and AI, I completed my Bachelor's degree in Finance at [National Economics University](https://en.neu.edu.vn/). My career shift was featured on the NTU CCDS Newsletter: [Nguyen Giang Son: From Finance to Future-Facing AI](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai).
