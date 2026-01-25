@@ -5,7 +5,7 @@ permalink: /biography/
 # description: A detailed account of my academic and professional journey
 nav: false
 ---
-I am currently a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, working under the supervision of [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). My research focuses on **neural machine translation**, with broader interests in ***low-resource NLP*** and the ***trustworthiness of language models***.
+I am currently a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>'s [College of Engineering and Computer Science](https://cecs.vinuni.edu.vn/), working under [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/) on the Machine Translation project. I also have broader interests in ***low-resource NLP*** and the ***interpretability of language models***.
 
 
 I earned my Master's degree in Data Science from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>, where my studies were generously funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>. I was nominated as the Class Champion for the MSc Data Science's Class of 2025.
