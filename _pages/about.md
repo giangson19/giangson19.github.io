@@ -36,7 +36,7 @@ I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight
 
 I earned my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>, funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>.  
 
-I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working on evaluation of VLMs under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). 
+I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/) on VLMs. 
 
 My current research focuses on **neural machine translation**, with broader interests in ***low-resource NLP*** and the ***interpretability of language models***.
 
