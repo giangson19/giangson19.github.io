@@ -2,7 +2,8 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: Giang Son Nguyen — NLP Researcher — RA @ VinUni # the website title (if blank, full name will be used instead)
+title: blank # the website title (if blank, full name will be used instead)
+browser_title: Giang Son Nguyen | NLP Researcher | RA @ VinUni
 first_name: Son
 middle_name: Giang
 last_name: Nguyen
