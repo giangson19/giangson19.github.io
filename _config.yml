@@ -2,13 +2,13 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
+title: Giang Son Nguyen — NLP Researcher — RA @ VinUni # the website title (if blank, full name will be used instead)
 first_name: Son
 middle_name: Giang
 last_name: Nguyen
 contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic portoflio.
+  Personal academic portfolio.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
