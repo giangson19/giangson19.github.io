@@ -2,15 +2,15 @@
 layout: about
 title: about
 permalink: /
-subtitle: NLP Researcher. <a href="/biography/">Bio</a>.
+subtitle: NLP Researcher. <a href="/bio/">Bio</a>.
 
 cv:
   enabled: false
 
-profile:
-  align: right
-  image: prof_pic.jpeg
-  image_circular: true # crops the image to make it circular
+# profile:
+  # align: right
+  # image: prof_pic.jpeg
+  # image_circular: true # crops the image to make it circular
   # more_info: >
   #   <p>555 your office number</p>
   #   <p>123 your address street</p>

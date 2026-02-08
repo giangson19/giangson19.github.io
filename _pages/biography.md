@@ -1,7 +1,7 @@
 ---
 layout: page
-title: biography
-permalink: /biography/
+title: bio
+permalink: /bio/
 # description: A detailed account of my academic and professional journey
 nav: false
 ---
