@@ -3,7 +3,7 @@ layout: distill
 title: Recent papers in flowchart understanding with VLMs
 date: 2025-06-23
 description: Summaries of recent papers about flowchart-to-code task. Adapted from my knowledge sharing session at Continental-NTU Corplab.
-tags: data-science, machine-learning, deep-learning, flowchart-understanding, vlm
+tags: data-science, machine-learning, deep-learning, flowchart-understanding, vlm, ai
 categories: research
 giscus_comments: true
 toc:

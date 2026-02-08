@@ -3,7 +3,7 @@ layout: post
 title: Quick introduction to Federated Learning
 date: 2025-04-05
 description: A short technical introduction to federated learning, a framework for privacy preserving machine learning.
-tags: data-science, machine-learning, data-privacy, deep-learning
+tags: data-science, machine-learning, data-privacy, deep-learning, ai
 categories: study
 giscus_comments: true
 toc:
