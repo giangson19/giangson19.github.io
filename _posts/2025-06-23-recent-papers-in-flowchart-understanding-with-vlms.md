@@ -26,7 +26,6 @@ authors:
 
 related_publications: true
 bibliography: recent_vlm_flowchart_papers.bib
-featured: true
 ---
 
 > This post does not contain my own research, just my takeaways from reading these papers.

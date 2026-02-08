@@ -87,8 +87,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Giang Son's Work # blog_name will be displayed in your blog page
-blog_description: notes from my professional and academic work
+# blog_name: Giang Son's Work # blog_name will be displayed in your blog page
+# blog_description: notes from my professional and academic work
 permalink: /blog/:title/
 lsi: false # produce an index for related posts
 
@@ -268,7 +268,7 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["data-analytics", "machine-learning", 'ai', 'data-science'] # these tags will be displayed on the front page of your blog
+display_tags: ['ai', 'data-science'] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
