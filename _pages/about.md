@@ -31,7 +31,7 @@ latest_posts:
 ---
 
 
-I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a> with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/) as a member of the [Medical Translation Project](https://vinuni-medical-mt.github.io/). 
+I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a> with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/).
 
 My current research focuses on **neural machine translation**, with broader interests in ***low-resource NLP*** and the ***interpretability of language models***.
 
