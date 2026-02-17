@@ -149,11 +149,11 @@ ninja.data = [{
           window.open("https://www.linkedin.com/in/nguyengiangson", "_blank");
         },
       },{
-        id: 'social-x',
-        title: 'X',
+        id: 'social-scholar',
+        title: 'Google Scholar',
         section: 'Socials',
         handler: () => {
-          window.open("https://twitter.com/nguyengiang_son", "_blank");
+          window.open("https://scholar.google.com/citations?user=hg2JmMIAAAAJ", "_blank");
         },
       },{
       id: 'light-theme',
