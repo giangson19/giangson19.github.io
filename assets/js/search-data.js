@@ -56,17 +56,6 @@ ninja.data = [{
             window.location.href = "/blog/renting-gpus-to-do-homework/";
           
         },
-      },{id: "post-quick-introduction-to-federated-learning",
-        
-          title: "Quick introduction to Federated Learning",
-        
-        description: "A short technical introduction to federated learning, a framework for privacy preserving machine learning.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/quick-introduction-to-federated-learning/";
-          
-        },
       },{id: "post-what-s-it-like-to-study-in-a-master-s",
         
           title: 'What’s it like to study in a Master’s? <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
@@ -76,39 +65,6 @@ ninja.data = [{
         handler: () => {
           
             window.open("https://giangson.me/blog/whats-it-like-to-study-in-a-masters/", "_blank");
-          
-        },
-      },{id: "post-gentle-introduction-to-linear-regression",
-        
-          title: "Gentle Introduction to Linear Regression",
-        
-        description: "A gentle introduction to linear regression.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/gentle-introduction-to-linear-regression/";
-          
-        },
-      },{id: "post-969-days-in-the-life-of-a-data-analyst",
-        
-          title: "969 days in the life of a Data Analyst",
-        
-        description: "A summary of what I did in my previous industry job.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/969-days-in-the-life-of-a-data-analyst/";
-          
-        },
-      },{id: "post-becoming-the-mentor-that-i-needed-when-i-was-younger",
-        
-          title: "Becoming the mentor that I needed when I was younger",
-        
-        description: "Recounting some of my tutoring experience.",
-        section: "Posts",
-        handler: () => {
-          
-            window.location.href = "/blog/becoming-the-mentor-that-i-needed-when-i-was-younger/";
           
         },
       },{id: "news-my-last-day-as-data-analyst-at-one-mount-group",
