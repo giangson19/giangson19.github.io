@@ -38,7 +38,7 @@ My current research focuses on **neural machine translation**, with broader inte
 
 I earned my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>, funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>. I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/) on VLMs. 
 
-*I will return in Fall 2026 to pursue a PhD in Computer Science at NTU.*
+*I will return in Fall 2026 to pursue my PhD in Computer Science at NTU ✨.*
 
 <!-- Prior my graduate studies, I spent three years at [One Mount](https://onemount.com/) as a **Data Analyst**. Before that, I did my Bachelor's in **Finance** at [National Economics University](https://en.neu.edu.vn/). (strange background, I know 😅 [I can explain](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai)) -->
 
