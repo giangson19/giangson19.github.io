@@ -42,41 +42,7 @@ ninja.data = [{
             window.location.href = "/blog/renting-gpus-to-do-homework/";
           
         },
-      },{id: "post-what-s-it-like-to-study-in-a-master-s",
-        
-          title: 'What’s it like to study in a Master’s? <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
-        
-        description: "Quick notes on how studying in a Master&#39;s differs from other levels",
-        section: "Posts",
-        handler: () => {
-          
-            window.open("https://giangson.me/blog/whats-it-like-to-study-in-a-masters/", "_blank");
-          
-        },
-      },{id: "news-my-last-day-as-data-analyst-at-one-mount-group",
-          title: '👋 My last day as Data Analyst at One Mount Group.',
-          description: "",
-          section: "News",},{id: "news-️-i-was-awarded-the-vingroup-science-and-technology-scholarship-for-master-39-s-study",
-          title: '✈️ I was awarded the Vingroup Science and Technology Scholarship for Master&amp;#39;s study....',
-          description: "",
-          section: "News",handler: () => {
-              window.location.href = "/news/2024_07_06_vingroup_scholarship/";
-            },},{id: "news-i-have-started-my-master-s-study-in-data-science-at-nanyang-technological-university",
-          title: '📚 I have started my Master’s study in Data Science at Nanyang Technological...',
-          description: "",
-          section: "News",},{id: "news-i-am-joining-continental-ntu-corporate-lab-as-an-intern-in-the-ai-for-software-engineering-project",
-          title: '👨🏻‍💻 I am joining Continental-NTU Corporate Lab as an intern in the AI...',
-          description: "",
-          section: "News",},{id: "news-we-submitted-a-technology-disclosure-for-a-novel-multi-step-vlm-based-system",
-          title: '💡 We submitted a Technology Disclosure for a novel multi-step VLM-based system.',
-          description: "",
-          section: "News",},{id: "news-i-graduated-from-ntu-i-was-nominated-class-champion-of-the-msc-data-science-2025-cohort-my-story-was-featured-in-ntu-ccds-s-newsletter-from-finance-to-future-facing-ai",
-          title: '🎓 I graduated from NTU. 🏆 I was nominated Class Champion of the...',
-          description: "",
-          section: "News",},{id: "news-i-m-joining-vinuni-cecs-as-a-research-assistant-working-on-the-machine-translation-project",
-          title: '🏫 I’m joining VinUni CECS as a Research Assistant, working on the Machine...',
-          description: "",
-          section: "News",},{
+      },{
       id: 'light-theme',
       title: 'Change theme to light',
       description: 'Change the theme of the site to Light',
