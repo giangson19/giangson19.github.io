@@ -122,15 +122,15 @@ disqus_shortname: giangson-blog # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  # - name: medium.com
-  #   rss_url: https://medium.com/@al-folio/feed
-  - name: Giang Son's Blog
-    posts:
-      - url: https://giangson.me/blog/whats-it-like-to-study-in-a-masters/
-        published_date: 2025-03-15
-        categories: study
-        tags: data-science
+# external_sources:
+#   # - name: medium.com
+#   #   rss_url: https://medium.com/@al-folio/feed
+#   - name: Giang Son's Blog
+#     posts:
+#       - url: https://giangson.me/blog/whats-it-like-to-study-in-a-masters/
+#         published_date: 2025-03-15
+#         categories: study
+#         tags: data-science
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -195,14 +195,14 @@ exclude:
   - readme_preview/
   - vendor
   - _pages/projects.md
-  # - _pages/repositories.md
   # - _pages/publications.md
-  # - _pages/teaching.md
+  - _pages/teaching.md
   - _pages/dropdown.md
-  # - _pages/profiles.md
-  # - _pages/cv.md
+  - _pages/profiles.md
+  - _pages/cv.md
   - _posts/samples/
   - _pages/repositories
+  - _news/
 
 keep_files:
   - CNAME
