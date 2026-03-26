@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
+title: Publications
 # description: coming soon.
 nav: false
 nav_order: 2

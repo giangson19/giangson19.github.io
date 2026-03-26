@@ -1,6 +1,6 @@
 ---
 layout: page
-title: bio
+title: Bio
 permalink: /bio/
 # description: A detailed account of my academic and professional journey
 nav: false

@@ -1,7 +1,7 @@
 ---
 layout: profiles
 permalink: /people/
-title: people
+title: People
 description: supervisors and mentees
 nav: false
 nav_order: 7

@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: <em>NLP Researcher.</em>
 # <a href="/bio/">Bio</a>.
