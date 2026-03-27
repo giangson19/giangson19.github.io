@@ -9,7 +9,18 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "post-assorted-notes-from-cecs1031",
+  },{id: "post-into-the-sae-verse",
+        
+          title: "Into the SAE-verse",
+        
+        description: "Introducing Sparse Autoencoders for mechanistic interpretability.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/into-the-sae-verse/";
+          
+        },
+      },{id: "post-assorted-notes-from-cecs1031",
         
           title: "Assorted Notes from CECS1031",
         
