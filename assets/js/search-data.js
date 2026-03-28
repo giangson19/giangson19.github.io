@@ -45,9 +45,9 @@ ninja.data = [{
             window.location.href = "/blog/cecs1031-assorted-notes/";
           
         },
-      },{id: "post-recent-papers-in-flowchart-understanding-with-vlms",
+      },{id: "post-flowing-with-the-charts",
         
-          title: "Recent papers in flowchart understanding with VLMs",
+          title: "Flowing with the charts",
         
         description: "Summaries of recent papers about flowchart-to-code task. Adapted from my knowledge sharing session at Continental-NTU Corplab.",
         section: "Posts",
