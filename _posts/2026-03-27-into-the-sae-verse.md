@@ -34,7 +34,7 @@ toc:
       - name: SAE Limitations
 ---
 
-> These are my personal notes in preparation for a reading group presentation at VinUni. They cover essential background on Sparse Autoencoders (SAEs), enough to understand the paper [Finding the Translation Switch (Wu et al., AAAI 2026)](https://arxiv.org/abs/2506.02803). <br> Slides of the presentation: [Google Slides](https://docs.google.com/presentation/d/1tZuFX1bNB8s0XCFhBtSCZa1CnZcWfd-ujhUh9rlZEw0/edit?usp=sharing).
+> These are my personal notes in preparation for a reading group presentation at VinUni. They cover essential background on Sparse Autoencoders (SAEs), enough to understand the paper [Finding the Translation Switch (Wu et al., AAAI 2026)](https://arxiv.org/abs/2601.11019). <br> Slides of the presentation: [Google Slides](https://docs.google.com/presentation/d/1tZuFX1bNB8s0XCFhBtSCZa1CnZcWfd-ujhUh9rlZEw0/edit?usp=sharing).
 
 ## **Residual Stream**
 
@@ -149,6 +149,7 @@ SAE features are also learned approximations, not ground truth. The decompositio
 
 More fundamentally, SAEs give you a snapshot of one layer at one token position. They don't capture how information flows across layers or how features compose over the forward pass. If you want to understand circuits—where early features feed into later ones to produce complex behavior—SAEs alone won't get you there. They tell you what features are present; understanding how those features interact requires additional machinery.
 
+For example, the aforementioned paper [Finding the Translation Switch](https://arxiv.org/abs/2601.11019) (Wu et al., 2026) using SAEs only they find features that initiate "translation mode"—but this doesn't answer the broader question of which mechanism actually converts text from one language to another, or  which components identify the target language versus which components preserve meaning. For the second question, see [Disentangling meaning from language in LLM-based machine translation](https://arxiv.org/abs/2602.04613) (Lasnier et al., 2026), which uses causal interventions—ablation and steering vectors on attention heads—to operate directly on internal components rather than interpreting through SAE features. The first question remains an open problem.
 
 ---
 
@@ -162,4 +163,5 @@ More fundamentally, SAEs give you a snapshot of one layer at one token position.
 6. Lieberum, T., et al. [Gemma Scope](https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/). Google DeepMind, 2024.
 7. He, Z., et al. [Llama Scope](https://huggingface.co/OpenMOSS-Team/Llama-Scope). OpenMOSS, 2024.
 8. Jansen, L. [Superposition is not "just" neuron polysemanticity](https://www.alignmentforum.org/posts/8EyCQKuWo6swZpagS/superposition-is-not-just-neuron-polysemanticity). Alignment Forum, 2024.
-9. Wu, Z., et al. [Finding the Translation Switch: Discovering and Exploiting the Task-Initiation Features in LLMs](https://arxiv.org/abs/2506.02803). AAAI, 2026.
+9. Wu, X., et al. [Finding the Translation Switch: Discovering and Exploiting the Task-Initiation Features in LLMs](https://arxiv.org/abs/2601.11019). AAAI, 2026.
+10. Lasnier, T., et al. [Disentangling meaning from language in LLM-based machine translation](https://arxiv.org/abs/2602.04613). arXiv, 2026.
