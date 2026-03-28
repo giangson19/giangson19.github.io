@@ -23,7 +23,12 @@ authors:
     url: "https://giangson19.github.io/"
     affiliations:
       name: College of Engineering and Computer Science, VinUniversity
-
+  - name: Claude
+    url: "https://claude.ai/"
+  - name: ChatGPT
+    url: "https://chat.openai.com/"
+  - name: Gemini
+    url: "https://gemini.google.com/"
 
 categories: teaching
 
@@ -86,7 +91,7 @@ _styles: >
 
 Dear students and readers,
 
-I had an awesome Fall 2025 semester working as Teaching Assistant for the course CECS1031 Computational Thinking at VinUni. During this period, I spent an meaningful amount of time writing guides and revision materials for the students in that course. I bundled all of them together in this megathread.
+I had an awesome Fall 2025 semester working as Teaching Assistant for the course CECS1031 Computational Thinking at VinUni. During this period, I spent a meaningful amount of time writing guides and revision materials for the students in that course. I bundled all of them together in this megathread.
 
 Some important notes: 
 - This isn't the official lecture notes. The only official materials are the content that Prof. Cha gives. This means that some of the content may be added or removed compared to what I wrote here. I have re-iterated several times throughout that this alone might not be sufficient to get full marks in the exams.
@@ -108,13 +113,13 @@ We hope you’ve got a positive impression from this course. We know some of you
 
 Let’s take an example. When I was eight, my mother requested me to “wash the dishes”.
 
-I used to joke about the literal meaning of that phrase: “I’ll only wash the dishes, and not the bowls, the chopsticks, the pans, etc.” Of course my mom didn’t mean literally “just the dishes”. She is using the phrase “washing the dishes” to refer to the entire process of putting all the equipment we used for cooking and eating into the sink, clean them, then leave them to dry. But it would be a mouthful to say “Son, wash the pans and the pot and the dishes and the bowls…” every meal. Instead, my mother taught me what “wash the dishes” meant, and just used only that phrase afterwards. 
+I used to joke about the literal meaning of that phrase: “I’ll only wash the dishes, and not the bowls, the chopsticks, the pans, etc.” Of course my mom didn’t mean literally “just the dishes”. She is using the phrase “washing the dishes” to refer to the entire process of putting all the equipment we used for cooking and eating into the sink, cleaning them, then leaving them to dry. But it would be a mouthful to say “Son, wash the pans and the pot and the dishes and the bowls…” every meal. Instead, my mother taught me what “wash the dishes” meant, and just used only that phrase afterwards. 
 
 This is an example of **abstraction**: focusing on the most relevant information while leaving out unnecessary detail.
 
 I can extend this **abstraction** kind of thinking to other examples: When you text your boss, you’ll only say “I’ll send you the report next Monday”. “Sending the report” is an abstraction – how you make the report and when you send it is up to you. It would be burdensome to include all those details into the text message; besides, your boss probably only needs the report, not the knowledge of how you make it. Perhaps you already know this, then you are already using abstraction – now you know it has a name.
 
-But, this knowledge might be useful to your teammate, so maybe you need to tell them what to do step-by-step in great details. 
+But, this knowledge might be useful to your teammate, so maybe you need to tell them what to do step-by-step in great detail. 
 
 1. Collect and analyze the data.
 2. Create charts to visualize key findings.
@@ -131,7 +136,7 @@ I hope these short examples are enough to convince you that computational thinki
 
 Understanding how computational thinking may be useful in real-life scenarios is one of our objectives in this course. Throughout the course materials, we will give you the tools by which you can analyze a situation and come up with “computational” solutions (via explaining concepts like abstraction, decomposition, algorithm, pattern recognition, complexity, and many more). Again, I must emphasize, “computational” doesn’t mean coding – **we don’t expect you to code**. It’s more or less a structured, logical way of thinking about real world events. 
 
-Another thing we hope you learn is the power and limitation of software. Some software (say, AI tools like ChatGPT) are very powerful, but as casual users, we may not fully understand what they can and cannot do (you will be surprised by how bad they are at certain tasks, or how they can be used in harmful way), when to use or not use them. That’s why we have the presentation. We merely ask you to take a look at existing software, try to use them for yourselves, and see what they are like, perhaps do a case study or analyze the impact of those software.
+Another thing we hope you learn is the power and limitation of software. Some software (say, AI tools like ChatGPT) are very powerful, but as casual users, we may not fully understand what they can and cannot do (you will be surprised by how bad they are at certain tasks, or how they can be used in a harmful way), when to use or not use them. That’s why we have the presentation. We merely ask you to take a look at existing software, try to use them for yourselves, and see what they are like, perhaps do a case study or analyze the impact of those software.
 
 ---
 
@@ -139,13 +144,13 @@ Another thing we hope you learn is the power and limitation of software. Some so
 
 To help you review for the midterm, I’ve put together a short recap of key concepts from the lectures. ***Please don’t rely on this recap alone to pass the test*** because it can’t cover every little detail***,*** but it’s meant to help you see the big picture of what we’ve learnt. In fact, I have temporarily left out OOP (Object oriented programming) due to time shortage. 
 
-Here’s my advice as your TA: at the very least, make sure you understand every item in this list. Search for each item (say, Abstraction, or Loops) in the slides, and consult your favorite AI tool, or message the ****teaching team until you have a good grasp of the concepts.
+Here’s my advice as your TA: at the very least, make sure you understand every item in this list. Search for each item (say, Abstraction, or Loops) in the slides, and consult your favorite AI tool, or message the teaching team until you have a good grasp of the concepts.
 
 ### Lecture 1: Introduction to Computational Thinking Concept
 
 - **Computational Thinking (CT) is Problem Solving in Software:** It’s about figuring out how to design solutions that work well. For example, solutions that are fast, efficient, or easy to scale up. It also means thinking carefully about trade-offs (like balancing speed, cost, or simplicity).
 - **4 Components of Computational Thinking**
-    - Decomposition Breaking a complex problem into smaller, more manageable parts.
+    - **Decomposition:** Breaking a complex problem into smaller, more manageable parts.
     **Example**: You’re planning a party. Instead of stressing about it all at once, you divide the tasks into:
         - choosing a date and location,
         - sending invitations,
@@ -168,7 +173,7 @@ Here’s my advice as your TA: at the very least, make sure you understand every
         - 🚗 Drive (faster but costs more)
         - 🚲 Bike (healthy but depends on weather)
         
-        Designing your algorithm means deciding which route and method gets you there most efficiently for your priorities. (in my situation, I always take the bus – you might choose different).
+        Designing your algorithm means deciding which route and method gets you there most efficiently for your priorities. (in my situation, I always take the bus – you might choose differently).
         In computing, algorithm design is the same: choosing between different approaches (e.g., bubble sort vs. merge sort) depending on trade-offs in speed, memory, or simplicity.
         
 
@@ -304,7 +309,7 @@ Here’s my advice as your TA: at the very least, make sure you understand every
     
 - **Search and sort** are classic example of problems that need to be solved with efficient algorithms. Imagine you are in a huge library with millions of shelves. How would you search your favorite books? Or, as the librarian, how would you sort the books in alphabetical order?
     - In practice, the best search and sort algorithms have been well-known, so it’s unlikely that we will discover a better one in this class. But, search and sort are very good examples to teach about complexity and algorithm analysis.
-- **Complexity:** Why analyze algorithms at all? ****Turns out, there are a few different ways to search for your favorite in a sea of books, but as you will see, some of them are more efficient and takes less processing steps than others. We call this the “computational complexity” of the algorithm, denoted by O(…). This is called big-O notation. **Big O notation** is a special language to tell us **how fast or slow an algorithm grows** as the input becomes larger.
+- **Complexity:** Why analyze algorithms at all? ****Turns out, there are a few different ways to search for your favorite book in a sea of books, but as you will see, some of them are more efficient and takes less processing steps than others. We call this the “computational complexity” of the algorithm, denoted by O(…). This is called big-O notation. **Big O notation** is a special language to tell us **how fast or slow an algorithm grows** as the input becomes larger.
     - When you devise a new algorithm, you can always analyze its complexity. This will tell how efficient (relatively), and how good, your algorithm is. Programmers typically do their best to come up with as efficient algorithms as possible.
 - Search algorithms:
     - **Sequential Search (Linear Search):** This method checks elements one by one until a match is found; applicable to unordered lists. If you have `n` books, this algorithm, on average, will take `n` steps. We say it has a complexity of O(n) (reads: O of n) in the average case.
@@ -321,7 +326,7 @@ Here’s my advice as your TA: at the very least, make sure you understand every
             After one round, the largest number “bubbles up” to the end (5). You repeat this process until the whole list is sorted.
             
         
-        This algorithm is incredibly inefficient because it compares and swaps numbers lots and lots of time. If we analyze its complexity, it comes to O(n^2).
+        This algorithm is incredibly inefficient because it compares and swaps numbers lots and lots of times. If we analyze its complexity, it comes to O(n^2).
         
     - **Selection Sort:** Selection Sort works by repeatedly finding the smallest number and moving it to the front.
         
@@ -349,9 +354,9 @@ Thanks for reaching the end. You might have noticed that I’m already applying 
 
 - Decomposition: breaking hundreds of slides down to digestible concepts
 - Abstraction: explaining each concept briefly without going into details
-- Pattern recognition: understand non-CS students usually prefer and tailor the tone & content accordingly.
+- Pattern recognition: understand what non-CS students usually prefer and tailor the tone & content accordingly.
 
-It goes to show how CT can be applied it most problems, even when you don’t recognize it.
+It goes to show how CT can be applied to most problems, even when you don’t recognize it.
 
 ---
 
@@ -406,7 +411,7 @@ Another example where we need to check more than one or two conditions. Imagine 
 
 <img src="/assets/img/posts/revising_programming_concepts/image%203.png" style="width:100%;" />
 
-You can also checks if both conditions are true at the same time using the `&&` (and) sign. For example `day == 24 && month == 12` will print “Is Christmas!” if day is 24 AND month is 12. Because month is 12 but day is 31, it prints “Just a normal day.”
+You can also checks if both conditions are true at the same time using the `&&` (and) sign. For example `day == 24 && month == 12` will print "It's Christmas Eve!" if day is 24 AND month is 12. Because month is 12 but day is 31, it prints “Just a normal day.”
 
 <img src="/assets/img/posts/revising_programming_concepts/image%204.png" style="width:100%;" />
 
@@ -534,19 +539,18 @@ System.out.println(i);
 It prints the current value of i.
 
 1. After printing, the loop increases i by 1.
-2. It repeats the process until i becomes greater than or equal to 5.
+2. It repeats the process until i becomes greater than 5.
 
 When tracking what a loop does, it helps to write down how things change after each loop run (we call that an “iteration”):
 
-| Iteration | **Value of** i | **Printed output** | is i < 5? |
+| Iteration | **Value of** i | **Printed output** | is i <= 5? |
 | --- | --- | --- | --- |
 | 1st | 1 | 1 | yes, print i |
 | 2nd | 2 | 2 | yes, print i |
 | 3rd | 3 | 3 | yes, print i |
 | 4th | 4 | 4 | yes, print i |
 | 5th | 5 | 5 | yes, print i |
-| 6th | 6 | 6 | no, don’t print i.
-stop the loop. |
+| 6th | 6 | — | no, don't print i. stop the loop. |
 
 So that’s why in the output, you see it prints all the values 1 2 3 4 5, not just 5 or just 1.
 
@@ -557,6 +561,7 @@ for (int i = 1; i <= 5; i = i + 1) {
     if (i % 2 == 0) {
         System.out.println(i);
     }
+}
 ```
 
 <img src="/assets/img/posts/revising_programming_concepts/image%209.png" style="width:100%;" />
@@ -835,7 +840,7 @@ Example: Let’s insert 6 to this tree:
 
 Deleting is a bit tricky, because if we remove a parent node, it will leave a “gap”.
 
-For example: Removing 3 from the previous tree would make leave a gap 
+For example: Removing 3 from the previous tree would leave a gap 
 
 ```java
         8
@@ -959,9 +964,9 @@ Take this tree, let’s say we want to remove 8:
              11
 ```
 
-Suppose we want the take the successor (smallest item on the right side), which is 10.
+Suppose we want to take the successor (smallest item on the right side), which is 10.
 
-First, we copy 10 to replace 8 (notice that the original 10 is still there). Then, delete 10 and replace it with its successor, which is 11 in this case. [Since we 10 itself is the smallest value on the right hand of 8, 10 cannot have a predecessor.] 
+First, we copy 10 to replace 8 (notice that the original 10 is still there). Then, delete 10 and replace it with its successor, which is 11 in this case. [Since 10 itself is the smallest value on the right hand of 8, 10 cannot have a predecessor.] 
 
 ```java
 // copy 10 to replace 8 
@@ -974,8 +979,6 @@ First, we copy 10 to replace 8 (notice that the original 10 is still there). The
              11
 ```
 
-#### **2e. Skewed/ Balanced Trees**
-
 ```java
 // promote 11 into 10's place
           10
@@ -983,11 +986,13 @@ First, we copy 10 to replace 8 (notice that the original 10 is still there). The
         4    12
             /  \
           11    15
-          
-          
+
+
 ```
 
-Depending on the order in which elements are inserted, the BST will look different. That is, even though the elements are the same, the order in which they are inserted will determine what the tree look like. 
+#### **2e. Skewed/ Balanced Trees**
+
+Depending on the order in which elements are inserted, the BST will look different. That is, even though the elements are the same, the order in which they are inserted will determine what the tree looks like. 
 
 For example, with these same items: 1, 2, 3, 4, 5
 
@@ -1223,7 +1228,7 @@ Now check again, 9 ≤ 10 is satisfied → stop.
 
 #### 3d. Deletion
 
-What happens we where want to delete from a heap? When deleting from a heap, what we most often do is removing the root node (it’ll make sense later).
+What happens when we want to delete from a heap? When deleting from a heap, what we most often do is removing the root node (it’ll make sense later).
 
 So how to remove the root node while keeping the heap property?
 
@@ -1628,7 +1633,7 @@ Different story — same recursion pattern.
 ---
 ## Revision on Algorithms (Module 7)
 
-This tutorial gives you a **gentle, intuitive introduction to algorithms**. We will avoid heavy math and focus on *ideas*, *examples*, and *step-by-step thinking*.
+This tutorial gives you a **gentle, intuitive introduction to algorithms**. We will avoid heavy math and focus on *ideas*, *examples*, and *step-by-step thinking*.
 
 We will cover:
 
@@ -1637,13 +1642,13 @@ We will cover:
 3. Dijkstra’s Algorithm
 4. Minimum Spanning Tree (MST)
 
-Throughout the tutorial, we will use **small toy examples** so you can clearly see how each algorithm works.
+Throughout the tutorial, we will use **small toy examples** so you can clearly see how each algorithm works.
 
 
 
 ### 1. What Is an Algorithm?
 
-An **algorithm** is simply a **step-by-step procedure** to solve a problem.
+An **algorithm** is simply a **step-by-step procedure** to solve a problem.
 
 Think of a recipe:
 
@@ -1666,17 +1671,17 @@ Algorithms work the same way:
 Imagine a salesman who:
 
 - Starts from a city
-- Must visit **every other city exactly once**
+- Must visit **every other city exactly once**
 - Must return to the starting city
-- Wants to travel the **shortest total distance**
+- Wants to travel the **shortest total distance**
 
-This is called the **Traveling Salesman Problem (TSP)**.
+This is called the **Traveling Salesman Problem (TSP)**.
 
 
 
 #### Using a Distance Matrix
 
-We represent distances using a **distance matrix**.
+We represent distances using a **distance matrix**.
 
 Example: 4 cities (A, B, C, D)
 
@@ -1712,9 +1717,9 @@ Step-by-step distance:
 
 We can compare this with other routes and choose the shortest.
 
-But, how many possible routes can we take? Since we have 4 cities, there are 4! = 24 possible routes to consider. Now consider just 8 cities, that 8! = 40320 combinations. As we scale up the number of destinations, the number of combinations rises quickly and it soon becomes inefficient to consider all the paths.
+But, how many possible routes can we take? Since we have 4 cities and fix the starting city, there are 3! = 6 possible routes to consider. Now consider just 8 cities, that's 7! = 5040 combinations. As we scale up the number of destinations, the number of combinations rises quickly and it soon becomes inefficient to consider all the paths.
 
-That’s why we need some smarter algorithms
+That's why we need some smarter algorithms.
 
 
 
@@ -1722,9 +1727,9 @@ That’s why we need some smarter algorithms
 
 #### Core Idea
 
-A **greedy algorithm**:
+A **greedy algorithm**:
 
-- Makes the **best choice at the current step**
+- Makes the **best choice at the current step**
 - Does not look far into the future
 
 Think of it as:
@@ -1744,26 +1749,26 @@ Greedy algorithms are:
 
 **Rule**:
 
-- Always go to the **nearest unvisited city**
+- Always go to the **nearest unvisited city**
 
 Start at city A.
 
 Step-by-step:
 
-1. From A, nearest city is **B (distance 2)**
+1. From A, nearest city is **B (distance 2)**
     
     <img src="/assets/img/posts/revising_algorithms/image.png" style="width:100%;" />
     
-2. From B, nearest unvisited city is **D (distance 4)** (note that we can’t return to A now, so we have to move to the next nearest point which is D)
+2. From B, nearest unvisited city is **D (distance 4)** (note that we can’t return to A now, so we have to move to the next nearest point which is D)
     
     <img src="/assets/img/posts/revising_algorithms/image%201.png" style="width:100%;" />
     
-3. From D, nearest unvisited city is **C (distance 3)** (we can’t revisit A and B, so we have to move on to C)
+3. From D, nearest unvisited city is **C (distance 3)** (we can’t revisit A and B, so we have to move on to C)
 4. Return to A (distance 9)
 
 Route: A → B → D → C → A
 
-Total distance = **18**
+Total distance = **18**
 
 This is easy and fast—but not guaranteed to be the best solution.
 
@@ -1773,7 +1778,7 @@ This is easy and fast—but not guaranteed to be the best solution.
 
 #### What Problem Does It Solve?
 
-Dijkstra’s algorithm finds the **shortest path from one starting node to all other nodes**.
+Dijkstra’s algorithm finds the **shortest path from one starting node to all other nodes**.
 
 It answers questions like:
 
@@ -1796,7 +1801,7 @@ Cities and roads:
 - B → D (4)
 - C → D (2)
 
-Goal: Find shortest path from **A** to all others.
+Goal: Find shortest path from **A** to all others.
 
 
 
@@ -1835,8 +1840,8 @@ Goal: Find shortest path from **A** to all others.
 Dijkstra’s algorithm:
 
 - Expands outward from the start
-- Always picks the **closest unvisited node**
-- Uses greedy thinking, but **guarantees correctness** (when all edges are non-negative)
+- Always picks the **closest unvisited node**
+- Uses greedy thinking, but **guarantees correctness** (when all edges are non-negative)
 
 
 
@@ -1844,11 +1849,11 @@ Dijkstra’s algorithm:
 
 #### What Is a Spanning Tree?
 
-A **spanning tree**:
+A **spanning tree**:
 
 - Connects all nodes
-- Has **no cycles**
-- Uses the **minimum total edge weight**
+- Has **no cycles**
+A **minimum spanning tree (MST)** is the spanning tree with the **smallest total edge weight**.
 
 Think of building roads to connect cities as cheaply as possible.
 
@@ -1867,11 +1872,11 @@ Cities and costs:
 
 #### Building an MST (Greedy Idea): **Kruskal’s Algorithm**
 
-**Step 1:** Pick the smallest edge → B—C (1)
+**Step 1:** Pick the smallest edge → B—C (1)
 
-**Step 2:** Next smallest → A—B (2)
+**Step 2:** Next smallest → A—B (2)
 
-**Step 3:** Next smallest that does NOT form a cycle → B—D (4)
+**Step 3:** Next smallest that does NOT form a cycle → B—D (4)
 
 - For example, you cannot choose A-C. A–B and B-C already exists, so if you connect A–C it would form a cycle of nodes A, B, C.
 
@@ -1892,13 +1897,13 @@ They all:
 
 - Use graphs
 - Use step-by-step decision making
-- Balance **speed vs optimality**
+- Balance **speed vs optimality**
 
 
 
 ### 7. Final Takeaways
 
-- Algorithms are **recipes for problem-solving**
+- Algorithms are **recipes for problem-solving**
 - Graph problems appear everywhere (maps, networks, AI)
 - Greedy algorithms are simple and fast
 - Dijkstra guarantees shortest paths
@@ -1928,9 +1933,9 @@ That’s just one example of how computational algorithm changed an industry and
 
 If you look for AI+X or computational X where X is marketing, advertising, finance, real estate,… or even chemistry, physics,… or economics, traffic (yes, computer algorithms can be used to solve traffic jams), sports!!, etc. you’re bound to find similar success stories. Or, you might even find failure stories as well, which is also suitable for the project. In fact, it is almost impossible to find any field that hasn’t been impacted by computational thinking or generative AI in some way.
 
-You all did great in the Project #1, but here are some advice from myself to help guide you on Project #2:
+You all did great in the Project #1, but here is some advice from myself to help guide you on Project #2:
 
-- Don’t just list out the “features” or the introduction of a company/ product or go too into too much technical explanation. It’s tempting just to say “Spotify uses both content-based and collaborative filtering. They work using deep learning and stuff…”. This is what infomercials do, and it doesn’t make for an interesting report.
+- Don’t just list out the “features” or the introduction of a company/ product or go into too much technical explanation. It’s tempting just to say “Spotify uses both content-based and collaborative filtering. They work using deep learning and stuff…”. This is what infomercials do, and it doesn’t make for an interesting report.
 - Find out **why** a feature or strategy is successful or unsuccessful. For example: users like Spotify’s recommendation because it can find new songs with similar vibes or feelings, not just recommending the same artists or genres again and again.
 - Try to specify the **impacts** of applying computational thinking/AI. For example: users discover new songs more easily thanks to the recommendation, and so they are more likely to keep using Spotify.
 - If you find something that is interesting or surprising to you, share it with us. We love to hear what you have learnt. But keep it concise and brief.
@@ -1956,7 +1961,7 @@ Here’s what I expect to see in a short, 1-2 paragraph proposal (Prof. Cha may 
 
 - The field/industry/area/company/product that your case study is about. For example: Computational Finance, AI + Music recommendation, AI + preventing traffic accidents, AI + cloth try-on in fashion etc.
 - What aspect you intend to examine. For example: The technical detail? The macro-effect on the field/industry? The benefit to the company? The impacts on the end users?
-- What you expect to learn from the case study. For example: Does AI/ Computational Thinking has a good or bad effect in that case study? What makes it good/bad, or how does AI/CT cause the negative/positive impacts?
+- What you expect to learn from the case study. For example: Does AI/ Computational Thinking have a good or bad effect in that case study? What makes it good/bad, or how does AI/CT cause the negative/positive impacts?
 
 Although it is recommended that you include as much details as needed, it is okay if you leave some information vague. 
 
@@ -2021,7 +2026,7 @@ In short, MedComms brings together computational thinking, advanced AI, and trus
 
 So what makes this a decent start up idea and a good pitch? Well, a **startup pitch is simply: here's a problem, here's how I'd solve it, and here's why it would work.**  
 
-First of all, you may have noticed that I didn’t start with technology, AI or computational techniques – even though we’re in a CT class. **I started with a real problem**. And a**l**l successful startups started the same way: with a real-world problem that demands a solution which hasn’t existed. 
+First of all, you may have noticed that I didn’t start with technology, AI or computational techniques – even though we’re in a CT class. **I started with a real problem**. And all successful startups started the same way: with a real-world problem that demands a solution which hasn’t existed. 
 
 **The problem can be something that annoys you personally in everyday life**. For me, it’s: bad air quality, terrible traffic, time-consuming cooking, etc. For you it might be: how to study with minimal efforts, how to choose your outfit for a given day, etc. Or **it can be something larger and more abstract**: world peace, sustainable agriculture, international commerce, etc. As long as it is a problem that needs solving, it should be okay for this project.
 
