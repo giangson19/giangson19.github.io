@@ -695,7 +695,7 @@ footer.sticky-bottom {
 // Publications
 
 .publications {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
 
   h1 {
     color: var(--global-theme-color);
@@ -758,6 +758,10 @@ footer.sticky-bottom {
 
       .title {
         font-weight: bolder;
+
+        .abbr {
+          margin-right: 0.4em;
+        }
       }
 
       .author {
@@ -909,6 +913,9 @@ html.transition *:after {
 
 // Extra Markdown style (post Customization)
 .post {
+  > h3 {
+    font-weight: 400;
+  }
   .post-meta {
     color: var(--global-text-color-light);
     font-size: 0.875rem;
