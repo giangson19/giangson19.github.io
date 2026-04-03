@@ -32,10 +32,10 @@ latest_posts:
 ---
 
 
-<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.5em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, working on [the machine translation project](https://vinuni-medical-mt.github.io/).
+<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.5em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>. I semi-lead [the machine translation project](https://vinuni-medical-mt.github.io/).
  <!-- with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). -->
 
  <img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.5em;vertical-align:middle"> I received my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>, where I was fully funded by the <a href="https://www.ntu.edu.sg/graduate-college/admissions/scholarships/vingroup-graduate-scholarship" style="font-weight:bold">Vingroup Graduate Scholarship</a>.
 <!-- I was a Research Intern at <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, working under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/) on VLMs.  -->
 
-*I will return for my PhD ✨.*
+*✨ I will return for my PhD.*
