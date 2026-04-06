@@ -23,13 +23,33 @@
             "authors": [
               {% for author in page.authors %}
               {
-                "author": "{{ author.name }}",
-                "authorURL": "{{ author.url }}",
+                "author": {{ author.name | jsonify }},
+                "authorURL": {{ author.url | jsonify }},
                 "affiliations": [
-                  {
-                    "name": "{{ author.affiliations.name }}",
-                    "url": "{{ author.affiliations.url }}"
-                  }
+                  {% if author.affiliations[0] %}
+                    {% for affiliation in author.affiliations %}
+                    {
+                      "name": {{ affiliation.name | jsonify }},
+                      "url": {{ affiliation.url | default: '' | jsonify }},
+                      "logo": {{ affiliation.logo | default: '' | jsonify }},
+                      "logoAlt": {{ affiliation.logoAlt | default: '' | jsonify }}
+                    }{% if forloop.last == false %},{% endif %}
+                    {% endfor %}
+                  {% elsif author.affiliations.name %}
+                    {
+                      "name": {{ author.affiliations.name | jsonify }},
+                      "url": {{ author.affiliations.url | default: '' | jsonify }},
+                      "logo": {{ author.affiliations.logo | default: '' | jsonify }},
+                      "logoAlt": {{ author.affiliations.logoAlt | default: '' | jsonify }}
+                    }
+                  {% elsif author.affiliation %}
+                    {
+                      "name": {{ author.affiliation | jsonify }},
+                      "url": {{ author.affiliationURL | default: '' | jsonify }},
+                      "logo": {{ author.affiliationLogo | default: '' | jsonify }},
+                      "logoAlt": {{ author.affiliationLogoAlt | default: '' | jsonify }}
+                    }
+                  {% endif %}
                 ]
               }{% if forloop.last == false %},{% endif %}
               {% endfor %}

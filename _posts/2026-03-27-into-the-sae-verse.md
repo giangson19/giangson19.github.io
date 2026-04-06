@@ -12,7 +12,12 @@ authors:
   - name: Giang Son Nguyen
     url: "https://giangson19.github.io/"
     affiliations:
-      name: VinUniversity <br> Nanyang Technological University (Starting Fall 2026)
+      - url: "https://vinuni.edu.vn/"
+        logo: "/assets/img/vinuni_favicon.webp"
+        logoAlt: "VinUniversity"
+      - url: "https://www.ntu.edu.sg/"
+        logo: "/assets/img/ntu_favicon.png"
+        logoAlt: "NTU"
   - name: Claude Opus 4.5
     url: "https://www.anthropic.com/"
 

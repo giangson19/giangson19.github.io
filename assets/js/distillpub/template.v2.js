@@ -2070,37 +2070,50 @@ d-appendix > distill-appendix {
   // import style from '../styles/d-byline.css';
 
   function bylineTemplate(frontMatter) {
+    const authorLinks = frontMatter.authors
+      .map((author) =>
+        author.personalURL
+          ? `<a class="name" href="${author.personalURL}">${author.name}</a>`
+          : `<span class="name">${author.name}</span>`
+      )
+      .join(", ");
+
+    const renderedAffiliations = [];
+    let hasOnlyLogoAffiliations = true;
+    const seenAffiliations = new Set();
+    for (const author of frontMatter.authors) {
+      const affiliations = author.affiliations || [];
+      for (const affiliation of affiliations) {
+        const key = `${affiliation.name || ""}|${affiliation.url || ""}|${affiliation.logo || ""}`;
+        if (seenAffiliations.has(key)) {
+          continue;
+        }
+        seenAffiliations.add(key);
+
+        const logo = affiliation.logo
+          ? `<img src="${affiliation.logo}" alt="${affiliation.logoAlt || affiliation.name || "Affiliation"}" style="height:1.8em;vertical-align:middle;margin-right:0.35em;">`
+          : "";
+        const hasName = Boolean((affiliation.name || "").trim());
+        if (!affiliation.logo || hasName) {
+          hasOnlyLogoAffiliations = false;
+        }
+        const label = hasName ? `<span>${affiliation.name}</span>` : "";
+        const inner = `${logo}${label}`;
+        renderedAffiliations.push(
+          affiliation.url ? `<a class="affiliation" href="${affiliation.url}">${inner}</a>` : `<span class="affiliation">${inner}</span>`
+        );
+      }
+    }
+
     return `
-  <div class="byline grid">
-    <div class="authors-affiliations grid">
+  <div class="byline grid" style="grid-template-columns:minmax(0, 1fr) auto;align-items:start;column-gap:1.25rem;">
+    <div class="authors-affiliations grid" style="grid-template-columns:2.4fr 2.4fr;grid-column-end:auto;">
       <h3>Authors</h3>
       <h3>Affiliations</h3>
-      ${frontMatter.authors
-        .map(
-          (author) => `
-        <p class="author">
-          ${
-            author.personalURL
-              ? `
-            <a class="name" href="${author.personalURL}">${author.name}</a>`
-              : `
-            <span class="name">${author.name}</span>`
-          }
-        </p>
-        <p class="affiliation">
-        ${author.affiliations
-          .map((affiliation) =>
-            affiliation.url
-              ? `<a class="affiliation" href="${affiliation.url}">${affiliation.name}</a>`
-              : `<span class="affiliation">${affiliation.name}</span>`
-          )
-          .join(", ")}
-        </p>
-      `
-        )
-        .join("")}
+      <p class="author">${authorLinks}</p>
+      <p class="affiliation">${renderedAffiliations.join(hasOnlyLogoAffiliations ? " " : ", ")}</p>
     </div>
-    <div>
+    <div style="justify-self:end;text-align:right;white-space:nowrap;">
       <h3>Published</h3>
       ${
         frontMatter.publishedDate

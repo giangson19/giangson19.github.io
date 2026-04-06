@@ -22,7 +22,9 @@ authors:
   - name: Giang Son Nguyen
     url: "https://giangson19.github.io/"
     affiliations:
-      name: College of Engineering and Computer Science, VinUniversity
+      - url: "https://vinuni.edu.vn/"
+        logo: "/assets/img/vinuni_favicon.webp"
+        logoAlt: "VinUniversity"
   - name: Claude
     url: "https://claude.ai/"
   - name: ChatGPT
