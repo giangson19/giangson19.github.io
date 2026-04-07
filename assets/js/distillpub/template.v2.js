@@ -2070,6 +2070,9 @@ d-appendix > distill-appendix {
   // import style from '../styles/d-byline.css';
 
   function bylineTemplate(frontMatter) {
+    const isPortrait = typeof window !== "undefined" && window.matchMedia("(orientation: portrait)").matches;
+    const authorAffiliationColumns = isPortrait ? "3.2fr 2fr" : "2.4fr 2.4fr";
+
     const authorLinks = frontMatter.authors
       .map((author) =>
         author.personalURL
@@ -2107,7 +2110,7 @@ d-appendix > distill-appendix {
 
     return `
   <div class="byline grid" style="grid-template-columns:minmax(0, 1fr) auto;align-items:start;column-gap:1.25rem;">
-    <div class="authors-affiliations grid" style="grid-template-columns:2.4fr 2.4fr;grid-column-end:auto;">
+    <div class="authors-affiliations grid" style="grid-template-columns:${authorAffiliationColumns};grid-column-end:auto;">
       <h3>Authors</h3>
       <h3>Affiliations</h3>
       <p class="author">${authorLinks}</p>

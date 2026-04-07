@@ -26,6 +26,11 @@
     <!-- Title -->
     <div class="title">
       {%- if entry.abbr -%}
+        {% assign abbr_label = entry.abbr %}
+        {% if entry.year %}
+          {% assign short_year = entry.year | append: '' | slice: -2, 2 %}
+          {% assign abbr_label = abbr_label | append: " '" | append: short_year %}
+        {% endif %}
         <span class="abbr">
           {%- if site.data.venues[entry.abbr] -%}
             {% assign venue_style = null %}
@@ -39,13 +44,13 @@
               {% endif -%}
             >
               {% if site.data.venues[entry.abbr].url %}
-                <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
+                <a href="{{ site.data.venues[entry.abbr].url }}">{{ abbr_label }}</a>
               {% else %}
-                {{- entry.abbr -}}
+                {{- abbr_label -}}
               {% endif %}
             </abbr>
           {% else %}
-            <abbr class="badge rounded">{{ entry.abbr }}</abbr>
+            <abbr class="badge rounded">{{ abbr_label }}</abbr>
           {%- endif -%}
         </span>
       {%- endif -%}
