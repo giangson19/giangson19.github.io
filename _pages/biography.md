@@ -13,8 +13,8 @@ Previously, I received my Master's degree in **Data Science** from NTU CCDS, whe
 
 While at NTU, I was a Research Intern at the <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, where I worked on the evaluation of Vision-Language Models (VLMs) under the guidance of [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/).
 
-**Research Interests**: My early works analyzed failure modes of models from a behavioral standpoint: VLMs for generating Mermaid code [paper](https://arxiv.org/abs/2602.13376)], ASR/NMT for Vietnamese speech translation [paper for Interspeech]. My direction now moves toward understanding LLM failure modes [from an internal standpoint](../../blog/into-the-sae-verse/).
+**Research Interests**: My direction now moves toward understanding LLM failure modes [from an internal standpoint](../../blog/into-the-sae-verse/). My early works analyzed failure modes of models from a behavioral standpoint: VLM [[paper](https://arxiv.org/abs/2602.13376)], ASR/NMT [paper for Interspeech].
 
 
 **Once upon a time**:
-Prior to NTU, I was a Data Analyst at [One Mount Group](https://www.onemount.com/). Before that, I graduated with a High Distinction Bachelor's degree in Finance from [National Economics University (Vietnam)](https://neu.edu.vn/).
+Prior to NTU, I was a Data Analyst at [One Mount Group](https://www.onemount.com/). Before that, I graduated with a High Distinction Bachelor's degree in Finance from [National Economics University (Vietnam)](https://neu.edu.vn/en).
