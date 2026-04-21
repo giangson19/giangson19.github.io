@@ -13,7 +13,6 @@ I received my Master's degree in **Data Science** from NTU in 2025, where I was 
 
 While at NTU, I was a Research Intern at the <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">Continental-NTU Corporate Lab</a>, where I worked on VLM evaluation under [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/).
 
-**Research Interests**: I am specifically interested in LLM interpretability.
-
+**Research Interests**: I am specifically interested in LLM interpretability. I am not sure if there will ever be a way to make AI fully transparent and surgically controllable, but *suppose* there is, I am betting that the most likely path is through interpreting and manipulating model internals.
 
 **Once upon a time**: I was a Data Analyst at [One Mount Group](https://www.onemount.com/) from 2021 to 2024. Before that, I graduated with a High Distinction Bachelor's degree in Finance from [National Economics University (Vietnam)](https://neu.edu.vn/en) in 2022.
