@@ -31,7 +31,7 @@ latest_posts:
 ---
 
 
-<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.2em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>. I (semi-)lead [the medical machine translation project](https://vinuni-medical-mt.github.io/).
+<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.2em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>. I work on the [Medical Machine Translation Project](https://vinuni-medical-mt.github.io/).
 
 
  <img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.2em;vertical-align:middle"> I received my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>.
