@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: <em>AI Researcher.</em> <img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1em;vertical-align:middle">  <img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1em;vertical-align:middle">. <a href="/bio/">Bio</a>.
+subtitle: <a href="/bio/">Bio</a>.
 
 cv:
   enabled: false
