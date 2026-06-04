@@ -49,6 +49,18 @@ table.table a {
   }
 }
 
+/* Highlight the site owner's name in publication lists */
+.self-author {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+/* Co-author links in publication lists should use normal text color */
+.coauthor-link {
+  color: var(--global-text-color) !important;
+}
+
 .table-dark {
   background-color: transparent;
   &.table-bordered {
