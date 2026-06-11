@@ -51,14 +51,14 @@ table.table a {
 
 /* Highlight the site owner's name in publication lists */
 .self-author {
-  color: var(--global-theme-color);
+  color: inherit;
   text-decoration: underline;
-  font-weight: normal;
+  font-weight: 400;
 }
 
-/* Co-author links in publication lists should use normal text color */
+/* Co-author links in publication lists should use the theme color */
 .coauthor-link {
-  color: var(--global-text-color) !important;
+  color: var(--global-theme-color) !important;
 }
 
 .table-dark {
