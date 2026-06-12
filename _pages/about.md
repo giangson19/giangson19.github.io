@@ -16,7 +16,7 @@ cv:
   #   <p>123 your address street</p>
   #   <p>Your City, State 12345</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 
 announcements:
@@ -31,8 +31,7 @@ latest_posts:
 ---
 
 
-<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.2em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>. I work on the [Medical Machine Translation Project](https://vinuni-medical-mt.github.io/).
-
+<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.2em;vertical-align:middle"> I am a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>. We develop datasets and methods for robust Vietnamese translation  ([Interspeech'26a](https://arxiv.org/abs/2606.12911)) and speech recognition ([LREC'26](https://arxiv.org/abs/2602.12911), [Interspeech'26b](https://arxiv.org/abs/2606.06985)).
 
  <img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.2em;vertical-align:middle"> I received my Master's degree in **Data Science** from <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>.
  
