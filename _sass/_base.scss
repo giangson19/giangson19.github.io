@@ -51,14 +51,15 @@ table.table a {
 
 /* Highlight the site owner's name in publication lists */
 .self-author {
-  color: inherit;
-  text-decoration: underline;
+  color: var(--global-theme-color);
   font-weight: 400;
+  border-bottom: 1px dashed var(--global-theme-color);
 }
 
-/* Co-author links in publication lists should use the theme color */
+/* Co-author links in publication lists */
 .coauthor-link {
-  color: var(--global-theme-color) !important;
+  color: var(--global-text-color) !important;
+  border-bottom-color: var(--global-text-color) !important;
 }
 
 .table-dark {
@@ -739,7 +740,7 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 2rem;
 
       .preview {
       }
@@ -820,6 +821,16 @@ footer.sticky-bottom {
         }
         a.award.btn {
           border-color: var(--global-highlight-color);
+        }
+        .abbr {
+          margin-bottom: 0;
+          margin-right: 0.25rem;
+          vertical-align: middle;
+          display: inline-block;
+
+          abbr {
+            margin-bottom: 0;
+          }
         }
       }
 

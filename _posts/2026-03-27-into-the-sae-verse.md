@@ -6,7 +6,7 @@ date: 2026-03-27
 giscus_comments: true
 featured: false
 categories: research
-tags: machine-learning, deep-learning, interpretability, sae
+tags: machine-learning, deep-learning, interpretability, sae, ai
 
 authors:
   - name: Giang Son Nguyen
