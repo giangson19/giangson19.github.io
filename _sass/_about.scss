@@ -1,0 +1,177 @@
+/*******************************************************************************
+ * Minimal, tech/AI-oriented styling for the About (home) page.
+ ******************************************************************************/
+
+// Bio button in the page subtitle/header
+.bio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, transparent);
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: var(--global-hover-text-color);
+    background: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.about-intro {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+
+  .about-role {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .about-logo {
+    height: 1.05em;
+    width: 1.05em;
+    object-fit: contain;
+    align-self: center;
+    flex: 0 0 auto;
+    opacity: 0.95;
+  }
+
+  .about-title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--global-text-color);
+  }
+
+  .about-org {
+    // align under the title text, past the position logo
+    padding-left: calc(1.05em + 0.6rem);
+    margin-bottom: 0.3rem;
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    a {
+      color: inherit;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+
+      &:hover {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .about-note {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+
+  .about-position {
+    margin-bottom: 1.15rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-role {
+      margin-bottom: 0.3rem;
+    }
+  }
+
+  // minimal button-style timeline badge, pushed to the right of the role line
+  .about-date {
+    display: inline-block;
+    margin-left: auto;
+    padding: 0.1rem 0.55rem;
+    font-family: var(--bs-font-monospace, ui-monospace, "SF Mono", Menlo, monospace);
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--global-text-color-light);
+    background: var(--global-code-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+  }
+
+  .about-former {
+    opacity: 0.82;
+  }
+
+  // Topics + key papers under each position
+  .about-topics {
+    list-style: none;
+    margin: 0;
+    // align the topic list with the text after the position logo
+    padding-left: calc(1.05em + 0.6rem);
+
+    li {
+      position: relative;
+      padding-left: 0.95rem;
+      margin-bottom: 0.15rem;
+      line-height: 1.5;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      // subtle marker before each topic; absolutely positioned so wrapped
+      // lines hang-indent cleanly under the text instead of under the dot
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7em;
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--global-theme-color);
+        opacity: 0.65;
+      }
+    }
+  }
+
+  .about-topic {
+    color: var(--global-text-color);
+    line-height: 1.8;
+  }
+
+  .about-papers {
+    font-family: var(--bs-font-monospace, ui-monospace, "SF Mono", Menlo, monospace);
+    font-size: 0.78rem;
+
+    a {
+      color: var(--global-theme-color);
+      padding: 0.05rem 0.4rem;
+      border: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, transparent);
+      border-radius: 4px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+
+      &:hover {
+        border-color: var(--global-theme-color);
+        background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+        text-decoration: none;
+      }
+    }
+  }
+}
