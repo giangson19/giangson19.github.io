@@ -38,11 +38,12 @@
   }
 
   .about-logo {
-    height: 1.05em;
-    width: 1.05em;
+    height: 1.35em;
+    width: 1.35em;
     object-fit: contain;
-    align-self: center;
     flex: 0 0 auto;
+    // nudge the logo down so it centers against the two text lines
+    margin-top: 0.15em;
     opacity: 0.95;
   }
 
@@ -53,8 +54,6 @@
   }
 
   .about-org {
-    // align under the title text, past the position logo
-    padding-left: calc(1.05em + 0.6rem);
     margin-bottom: 0.3rem;
     color: var(--global-text-color-light);
     font-size: 0.95rem;
@@ -88,10 +87,18 @@
   }
 
   .about-position {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
     margin-bottom: 1.15rem;
 
     &:last-child {
       margin-bottom: 0;
+    }
+
+    .about-body {
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .about-role {
@@ -122,8 +129,7 @@
   .about-topics {
     list-style: none;
     margin: 0;
-    // align the topic list with the text after the position logo
-    padding-left: calc(1.05em + 0.6rem);
+    padding-left: 0;
 
     li {
       position: relative;
