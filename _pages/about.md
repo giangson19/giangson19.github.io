@@ -30,7 +30,7 @@ latest_posts:
   limit: 5 # leave blank to include all the blog posts
 ---
 
-<div class="about-intro">
+<!-- <div class="about-intro">
   <div class="about-position">
     <img src="/assets/img/ntu_favicon.png" alt="NTU" class="about-logo">
     <div class="about-body">
@@ -69,4 +69,8 @@ latest_posts:
       </ul>
     </div>
   </div>
-</div>
+</div> -->
+
+<img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.15em;width:1.15em;object-fit:contain;vertical-align:-0.18em;margin-right:0.15rem;opacity:0.95"> I'm a PhD student at <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>. My research interest is in LLM interpretability. 
+
+<img src="/assets/img/vinuni_favicon.webp" alt="VinUniversity" style="height:1.15em;width:1.15em;object-fit:contain;vertical-align:-0.18em;margin-right:0.15rem;opacity:0.95"> I was a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>, where I worked on robust Vietnamese translation ([Interspeech'26a](https://arxiv.org/abs/2606.12911)) and speech recognition ([LREC'26](https://arxiv.org/abs/2602.12911), [Interspeech'26b](https://arxiv.org/abs/2606.06985)).
