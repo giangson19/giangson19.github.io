@@ -6,8 +6,8 @@ title: Publications
 nav: true
 nav_order: 2
 ---
-<div class="publications-page">
-  <div class="publications">
-    {% bibliography %}
-  </div>
+{% include bib_search.liquid %}
+
+<div class="publications">
+  {% bibliography %}
 </div>

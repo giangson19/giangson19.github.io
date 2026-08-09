@@ -250,11 +250,26 @@
       padding: 1.55rem 0;
 
       h3 {
-        font-size: 1.65rem;
+        font-size: 1.8rem;
         font-weight: 600;
         letter-spacing: -0.015em;
         line-height: 1.4;
         margin-bottom: 0.45rem;
+      }
+
+      .row {
+        align-items: center;
+        margin-left: -0.75rem;
+        margin-right: -0.75rem;
+      }
+
+      .post-thumbnail {
+        aspect-ratio: 4 / 3;
+        border-radius: 0.55rem;
+        display: block;
+        height: auto;
+        object-fit: cover;
+        width: 100%;
       }
 
       .post-title {

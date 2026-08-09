@@ -2,6 +2,7 @@
 layout: distill
 title: Into the SAE-verse
 description: Introducing Sparse Autoencoders for mechanistic interpretability.
+thumbnail: assets/img/posts/into_the_sae_verse/image 4.jpg
 date: 2026-03-27
 giscus_comments: true
 featured: false

@@ -263,19 +263,21 @@ ul.task-list input[type="checkbox"] {
   opacity: 0.95;
 
   .container {
-    min-height: 3.5rem;
+    min-height: 3.1rem;
   }
 
   .navbar-brand {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     letter-spacing: -0.015em;
   }
 
   .navbar-nav .nav-link {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     letter-spacing: 0.015em;
     padding-left: 0.6rem;
     padding-right: 0.6rem;
+    padding-bottom: 0.35rem;
+    padding-top: 0.35rem;
     transition: color 0.15s ease;
   }
 

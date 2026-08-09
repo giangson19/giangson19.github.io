@@ -119,10 +119,17 @@ pagination:
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
+    {% assign thumbnail = post.thumbnail %}
+    {% unless thumbnail %}
+      {% assign image_sources = post.content | split: 'src="' %}
+      {% if image_sources.size > 1 %}
+        {% assign thumbnail = image_sources[1] | split: '"' | first %}
+      {% endif %}
+    {% endunless %}
 
     <li>
 
-{% if post.thumbnail %}
+{% if thumbnail %}
 
 <div class="row">
           <div class="col-sm-9">
@@ -174,12 +181,12 @@ pagination:
           {% endif %}
     </p>
 
-{% if post.thumbnail %}
+{% if thumbnail %}
 
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+    <img class="post-thumbnail" src="{{ thumbnail | relative_url }}" alt="{{ post.title | escape }}">
   </div>
 </div>
 {% endif %}

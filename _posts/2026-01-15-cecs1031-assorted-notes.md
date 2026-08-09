@@ -2,6 +2,7 @@
 layout: distill
 title: Assorted Notes from CECS1031
 # description: an example of a distill-style blog post and main elements
+thumbnail: assets/img/posts/revising_abstract_data_structures/image 1.png
 # tags: distill formatting
 giscus_comments: true
 date: 2026-01-15
@@ -2048,4 +2049,3 @@ Real startups also have to explain their finance and how they plan to make money
 The Fall 2025 CECS1031 Computational Thinking course content was created and taught by Professor Sungdeok Cha, who in turn inherited some materials from Assoc. Prof. Kok-Seng Wong. Dr. Nguyen Dang An was my co-TA for the semester.
 
 And of course, appreciation goes to the 24 students who made it through this course. They were fantastic.
-
