@@ -272,16 +272,23 @@ ul.task-list input[type="checkbox"] {
   }
 
   .navbar-nav .nav-link {
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
     font-size: 0.95rem;
     letter-spacing: 0.015em;
     padding-left: 0.6rem;
     padding-right: 0.6rem;
     padding-bottom: 0.35rem;
     padding-top: 0.35rem;
-    transition: color 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      border-color: var(--global-theme-color);
+    }
   }
 
   .navbar-nav .nav-item.active > .nav-link {
+    border-color: var(--global-theme-color);
     font-weight: 600;
   }
 }
