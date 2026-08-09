@@ -224,6 +224,21 @@
 }
 
 .blog-page {
+  .tag-category-list {
+    padding-top: 0.45rem;
+
+    ul {
+      li,
+      p {
+        padding: 0.4rem 0.3rem;
+      }
+
+      li {
+        font-size: 0.78rem;
+      }
+    }
+  }
+
   .header-bar {
     border-bottom: 1px solid var(--global-divider-color);
     margin-bottom: 1.75rem;
@@ -298,7 +313,14 @@
       }
 
       .post-tags {
+        font-size: 0.7rem;
+        line-height: 1.4;
         padding-top: 0;
+
+        a {
+          display: inline-block;
+          margin-bottom: 0.15rem;
+        }
       }
 
       .post-meta a,
