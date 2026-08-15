@@ -77,18 +77,22 @@ layout: default
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h3 style="font-weight: 400">
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
-      </h3>
-      {% include latest_posts.liquid %}
+      <section class="about-section about-latest-posts">
+        <h3 class="about-section-title">
+          <a href="{{ '/blog/' | relative_url }}">Latest Posts</a>
+        </h3>
+        {% include latest_posts.liquid %}
+      </section>
     {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h3 style="font-weight: 400">
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h3>
-      {% include selected_papers.liquid %}
+      <section class="about-section about-selected-publications">
+        <h3 class="about-section-title">
+          <a href="{{ '/publications/' | relative_url }}">Selected Publications</a>
+        </h3>
+        {% include selected_papers.liquid %}
+      </section>
     {% endif %}
 
     <!-- Social -->
