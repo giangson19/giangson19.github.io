@@ -473,9 +473,9 @@
           }
 
           .abbr abbr {
-            background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent) !important;
-            border: 1px solid color-mix(in srgb, var(--global-theme-color) 30%, transparent);
-            color: var(--global-theme-color) !important;
+            background-color: color-mix(in srgb, var(--venue-color) 8%, transparent) !important;
+            border: 1px solid color-mix(in srgb, var(--venue-color) 30%, transparent);
+            color: var(--venue-color) !important;
             font-size: 0.65rem;
             letter-spacing: 0.08em;
             padding: 0.2rem 0.45rem;
@@ -487,7 +487,7 @@
           }
 
           .links a.btn {
-            background: transparent;
+            background-color: color-mix(in srgb, var(--action-color) 7%, transparent);
           }
         }
       }

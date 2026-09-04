@@ -815,16 +815,29 @@ footer.sticky-bottom {
 
         abbr {
           display: inline-block;
-          background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent) !important;
-          border: 1px solid color-mix(in srgb, var(--global-theme-color) 42%, transparent);
+          --venue-color: var(--global-theme-color);
+          background-color: color-mix(in srgb, var(--venue-color) 8%, transparent) !important;
+          border: 1px solid color-mix(in srgb, var(--venue-color) 42%, transparent);
           border-radius: 0.3rem;
           margin-bottom: 0.5rem;
-          color: var(--global-theme-color) !important;
+          color: var(--venue-color) !important;
           font-size: 0.68rem;
           font-weight: 700;
           letter-spacing: 0.04em;
           padding: 0.25rem 0.5rem;
           text-transform: uppercase;
+
+          &.venue-blackboxnlp {
+            --venue-color: #{$red-color};
+          }
+
+          &.venue-interspeech {
+            --venue-color: #{$blue-color};
+          }
+
+          &.venue-lrec {
+            --venue-color: #{$green-color-dark};
+          }
 
           a {
             color: inherit;
@@ -904,9 +917,11 @@ footer.sticky-bottom {
         margin-top: 0.7rem;
 
         a.btn {
+          --action-color: var(--global-text-color-light);
+          background-color: color-mix(in srgb, var(--action-color) 7%, transparent);
           border-color: var(--global-divider-color);
           border-radius: 0.3rem;
-          color: var(--global-text-color-light);
+          color: var(--action-color);
           font-size: 0.68rem;
           font-weight: 600;
           letter-spacing: 0.04em;
@@ -915,10 +930,27 @@ footer.sticky-bottom {
           text-transform: uppercase;
 
           &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+            color: var(--action-color);
+            border-color: var(--action-color);
+            background-color: color-mix(in srgb, var(--action-color) 14%, transparent);
             text-decoration: none;
           }
+
+          &.action-award { --action-color: var(--global-highlight-color); }
+          &.action-abstract,
+          &.action-video { --action-color: #{$purple-color}; }
+          &.action-doi,
+          &.action-bibtex { --action-color: #{$cyan-color}; }
+          &.action-html,
+          &.action-website { --action-color: #{$blue-color}; }
+          &.action-proceedings,
+          &.action-proceedings { --action-color: #{$green-color-dark}; }
+          &.action-poster,
+          &.action-slides,
+          &.action-supp { --action-color: #{$cyan-color}; }
+          &.action-arxiv { --action-color: #{$red-color}; }
+          &.action-blog { --action-color: #{$pink-color}; }
+          &.action-code { --action-color: #0969da; }
         }
         a.award.btn {
           border-color: var(--global-highlight-color);
