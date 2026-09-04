@@ -178,13 +178,19 @@
       {% endif %}
       {% if entry.proceedings %}
         {% if entry.proceedings contains '://' %}
-          <a href="{{ entry.proceedings }}" class="btn btn-sm z-depth-0" role="button">PROCEEDINGS</a>
+          <a href="{{ entry.proceedings }}" class="btn btn-sm z-depth-0" role="button" aria-label="Proceedings">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i> Proceedings
+          </a>
         {% else %}
-          <a href="{{ entry.proceedings | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PROCEEDINGS</a>
+          <a href="{{ entry.proceedings | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button" aria-label="Proceedings">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i> Proceedings
+          </a>
         {% endif %}
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button" aria-label="arXiv">
+          <i class="ai ai-arxiv" aria-hidden="true"></i> arXiv
+        </a>
       {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
@@ -202,7 +208,9 @@
         <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button" aria-label="Code">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+        </a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
