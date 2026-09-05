@@ -828,7 +828,7 @@ footer.sticky-bottom {
           text-transform: uppercase;
 
           &.venue-blackboxnlp {
-            --venue-color: #{$red-color};
+            --venue-color: var(--venue-neutral-color);
           }
 
           &.venue-interspeech {
