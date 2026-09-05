@@ -42,6 +42,8 @@ toc:
 
 > These are my personal notes in preparation for a reading group presentation at VinUni. They cover essential background on Sparse Autoencoders (SAEs), enough to understand the paper [Finding the Translation Switch (Wu et al., AAAI 2026)](https://arxiv.org/abs/2601.11019). <br> Slides of the presentation: [Google Slides](https://docs.google.com/presentation/d/1tZuFX1bNB8s0XCFhBtSCZa1CnZcWfd-ujhUh9rlZEw0/edit?usp=sharing).
 
+A paper spun off from this reading session, [Recurrence Is Not Enough: Causally Validating Multilingual SAE Translation Features in Gemma 2 and 3](https://vinuni-medical-mt.github.io/recurrence-is-not-enough/), will be presented at BlackBoxNLP 2026.
+
 ## **Residual Stream**
 
 Internally, an LLM takes a sequence of embeddings and processes it layer by layer. In each layer, the input vector is passed through:
