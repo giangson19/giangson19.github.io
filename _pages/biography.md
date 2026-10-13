@@ -9,7 +9,7 @@ I am a PhD student at the [College of Computing and Data Science](https://www.nt
 
 I was a Research Assistant at <a href="https://vinuni.edu.vn/" style="font-weight:bold">VinUniversity</a>'s [College of Engineering and Computer Science](https://cecs.vinuni.edu.vn/) from 2025 to 2026, advised by [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/).
 
-I received my Master's degree in **Data Science** from NTU in 2025, where I was a [Class Champion](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai) graduate and a [Vingroup Scholar](https://scholarships.vinuni.edu.vn/cohort-2024/#:~:text=country%E2%80%99s%20knowledge%20economy.-,NGUYEN%20GIANG%20SON,-Master%27s%20student%2C%20Data). I was an intern at the <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">AUMOVIO-NTU Corporate Lab</a>.
+I received my Master's degree in **Data Science** from NTU in 2025, where I was a [Class Champion](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai) graduate and a [Vingroup Scholar](https://scholarships.vinuni.edu.vn/cohort-2024/). I was an intern at the <a href="https://www.ntu.edu.sg/ancl" style="font-weight:bold">AUMOVIO-NTU Corporate Lab</a>.
 
 **Research Interests**: I am specifically interested in LLM interpretability. I am not sure if there will ever be a way to make AI fully transparent and surgically controllable, but *suppose* there is, I am betting that the most likely path is through interpreting and manipulating model internals.
 
