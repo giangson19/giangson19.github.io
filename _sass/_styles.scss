@@ -1,0 +1,324 @@
+/*******************************************************************************
+ * Academic-Minimal Theme (NTU Red Primary + NTU Navy Venue Accents)
+ *
+ * - Typography: Source Serif 4
+ * - Palette: NTU Red primary (#D71440), NTU Navy venue tags (#181C62)
+ * - Details: Dot-grid background, translucent blurred navbar, keyword chips,
+ *            card left-border on hover, clean outline buttons with monochrome icons
+ ******************************************************************************/
+
+$pub-li: ".publications ol.bibliography li";
+
+:root {
+  --global-bg-color: #ffffff;
+  --global-text-color: #1a1a1a;
+  --global-text-color-light: #6b6b6b;
+  --global-theme-color: #{$ntu-red};
+  --global-hover-color: #{$ntu-red};
+  --style-accent: #{$ntu-red};
+  --venue-tag-color: #{$ntu-blue};
+  --button-arrow-color: inherit;
+  --global-card-bg-color: transparent;
+  --global-divider-color: rgba(0, 0, 0, 0.09);
+  --style-body-font: "Source Serif 4", Georgia, serif;
+  --style-heading-font: "Source Serif 4", Georgia, serif;
+  --style-meta-font: var(--style-body-font);
+
+  // Distinct shades for code, website, paper, proceedings
+  --code-btn-color: #334155;
+  --code-btn-border: rgba(51, 65, 85, 0.28);
+  --code-btn-bg: rgba(51, 65, 85, 0.05);
+
+  --website-btn-color: #1765ad;
+  --website-btn-border: rgba(23, 101, 173, 0.28);
+  --website-btn-bg: rgba(23, 101, 173, 0.05);
+
+  --proceedings-btn-color: #1b6d4b;
+  --proceedings-btn-border: rgba(27, 109, 75, 0.28);
+  --proceedings-btn-bg: rgba(27, 109, 75, 0.05);
+
+  --arxiv-btn-color: #b91c1c;
+  --arxiv-btn-border: rgba(185, 28, 28, 0.28);
+  --arxiv-btn-bg: rgba(185, 28, 28, 0.05);
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #12131c;
+  --global-text-color: #e8e6e3;
+  --global-text-color-light: #9a9aa6;
+  --global-theme-color: #ff5c7f;
+  --global-hover-color: #ff5c7f;
+  --style-accent: #ff5c7f;
+  --venue-tag-color: #8fb8ea;
+  --button-arrow-color: inherit;
+  --global-divider-color: rgba(255, 255, 255, 0.1);
+
+  // Dark mode button shades
+  --code-btn-color: #cbd5e1;
+  --code-btn-border: rgba(203, 213, 225, 0.25);
+  --code-btn-bg: rgba(203, 213, 225, 0.05);
+
+  --website-btn-color: #82b4ea;
+  --website-btn-border: rgba(130, 180, 234, 0.28);
+  --website-btn-bg: rgba(130, 180, 234, 0.06);
+
+  --proceedings-btn-color: #52b788;
+  --proceedings-btn-border: rgba(82, 183, 136, 0.28);
+  --proceedings-btn-bg: rgba(82, 183, 136, 0.06);
+
+  --arxiv-btn-color: #ff6b8b;
+  --arxiv-btn-border: rgba(255, 107, 139, 0.28);
+  --arxiv-btn-bg: rgba(255, 107, 139, 0.06);
+}
+
+body {
+  font-family: var(--style-body-font);
+  font-size: 1.06rem;
+  background-image: radial-gradient(color-mix(in srgb, var(--global-text-color) 8%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, h4, .navbar-brand, .post-title {
+  font-family: var(--style-heading-font);
+}
+
+// Translucent blurred navbar
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--global-divider-color);
+  background: color-mix(in srgb, var(--global-bg-color) 82%, transparent) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.nav-link {
+  font-size: 0.98rem;
+}
+
+.about-page .post-title {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  .font-weight-bold {
+    font-weight: 600;
+  }
+  span[style] {
+    font-weight: 400 !important;
+  }
+}
+
+// Tinted keyword chips
+.about-page .keyword-highlight,
+.bio-page .keyword-highlight {
+  font-family: var(--style-meta-font);
+  font-size: 0.9em;
+  font-weight: 400;
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
+  border-radius: 4px;
+  padding: 0.02em 0.35em;
+}
+
+// Section titles
+.about-section .about-section-title {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  &::after {
+    display: none;
+  }
+}
+
+// Publications list
+#{$pub-li} {
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-divider-color);
+  border-radius: 6px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 0.7rem;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    box-shadow: none;
+    transform: none;
+    border-color: var(--global-divider-color);
+    border-left-color: var(--style-accent);
+  }
+
+  // NTU Navy venue tag
+  .abbr abbr[class] {
+    --venue-color: var(--venue-tag-color);
+    display: inline-block;
+    background: color-mix(in srgb, var(--venue-color) 7%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--venue-color) 35%, transparent);
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    margin-bottom: 0.4rem;
+    font-family: var(--style-meta-font);
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--venue-color) !important;
+
+    a {
+      color: inherit !important;
+      text-decoration: none;
+    }
+  }
+
+  .title {
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .author {
+    font-size: 0.95rem;
+  }
+
+  .self-author {
+    border-bottom: 0;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
+  // Action buttons
+  .links {
+    margin-top: 0.6rem;
+
+    a.btn {
+      background: transparent;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 4px;
+      box-shadow: none;
+      padding: 0.2rem 0.55rem;
+      margin: 0.2rem 0.4rem 0 0;
+      font-family: var(--style-meta-font);
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.4;
+      text-transform: lowercase;
+      color: var(--global-text-color-light);
+
+      // Clean monochrome icons
+      i {
+        display: inline-block;
+        margin-right: 0.28rem;
+        font-size: 0.88em;
+        vertical-align: -0.05em;
+        color: inherit;
+      }
+
+      // Neutral arrow in resting state
+      &::before {
+        content: "→ ";
+        color: var(--button-arrow-color, inherit);
+        margin-right: 0.15rem;
+        transition: color 0.15s ease;
+      }
+
+      &:hover {
+        background: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+        border-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent);
+        color: var(--global-theme-color);
+
+        &::before {
+          color: var(--global-theme-color);
+        }
+      }
+
+      // Distinct shade for Code (Cool Slate/Graphite)
+      &.action-code {
+        color: var(--code-btn-color);
+        border-color: var(--code-btn-border);
+        background-color: var(--code-btn-bg);
+
+        &::before {
+          color: var(--code-btn-color);
+        }
+
+        &:hover {
+          color: var(--code-btn-color);
+          border-color: var(--code-btn-color);
+          background-color: color-mix(in srgb, var(--code-btn-color) 12%, transparent);
+
+          &::before {
+            color: var(--code-btn-color);
+          }
+        }
+      }
+
+      // Distinct shade for Website (Sapphire / NTU Blue)
+      &.action-website {
+        color: var(--website-btn-color);
+        border-color: var(--website-btn-border);
+        background-color: var(--website-btn-bg);
+
+        &::before {
+          color: var(--website-btn-color);
+        }
+
+        &:hover {
+          color: var(--website-btn-color);
+          border-color: var(--website-btn-color);
+          background-color: color-mix(in srgb, var(--website-btn-color) 12%, transparent);
+
+          &::before {
+            color: var(--website-btn-color);
+          }
+        }
+      }
+
+      // Distinct shade for Paper / arXiv (Ruby / Crimson)
+      &.action-arxiv,
+      &.action-html,
+      &.action-pdf {
+        color: var(--arxiv-btn-color);
+        border-color: var(--arxiv-btn-border);
+        background-color: var(--arxiv-btn-bg);
+
+        &::before {
+          color: var(--arxiv-btn-color);
+        }
+
+        &:hover {
+          color: var(--arxiv-btn-color);
+          border-color: var(--arxiv-btn-color);
+          background-color: color-mix(in srgb, var(--arxiv-btn-color) 12%, transparent);
+
+          &::before {
+            color: var(--arxiv-btn-color);
+          }
+        }
+      }
+
+      // Distinct shade for Proceedings (Forest Green / Sage)
+      &.action-proceedings {
+        color: var(--proceedings-btn-color);
+        border-color: var(--proceedings-btn-border);
+        background-color: var(--proceedings-btn-bg);
+
+        &::before {
+          color: var(--proceedings-btn-color);
+        }
+
+        &:hover {
+          color: var(--proceedings-btn-color);
+          border-color: var(--proceedings-btn-color);
+          background-color: color-mix(in srgb, var(--proceedings-btn-color) 12%, transparent);
+
+          &::before {
+            color: var(--proceedings-btn-color);
+          }
+        }
+      }
+    }
+  }
+}
