@@ -74,8 +74,7 @@ html[data-theme="dark"] {
 body {
   font-family: var(--style-body-font);
   font-size: 1.06rem;
-  background-image: radial-gradient(color-mix(in srgb, var(--global-text-color) 8%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: none !important;
 }
 
 // Accent text selection highlight (soft gentle rose tint)
