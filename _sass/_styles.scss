@@ -322,3 +322,244 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     }
   }
 }
+
+/*******************************************************************************
+ * Post Page Styling (Minimal Reading Experience)
+ ******************************************************************************/
+
+.post.post-article {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+
+  .post-header {
+    margin-bottom: 2.2rem;
+  }
+
+  .post-title {
+    font-family: var(--style-heading-font);
+    font-size: clamp(2.1rem, 4.5vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    margin-bottom: 0.8rem;
+    color: var(--global-text-color);
+  }
+
+  .post-description {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--global-text-color-light);
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+    font-family: var(--style-meta-font);
+    color: var(--global-text-color-light);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    margin-bottom: 0;
+
+    .post-meta-sep {
+      opacity: 0.45;
+    }
+
+    .post-tag-chip {
+      color: var(--global-theme-color);
+      background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
+      border-radius: 4px;
+      padding: 0.08em 0.45em;
+      font-size: 0.78rem;
+      text-decoration: none !important;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background: color-mix(in srgb, var(--global-theme-color) 16%, transparent);
+      }
+    }
+  }
+
+  // Article body typography
+  .post-content {
+    font-size: 1.08rem;
+    line-height: 1.78;
+    color: var(--global-text-color);
+
+    p {
+      margin-bottom: 1.6rem;
+    }
+
+    // In-article links in accent color (NTU Red)
+    a:not(.btn):not(.post-tag-chip) {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      text-decoration-color: color-mix(in srgb, var(--global-theme-color) 40%, transparent);
+      transition: text-decoration-color 0.15s ease;
+
+      &:hover {
+        text-decoration-color: var(--global-theme-color);
+      }
+    }
+
+    // Section headings
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 3.2rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.3;
+      color: var(--global-text-color);
+      border-bottom: 1px solid var(--global-divider-color);
+      padding-bottom: 0.45rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 2.2rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.35;
+      color: var(--global-text-color);
+    }
+
+    h4 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-top: 1.7rem;
+      margin-bottom: 0.65rem;
+      color: var(--global-text-color);
+    }
+
+    // Table of Contents (Option B: In-line boxed card)
+    #table-of-contents {
+      margin: 2rem 0 2.5rem 0;
+      padding: 1.15rem 1.4rem;
+      background: color-mix(in srgb, var(--venue-tag-color) 4%, transparent);
+      border: 1px solid color-mix(in srgb, var(--venue-tag-color) 20%, transparent);
+      border-left: 4px solid var(--venue-tag-color);
+      border-radius: 6px;
+
+      .toc-title {
+        font-family: var(--style-heading-font);
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--venue-tag-color);
+        margin-bottom: 0.65rem;
+        letter-spacing: -0.01em;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.25rem;
+        list-style-type: disc;
+
+        li {
+          margin-bottom: 0.35rem;
+          line-height: 1.5;
+
+          a {
+            color: var(--global-text-color);
+            text-decoration: none;
+            border-bottom: 1px dotted transparent;
+            transition: color 0.15s ease, border-color 0.15s ease;
+
+            &:hover {
+              color: var(--global-theme-color);
+              border-bottom-color: var(--global-theme-color);
+            }
+          }
+
+          ul {
+            margin-top: 0.25rem;
+            list-style-type: circle;
+          }
+        }
+      }
+    }
+
+    // Blockquotes & Callouts
+    blockquote {
+      margin: 2.2rem 0;
+      padding: 1.1rem 1.4rem;
+      background: color-mix(in srgb, var(--global-theme-color) 4%, transparent);
+      border-left: 3px solid var(--global-theme-color) !important;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+      color: var(--global-text-color);
+      line-height: 1.7;
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    // Figures & Captions (Sophie Wang inspired)
+    figure {
+      margin: 2.5rem 0;
+      text-align: center;
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+      }
+
+      figcaption {
+        margin-top: 0.85rem;
+        font-size: 0.86rem;
+        color: var(--global-text-color-light);
+        line-height: 1.55;
+        text-align: center;
+
+        a {
+          color: var(--global-theme-color);
+        }
+      }
+    }
+
+    // Clean tables
+    table {
+      width: 100%;
+      margin: 2rem 0;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.5;
+
+      th, td {
+        border: 1px solid var(--global-divider-color);
+        padding: 0.65rem 0.95rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: color-mix(in srgb, var(--global-text-color) 4%, transparent);
+        font-weight: 600;
+        color: var(--global-text-color);
+      }
+    }
+
+    // Inline code chips
+    p > code, li > code {
+      font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+      font-size: 0.86em;
+      background: color-mix(in srgb, var(--global-text-color) 6%, transparent);
+      border: 1px solid color-mix(in srgb, var(--global-text-color) 12%, transparent);
+      border-radius: 4px;
+      padding: 0.15em 0.35em;
+      color: var(--global-text-color);
+    }
+  }
+}
+
