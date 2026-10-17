@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "post-into-the-sae-verse",
+        },{id: "post-encountering-massive-activations-in-gemma-3",
+        
+          title: "Encountering Massive Activations in Gemma 3",
+        
+        description: "Dealing with an extremely large dimension in Gemma 3 models.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/massive-activations-blog/";
+          
+        },
+      },{id: "post-into-the-sae-verse",
         
           title: "Into the SAE-verse",
         
