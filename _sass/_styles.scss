@@ -78,6 +78,17 @@ body {
   background-size: 22px 22px;
 }
 
+// Accent text selection highlight (soft gentle rose tint)
+::selection {
+  background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+  color: inherit;
+}
+
+::-moz-selection {
+  background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+  color: inherit;
+}
+
 h1, h2, h3, h4, .navbar-brand, .post-title {
   font-family: var(--style-heading-font);
 }
@@ -559,6 +570,106 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       border-radius: 4px;
       padding: 0.15em 0.35em;
       color: var(--global-text-color);
+    }
+  }
+}
+
+// Refined, modern Blog Index list
+.blog-page {
+  .header-bar {
+    margin-bottom: 2.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .post-list {
+    margin: 0;
+    padding: 0;
+
+    li {
+      list-style: none;
+      padding: 1.85rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+      transition: border-color 0.2s ease;
+
+      &:first-child {
+        padding-top: 0.5rem;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      h3 {
+        font-family: var(--style-heading-font);
+        font-size: 1.9rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.22;
+        margin-bottom: 0.65rem;
+
+        a.post-title {
+          color: var(--global-text-color);
+          text-decoration: none;
+          transition: color 0.15s ease;
+
+          &:hover {
+            color: var(--global-theme-color);
+          }
+        }
+      }
+
+      p {
+        font-size: 0.98rem;
+        line-height: 1.6;
+        color: var(--global-text-color);
+        margin-bottom: 0.65rem;
+      }
+
+      .post-meta {
+        font-family: var(--style-meta-font);
+        font-size: 0.84rem;
+        color: var(--global-text-color-light);
+        margin-bottom: 0.35rem;
+      }
+
+      .post-tags {
+        font-family: var(--style-meta-font);
+        font-size: 0.8rem;
+        color: var(--global-text-color-light);
+        margin-bottom: 0;
+
+        a {
+          color: var(--global-text-color-light);
+          text-decoration: none;
+          transition: color 0.15s ease;
+
+          &:hover {
+            color: var(--global-theme-color);
+          }
+        }
+      }
+
+      .post-thumbnail {
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
     }
   }
 }
