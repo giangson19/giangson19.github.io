@@ -80,6 +80,12 @@ d-article {
     color: var(--global-text-color) !important;
   }
 
+  b,
+  strong {
+    font-weight: 700 !important;
+    color: var(--global-text-color) !important;
+  }
+
   p {
     margin-bottom: 1rem;
   }

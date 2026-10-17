@@ -822,8 +822,18 @@ ${math}
       return "";
     }
     var names = ent.author.split(" and ");
+    var hasEtAl = false;
+    if (names.length > 0 && names[names.length - 1].trim().toLowerCase().replace(/^\{+|\}+$/g, "") === "others") {
+      hasEtAl = true;
+      names.pop();
+    }
     let name_strings = names.map((name) => {
       name = name.trim();
+      // Organization / corporate author in braces e.g. {Gemma Team} or {{Gemma Team}}
+      if (/^\{.*\}$/.test(name)) {
+        return name.replace(/^\{+|\}+$/g, "").trim();
+      }
+      var last, firsts;
       if (name.indexOf(",") != -1) {
         var last = name.split(",")[0].trim();
         var firsts = name.split(",")[1];
@@ -834,22 +844,37 @@ ${math}
         var last = name.trim();
       }
       var initials = "";
-      if (firsts != undefined) {
+      if (firsts != undefined && firsts.trim()) {
         initials = firsts
           .trim()
           .split(" ")
+          .filter(Boolean)
           .map((s) => s.trim()[0]);
-        initials = initials.join(".") + ".";
+        if (initials.length > 0) {
+          initials = initials.join(".") + ".";
+        } else {
+          initials = "";
+        }
       }
-      return template.replace("${F}", firsts).replace("${L}", last).replace("${I}", initials).trim(); // in case one of first or last was empty
+      if (!initials) {
+        return last;
+      }
+      return template.replace("${F}", firsts).replace("${L}", last).replace("${I}", initials).trim();
     });
-    if (names.length > 1) {
-      var str = name_strings.slice(0, names.length - 1).join(sep);
-      str += (finalSep || sep) + name_strings[names.length - 1];
-      return str;
-    } else {
-      return name_strings[0];
+    if (name_strings.length === 0) {
+      return hasEtAl ? "et al." : "";
     }
+    var result = "";
+    if (hasEtAl) {
+      result = name_strings.join(", ") + " et al.";
+    } else if (name_strings.length == 1) {
+      result = name_strings[0];
+    } else if (name_strings.length == 2) {
+      result = name_strings.join(finalSep || sep);
+    } else {
+      result = name_strings.slice(0, -1).join(sep) + (finalSep || sep) + name_strings.slice(-1)[0];
+    }
+    return result;
   }
 
   function venue_string(ent) {
@@ -875,7 +900,7 @@ ${math}
       var url = ent.url;
       var arxiv_match = /arxiv\.org\/abs\/([0-9\.]*)/.exec(url);
       if (arxiv_match != null) {
-        url = `http://arxiv.org/pdf/${arxiv_match[1]}.pdf`;
+        url = `https://arxiv.org/pdf/${arxiv_match[1]}.pdf`;
       }
 
       if (url.slice(-4) == ".pdf") {
@@ -883,7 +908,7 @@ ${math}
       } else if (url.slice(-5) == ".html") {
         var label = "HTML";
       }
-      return ` &ensp;<a href="${url}">[${label || "link"}]</a>`;
+      return ` &ensp;<a href="${url}" target="_blank">[${label || "link"}]</a>`;
     } /* else if ("doi" in ent){
       return ` &ensp;<a href="https://doi.org/${ent.doi}" >[DOI]</a>`;
     }*/ else {
@@ -892,13 +917,16 @@ ${math}
   }
   function doi_string(ent, new_line) {
     if ("doi" in ent) {
-      return `${new_line ? "<br>" : ""} <a href="https://doi.org/${ent.doi}" style="text-decoration:inherit;">DOI: ${ent.doi}</a>`;
+      return `${new_line ? "<br>" : ""} <a href="https://doi.org/${ent.doi}" target="_blank" style="text-decoration:inherit;">DOI: ${ent.doi}</a>`;
     } else {
       return "";
     }
   }
 
   function title_string(ent) {
+    if (ent.url) {
+      return '<span class="title"><a href="' + ent.url + '" target="_blank" style="color:inherit;">' + ent.title + "</a></span> ";
+    }
     return '<span class="title">' + ent.title + "</span> ";
   }
 
@@ -943,7 +971,10 @@ ${math}
       cite += link_string(ent);
       cite += "<br>";
 
-      var a_str = author_string(ent, "${I} ${L}", ", ") + ".";
+      var a_str = author_string(ent, "${I} ${L}", ", ");
+      if (a_str && !a_str.endsWith(".")) {
+        a_str += ".";
+      }
       var v_str = venue_string(ent).trim() + " " + ent.year + ". " + doi_string(ent, true);
 
       if ((a_str + v_str).length < Math.min(40, ent.title.length)) {
@@ -1943,11 +1974,17 @@ d-appendix > distill-appendix {
 
   // Copyright 2018 The Distill Template Authors
 
-  function normalizeTag(string) {
-    return string
+  function normalizeTag(string, key) {
+    let s = string
       .replace(/[\t\n ]+/g, " ")
       .replace(/{\\["^`.'acu~Hvs]( )?([a-zA-Z])}/g, (full, x, char) => char)
       .replace(/{\\([a-zA-Z])}/g, (full, char) => char);
+    if (key !== "author") {
+      while (/{([^{}]+)}/.test(s)) {
+        s = s.replace(/{([^{}]+)}/g, "$1");
+      }
+    }
+    return s;
   }
 
   function parseBibtex(bibtex) {
@@ -1956,7 +1993,7 @@ d-appendix > distill-appendix {
     for (const entry of parsedEntries) {
       // normalize tags; note entryTags is an object, not Map
       for (const [key, value] of Object.entries(entry.entryTags)) {
-        entry.entryTags[key.toLowerCase()] = normalizeTag(value);
+        entry.entryTags[key.toLowerCase()] = normalizeTag(value, key.toLowerCase());
       }
       entry.entryTags.type = entry.entryType;
       // add to bibliography

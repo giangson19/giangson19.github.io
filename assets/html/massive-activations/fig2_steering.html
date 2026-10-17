@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activation Steering</title>
+<style>
+  body { margin: 0; background: #fff; color: #222;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 8px 16px; }
+  svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
+  text { font-family: inherit; }
+  .hint { font-size: 12px; color: #888; margin: -2px 0 4px; }
+  .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
+  .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
+  b, strong { font-weight: 700; }
+  .cap { font-size: 13px; color: #555; line-height: 1.45; margin: 6px 0 4px; }
+  .cap b { color: #181C62; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg id="plot" viewBox="0 0 600 420" role="img"
+     aria-label="3D cartoon of activation steering: two clusters of activation vectors, a steering vector between their means, a boundary plane, and one negative example being pushed across."></svg>
+<div class="hint">Drag to rotate.</div>
+<div class="ctrl">
+  <label for="alpha">Steering strength α</label>
+  <input id="alpha" type="range" min="0" max="1.5" step="0.05" value="1">
+  <span id="aval">1.00</span>
+</div>
+<div class="read" id="readout"></div>
+<p class="cap"><b>Figure 2.</b> A 3D cartoon of linear steering. Each dot is an activation vector h for one input.
+The steering vector <b>v</b> is the difference between the two cluster means (difference-in-means, as in CAA).
+The grey plane is where later layers switch from reading the input as negative to positive.
+Adding α·v to a negative example moves it across this plane, and later layers then produce a positive output.
+Real activation vectors have thousands of dimensions; this picture keeps three.</p>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("plot");
+  const NEG = "#D71440", POS = "#1B75BC", V = "#181C62";
+  const CX = 300, CY = 215, S = 105;
+  let yaw = 0.15, pitch = 0.45;
+
+  function el(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined && text !== null) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  const defs = el("defs", {});
+  [["arV", V], ["arG", "#333"], ["arK", "#aaa"]].forEach(([id, c]) => {
+    const m = el("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+  });
+  const scene = el("g", {});
+
+  // seeded random
+  let seed = 11;
+  function rand() { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  function gauss() { const u = rand() || 1e-9, w = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w); }
+
+  const cN = [-1.0, -0.45, -0.45], cP = [1.0, 0.45, 0.45], SD = 0.33;
+  const neg = [], pos = [];
+  for (let i = 0; i < 32; i++) neg.push(cN.map(c => c + SD * gauss()));
+  for (let i = 0; i < 32; i++) pos.push(cP.map(c => c + SD * gauss()));
+
+  const add = (a, b) => a.map((x, i) => x + b[i]);
+  const sub = (a, b) => a.map((x, i) => x - b[i]);
+  const mul = (a, k) => a.map(x => x * k);
+  const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const norm = a => Math.hypot(...a);
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const mean = arr => [0, 1, 2].map(i => arr.reduce((s, p) => s + p[i], 0) / arr.length);
+
+  const mN = mean(neg), mP = mean(pos), v = sub(mP, mN), mid = mul(add(mN, mP), 0.5);
+  const vn = mul(v, 1 / norm(v));
+  let u1 = cross(vn, [0, 1, 0]); u1 = mul(u1, 1 / norm(u1));
+  const u2 = cross(vn, u1);
+  const side = p => dot(sub(p, mid), v);
+
+  const h = [-1.25, -0.15, -0.85];
+
+  // projection: x right, y up, z toward viewer
+  function P(p) {
+    const [x, y, z] = p;
+    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
+    const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+    return [CX + S * x1, CY - S * y2, z2];
+  }
+  function line(a, b, attrs) { const p = P(a), q = P(b); return el("line", Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, attrs), scene); }
+  function txt(a, t, attrs) { const p = P(a); return el("text", Object.assign({ x: p[0], y: p[1], "font-size": 13 }, attrs), scene, t); }
+  function sup(a, base, s, rest, attrs) {
+    const t = txt(a, null, attrs);
+    t.innerHTML = base + '<tspan font-size="10" dy="-6">' + s + '</tspan>' + (rest ? '<tspan dy="6">' + rest + '</tspan>' : '');
+    return t;
+  }
+
+  const slider = document.getElementById("alpha"), aval = document.getElementById("aval"), out = document.getElementById("readout");
+
+  function draw() {
+    const a = parseFloat(slider.value);
+    aval.textContent = a.toFixed(2);
+    while (scene.firstChild) scene.removeChild(scene.firstChild);
+
+    // axes
+    [[[-1.9, 0, 0], [1.9, 0, 0]], [[0, -1.6, 0], [0, 1.6, 0]], [[0, 0, -1.9], [0, 0, 1.9]]]
+      .forEach(([p, q]) => line(p, q, { stroke: "#ddd", "stroke-width": 1, "marker-end": "url(#arK)" }));
+
+    // boundary plane
+    const R = 1.15;
+    const corners = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s1, s2]) => P(add(mid, add(mul(u1, s1 * R), mul(u2, s2 * R)))));
+    el("polygon", { points: corners.map(p => p[0] + "," + p[1]).join(" "), fill: "#888", "fill-opacity": 0.12, stroke: "#aaa", "stroke-dasharray": "5 4" }, scene);
+
+    // points, far ones first
+    const pts = neg.map(p => [p, NEG]).concat(pos.map(p => [p, POS])).map(([p, c]) => [P(p), c]);
+    pts.sort((x, y) => x[0][2] - y[0][2]);
+    pts.forEach(([q, c]) => el("circle", { cx: q[0], cy: q[1], r: 3.2 + 0.6 * q[2], fill: c, opacity: 0.5 }, scene));
+
+    // means and v
+    line(mN, mP, { stroke: V, "stroke-width": 3, "marker-end": "url(#arV)" });
+    [[mN, NEG], [mP, POS]].forEach(([m, c]) => { const q = P(m); el("circle", { cx: q[0], cy: q[1], r: 6, fill: c, stroke: "#222", "stroke-width": 1.5 }, scene); });
+    txt(mN, "mean of negative", { dx: -10, dy: 22, "font-size": 12, "text-anchor": "end" });
+    txt(mP, "mean of positive", { dx: 10, dy: -12, "font-size": 12 });
+    sup(mid, "v", "neg→pos", "", { dx: 6, dy: 24, fill: V, "font-weight": 700, "font-size": 14 });
+
+    // steered example
+    const q = add(h, mul(v, a));
+    if (a > 0) line(h, q, { stroke: "#333", "stroke-width": 1.5, "stroke-dasharray": "4 3", "marker-end": "url(#arG)" });
+    const ph = P(h); el("circle", { cx: ph[0], cy: ph[1], r: 7, fill: NEG, stroke: "#222", "stroke-width": 2 }, scene);
+    sup(h, "h", "neg", "", { dx: -12, dy: -10, "text-anchor": "end", "font-weight": 600, "font-size": 14 });
+    const pq = P(q), s = side(q) > 0;
+    el("circle", { cx: pq[0], cy: pq[1], r: 7, fill: "#fff", stroke: s ? POS : NEG, "stroke-width": 3 }, scene);
+    sup(q, "h", "neg", " + αv", { dx: 12, dy: -10, "font-weight": 600, "font-size": 14 });
+
+    out.innerHTML = s
+      ? 'After steering, the vector is on the <b style="color:' + POS + '">positive</b> side of the plane, so the model now outputs something positive.'
+      : 'After steering, the vector is still on the <b style="color:' + NEG + '">negative</b> side of the plane. Try a bigger α.';
+  }
+
+  slider.addEventListener("input", draw);
+  let drag = null;
+  svg.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; svg.setPointerCapture(e.pointerId); svg.style.cursor = "grabbing"; });
+  svg.addEventListener("pointermove", e => {
+    if (!drag) return;
+    yaw = drag[2] + (e.clientX - drag[0]) * 0.01;
+    pitch = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.01));
+    draw();
+  });
+  const stop = () => { drag = null; svg.style.cursor = "grab"; };
+  svg.addEventListener("pointerup", stop);
+  svg.addEventListener("pointercancel", stop);
+  draw();
+})();
+</script>
+</body>
+</html>

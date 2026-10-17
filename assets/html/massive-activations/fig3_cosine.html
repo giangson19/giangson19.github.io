@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Massive Dimension and Cosine</title>
+<style>
+  body { margin: 0; background: #fff; color: #222;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 8px 16px; }
+  svg { width: 100%; height: auto; display: block; }
+  text { font-family: inherit; }
+  h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; }
+  .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
+  .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 4px; }
+  .num { background: #fdf5f7; border: 1px solid #fae1e6; border-radius: 6px; padding: 6px 8px; font-size: 12px; color: #555; }
+  b, strong { font-weight: 700; }
+  .cap { font-size: 13px; color: #555; line-height: 1.45; margin: 6px 0 4px; }
+  .cap b { color: #181C62; font-weight: 700; }
+  @media (max-width: 480px) { .nums { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h4>(a) Toy example in 3D: a = (M, 1, 2) and b = (M, −2, 1)</h4>
+<svg id="toy" viewBox="0 0 600 400" role="img" style="cursor:grab;touch-action:none"
+     aria-label="Two 3D vectors. In the two ordinary dimensions they are at a right angle. As the shared massive dimension grows, both vectors lean toward the massive axis and the angle between them shrinks."></svg>
+<div style="font-size:12px;color:#888;margin:-4px 0 4px">Drag to rotate.</div>
+<div class="ctrl">
+  <label for="m">Size of the massive dimension M</label>
+  <input id="m" type="range" min="0" max="15" step="0.1" value="5">
+  <span id="mval">5.0</span>
+</div>
+<div class="nums">
+  <div class="num">Cosine (all dimensions)<b id="cfull"></b></div>
+  <div class="num">Cosine (massive dimension zeroed)<b>0.00</b></div>
+  <div class="num">Share of squared length in the massive dimension<b id="share"></b></div>
+</div>
+
+<h4>(b) Real numbers: mean cross-lingual cosine, before and after zeroing the top dimension</h4>
+<svg id="bars" viewBox="0 0 600 290" role="img"
+     aria-label="Bar chart. Gemma-3-4B and 12B drop from about 0.96 to about 0.65 after zeroing. Gemma-3-1B rises from 0.54 to 0.64. Qwen and Llama barely change."></svg>
+
+<p class="cap"><b>Figure 3.</b> (a) Vectors a = (M, 1, 2) and b = (M, −2, 1), drawn at the same length because cosine only cares about direction.
+The dashed arrows a′ and b′ are the same vectors with the massive dimension removed. They lie in the grey plane and are at a right angle (cosine 0).
+As M grows, both a and b lean toward the massive axis, and their cosine goes to 1, even though a′ and b′ do not change.
+(b) The same thing happens in real models: in Gemma-3-4B and 12B, one dimension pushes the cosine up to about 0.96.
+In Gemma-3-1B the massive dimension is large in some languages but small in others, so it pushes the cosine down instead.</p>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(parent, tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  const A = "#D71440", B = "#1B75BC", MAD = "#181C62";
+
+  // ---------- (a) toy, 3D ----------
+  const toy = document.getElementById("toy");
+  const defs = el(toy, "defs", {});
+  [["arA", A], ["arB", B], ["arK", "#888"]].forEach(([id, c]) => {
+    const m = el(defs, "marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
+    el(m, "path", { d: "M0,0 L10,5 L0,10 z", fill: c });
+  });
+  const dyn = el(toy, "g", {});
+  const slider = document.getElementById("m"), mval = document.getElementById("mval");
+  const cfull = document.getElementById("cfull"), share = document.getElementById("share");
+  const CX = 240, CY = 205, S = 125;
+  let yaw = -0.45, pitch = 0.3;
+
+  // world axes: x = massive dimension, y = dim 2 (up), z = dim 3
+  function P(v) {
+    const [x, y, z] = v;
+    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
+    const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    return [CX + S * x1, CY - S * y2];
+  }
+  const unit = v => { const n = Math.hypot(...v); return n ? v.map(c => c / n) : v; };
+  function line(a, b, attrs) { const p = P(a), q = P(b); return el(dyn, "line", Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, attrs)); }
+  function txt(v, t, attrs) { const p = P(v); return el(dyn, "text", Object.assign({ x: p[0], y: p[1], "font-size": 13 }, attrs), t); }
+
+  function draw() {
+    const M = parseFloat(slider.value);
+    mval.textContent = M.toFixed(1);
+    while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
+
+    // plane of the "other" dimensions (x = 0)
+    const c = [[0, -1, -1], [0, 1, -1], [0, 1, 1], [0, -1, 1]].map(P);
+    el(dyn, "polygon", { points: c.map(p => p.join(",")).join(" "), fill: "#eee", "fill-opacity": 0.6, stroke: "#ccc" });
+
+    // axes
+    line([-0.3, 0, 0], [1.35, 0, 0], { stroke: MAD, "stroke-width": 1.5, "marker-end": "url(#arK)" });
+    line([0, -1.1, 0], [0, 1.25, 0], { stroke: "#888", "marker-end": "url(#arK)" });
+    line([0, 0, -1.1], [0, 0, 1.25], { stroke: "#888", "marker-end": "url(#arK)" });
+    txt([1.42, 0, 0], "massive dim", { fill: MAD, "font-weight": 600 });
+    txt([0, 1.32, 0], "dim 2", { fill: "#666", "font-size": 12, "text-anchor": "middle" });
+    txt([0, 0, 1.38], "dim 3", { fill: "#666", "font-size": 12, "text-anchor": "middle" });
+
+    const a = [M, 1, 2], b = [M, -2, 1];
+    const ap = unit([0, 1, 2]), bp = unit([0, -2, 1]);
+    const au = unit(a), bu = unit(b);
+
+    // parts without the massive dimension (in the plane)
+    const showParts = M > 0.2;
+    if (showParts) line([0, 0, 0], ap, { stroke: A, "stroke-width": 2, "stroke-dasharray": "5 4", opacity: 0.8 });
+    if (showParts) line([0, 0, 0], bp, { stroke: B, "stroke-width": 2, "stroke-dasharray": "5 4", opacity: 0.8 });
+    if (showParts) {
+      txt(ap.map(x => x * 1.15), "a′", { fill: A });
+      txt(bp.map(x => x * 1.15), "b′", { fill: B });
+    }
+
+    // full vectors
+    line([0, 0, 0], au, { stroke: A, "stroke-width": 3.5, "marker-end": "url(#arA)" });
+    line([0, 0, 0], bu, { stroke: B, "stroke-width": 3.5, "marker-end": "url(#arB)" });
+    txt(au.map(x => x * 1.1), "a", { fill: A, "font-weight": 700, "font-size": 15 });
+    txt(bu.map(x => x * 1.1), "b", { fill: B, "font-weight": 700, "font-size": 15 });
+
+    const cs = (M * M) / (M * M + 5);
+    const deg = Math.acos(Math.min(1, cs)) * 180 / Math.PI;
+    el(dyn, "text", { x: 590, y: 30, "text-anchor": "end", "font-size": 13, fill: "#555" }, "angle between a and b: " + deg.toFixed(0) + "°");
+    cfull.textContent = cs.toFixed(2);
+    share.textContent = (100 * M * M / (M * M + 5)).toFixed(0) + "%";
+  }
+  slider.addEventListener("input", draw);
+
+  let drag = null;
+  toy.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; toy.setPointerCapture(e.pointerId); toy.style.cursor = "grabbing"; });
+  toy.addEventListener("pointermove", e => {
+    if (!drag) return;
+    yaw = drag[2] + (e.clientX - drag[0]) * 0.01;
+    pitch = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.01));
+    draw();
+  });
+  const stop = () => { drag = null; toy.style.cursor = "grab"; };
+  toy.addEventListener("pointerup", stop);
+  toy.addEventListener("pointercancel", stop);
+  draw();
+
+  // ---------- (b) bars ----------
+  const data = [
+    ["Gemma-3-1B", 0.540, 0.642], ["Gemma-3-4B", 0.960, 0.643], ["Gemma-3-12B", 0.965, 0.673],
+    ["Qwen3-4B", 0.679, 0.677], ["Qwen3.5-9B", 0.667, 0.668], ["Llama-3.1-8B", 0.658, 0.657]
+  ];
+  const bars = document.getElementById("bars");
+  const L = 45, Rr = 590, T = 30, Bt = 245;
+  const y = v => Bt - v * (Bt - T);
+  for (let g = 0; g <= 5; g++) {
+    const v = g / 5;
+    el(bars, "line", { x1: L, y1: y(v), x2: Rr, y2: y(v), stroke: "#eee" });
+    el(bars, "text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#777" }, v.toFixed(1));
+  }
+  const gw = (Rr - L) / data.length, bw = 26;
+  data.forEach((d, i) => {
+    const cx = L + gw * (i + 0.5);
+    [[d[1], A, -1], [d[2], B, 1]].forEach(([v, col, s]) => {
+      const x = cx + (s < 0 ? -bw - 2 : 2);
+      el(bars, "rect", { x, y: y(v), width: bw, height: Bt - y(v), fill: col, rx: 2 });
+      el(bars, "text", { x: x + bw / 2, y: y(v) - 4, "text-anchor": "middle", "font-size": 10, fill: "#444" }, v.toFixed(3));
+    });
+    el(bars, "text", { x: cx, y: Bt + 18, "text-anchor": "middle", "font-size": 11, fill: "#333" }, d[0]);
+  });
+  el(bars, "line", { x1: L, y1: Bt, x2: Rr, y2: Bt, stroke: "#999" });
+  el(bars, "rect", { x: L + 10, y: 6, width: 12, height: 12, fill: A });
+  el(bars, "text", { x: L + 28, y: 16, "font-size": 12 }, "raw");
+  el(bars, "rect", { x: L + 80, y: 6, width: 12, height: 12, fill: B });
+  el(bars, "text", { x: L + 98, y: 16, "font-size": 12 }, "top dimension zeroed");
+  el(bars, "text", { x: Rr, y: 282, "text-anchor": "end", "font-size": 11, fill: "#777" }, "mean pairwise cosine across 4 languages");
+})();
+</script>
+</body>
+</html>
