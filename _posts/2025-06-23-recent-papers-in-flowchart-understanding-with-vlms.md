@@ -202,6 +202,3 @@ However, a shortcoming of this paper is that they only experimented with a very 
 # Conclusion
 
 So that is my takeaways after a few months of reading on the flowchart understanding topic. Do let me know if I get something wrong. The papers I mentioned can be found in the following reference section.
-
-
-## References

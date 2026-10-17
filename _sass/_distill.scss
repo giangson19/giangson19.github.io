@@ -161,6 +161,58 @@ d-article {
     }
   }
 
+  // Code & Pre blocks (Suggestion 1)
+  code:not(pre code) {
+    font-size: 0.88em !important;
+    background-color: var(--global-code-bg-color) !important;
+    color: var(--global-text-color) !important;
+    border: 1px solid var(--global-divider-color) !important;
+    padding: 0.15em 0.35em !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+  }
+
+  pre,
+  d-code {
+    border-radius: 6px !important;
+    border: 1px solid var(--global-divider-color) !important;
+    overflow-x: auto;
+  }
+
+  // Figures & Captions (Suggestion 2)
+  figure {
+    margin: 2rem 0 !important;
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    figcaption,
+    .figcaption {
+      margin-top: 0.75rem !important;
+      font-size: 0.85rem !important;
+      line-height: 1.5 !important;
+      color: var(--global-text-color-light) !important;
+      text-align: center;
+
+      a {
+        color: var(--global-text-color-light) !important;
+        text-decoration: underline !important;
+        text-decoration-color: color-mix(in srgb, var(--global-text-color-light) 40%, transparent) !important;
+        transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+        &:hover {
+          color: var(--global-theme-color) !important;
+          text-decoration-color: var(--global-theme-color) !important;
+        }
+      }
+    }
+  }
+
   // Style taken from code blocks
   details {
     color: var(--global-text-color);
@@ -168,6 +220,7 @@ d-article {
     margin-top: 0;
     padding: 8px 12px;
     position: relative;
+    border: 1px solid var(--global-divider-color);
     border-radius: 6px;
     display: block;
     margin-bottom: 20px;
@@ -176,6 +229,7 @@ d-article {
     max-width: 100%;
     summary {
       color: var(--global-theme-color);
+      cursor: pointer;
     }
     p {
       margin-top: 0.5rem;
@@ -259,24 +313,79 @@ d-article {
     }
   }
 
+  // Citations & Footnotes (Suggestion 3)
+  d-cite {
+    .citation {
+      color: var(--venue-tag-color) !important;
+    }
+    .citation-number {
+      color: var(--venue-tag-color) !important;
+      font-weight: 500 !important;
+      transition: color 0.15s ease;
+      &:hover {
+        color: var(--global-theme-color) !important;
+      }
+    }
+  }
+
   d-footnote {
     scroll-margin-top: 66px;
+    sup span {
+      color: var(--venue-tag-color) !important;
+      font-weight: 600 !important;
+      transition: color 0.15s ease;
+      &:hover {
+        color: var(--global-theme-color) !important;
+      }
+    }
   }
 }
 
+// Distill Appendix (Suggestion 3)
 d-appendix {
-  border-top-color: var(--global-divider-color) !important;
-  color: var(--global-distill-app-color) !important;
-  h3,
-  li,
-  span {
-    color: var(--global-distill-app-color) !important;
+  border-top: 1px solid var(--global-divider-color) !important;
+  color: var(--global-text-color-light) !important;
+  padding-top: 2rem !important;
+
+  h3 {
+    font-family: var(--style-heading-font) !important;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--global-text-color) !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.65rem !important;
   }
+
+  li,
+  span,
+  p {
+    color: var(--global-text-color-light) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+
+  ol {
+    padding-left: 1.4rem;
+  }
+
   a,
   a.footnote-backlink {
-    color: var(--global-distill-app-color) !important;
+    color: var(--global-text-color) !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted color-mix(in srgb, var(--global-text-color) 40%, transparent) !important;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
     &:hover {
-      color: var(--global-hover-color) !important;
+      color: var(--global-theme-color) !important;
+      border-bottom-color: var(--global-theme-color) !important;
     }
+  }
+
+  a.footnote-backlink {
+    color: var(--global-theme-color) !important;
+    border-bottom: none !important;
+    margin-left: 0.35rem;
+    font-weight: 500;
   }
 }
