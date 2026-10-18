@@ -27,7 +27,7 @@ ninja.data = [{
         
           title: "Encountering Massive Activations in Gemma 3",
         
-        description: "Dealing with an extremely large dimension in Gemma 3 models.",
+        description: "Dimensions 1038, 443 and 2339 in Gemma 3 1B, 4B and 12B models.",
         section: "Posts",
         handler: () => {
           

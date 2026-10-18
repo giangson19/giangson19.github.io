@@ -10,14 +10,16 @@
   .wrap { max-width: 680px; margin: 0 auto; padding: 8px 16px; }
   svg { width: 100%; height: auto; display: block; }
   text { font-family: inherit; }
-  h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; }
+  h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; font-weight: 700; }
   .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
   .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
+  .ctrl label { font-weight: 600; color: #181C62; }
   .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 4px; }
   .num { background: #fdf5f7; border: 1px solid #fae1e6; border-radius: 6px; padding: 6px 8px; font-size: 12px; color: #555; }
-  b, strong { font-weight: 700; }
+  .num b { display: block; font-size: 18px; color: #181C62; font-weight: 700; margin-top: 2px; }
   .cap { font-size: 13px; color: #555; line-height: 1.45; margin: 6px 0 4px; }
   .cap b { color: #181C62; font-weight: 700; }
+  b, strong { font-weight: 700; }
   @media (max-width: 480px) { .nums { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -42,7 +44,7 @@
 <svg id="bars" viewBox="0 0 600 290" role="img"
      aria-label="Bar chart. Gemma-3-4B and 12B drop from about 0.96 to about 0.65 after zeroing. Gemma-3-1B rises from 0.54 to 0.64. Qwen and Llama barely change."></svg>
 
-<p class="cap"><b>Figure 3.</b> (a) Vectors a = (M, 1, 2) and b = (M, −2, 1), drawn at the same length because cosine only cares about direction.
+<p class="cap"><b>Figure 4.</b> (a) Vectors a = (M, 1, 2) and b = (M, −2, 1), drawn at the same length because cosine only cares about direction.
 The dashed arrows a′ and b′ are the same vectors with the massive dimension removed. They lie in the grey plane and are at a right angle (cosine 0).
 As M grows, both a and b lean toward the massive axis, and their cosine goes to 1, even though a′ and b′ do not change.
 (b) The same thing happens in real models: in Gemma-3-4B and 12B, one dimension pushes the cosine up to about 0.96.
@@ -99,7 +101,7 @@ In Gemma-3-1B the massive dimension is large in some languages but small in othe
     line([-0.3, 0, 0], [1.35, 0, 0], { stroke: MAD, "stroke-width": 1.5, "marker-end": "url(#arK)" });
     line([0, -1.1, 0], [0, 1.25, 0], { stroke: "#888", "marker-end": "url(#arK)" });
     line([0, 0, -1.1], [0, 0, 1.25], { stroke: "#888", "marker-end": "url(#arK)" });
-    txt([1.42, 0, 0], "massive dim", { fill: MAD, "font-weight": 600 });
+    txt([1.42, 0, 0], "massive dim", { fill: MAD, "font-weight": 700 });
     txt([0, 1.32, 0], "dim 2", { fill: "#666", "font-size": 12, "text-anchor": "middle" });
     txt([0, 0, 1.38], "dim 3", { fill: "#666", "font-size": 12, "text-anchor": "middle" });
 
