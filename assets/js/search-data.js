@@ -31,7 +31,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/blog/massive-activations-blog/";
+            window.location.href = "/blog/massive-activations-gemma-3/";
           
         },
       },{id: "post-into-the-sae-verse",
