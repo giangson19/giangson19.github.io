@@ -27,7 +27,7 @@ announcements:
 latest_posts:
   enabled: true
   scrollable: false # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 1 # leave blank to include all the blog posts
+  limit: 2 # leave blank to include all the blog posts
 ---
 
 <img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.15em;width:1.15em;object-fit:contain;vertical-align:-0.18em;margin-right:0.15rem;opacity:0.95"> I am a PhD student at [GLINT Lab](https://personal.ntu.edu.sg/wangwy/), <a href="https://www.ntu.edu.sg/" style="font-weight:bold">Nanyang Technological University</a>. My research interest is in <span class="keyword-highlight">LLM interpretability</span> ([BlackBoxNLP'26](https://arxiv.org/abs/2609.04808)).
