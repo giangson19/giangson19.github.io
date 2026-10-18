@@ -2,6 +2,23 @@
  * Style overrides for distill blog posts.
  ******************************************************************************/
 
+:root {
+  --citation-color: var(--venue-tag-color);
+  --distill-hover-bg: #ffffff;
+  --distill-hover-border: rgba(0, 0, 0, 0.12);
+  --distill-hover-text: #1a1a1a;
+  --distill-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="dark"],
+html[data-theme-setting="dark"] {
+  --citation-color: var(--venue-tag-color);
+  --distill-hover-bg: #1c1d2b;
+  --distill-hover-border: rgba(255, 255, 255, 0.14);
+  --distill-hover-text: #e8e6e3;
+  --distill-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
 d-byline {
   border-top: 1px solid var(--global-divider-color) !important;
   border-bottom: 1px solid var(--global-divider-color) !important;
@@ -319,35 +336,54 @@ d-article {
     }
   }
 
-  // Citations & Footnotes (Suggestion 3)
+  // Citations & Footnotes
   d-cite {
-    .citation {
+    --citation-color: var(--venue-tag-color);
+
+    .citation,
+    &::part(citation) {
       color: var(--venue-tag-color) !important;
     }
-    .citation-number {
+
+    .citation-number,
+    &::part(citation-number) {
       color: var(--venue-tag-color) !important;
-      font-weight: 500 !important;
+      font-weight: 600 !important;
       transition: color 0.15s ease;
+
       &:hover {
-        color: var(--global-theme-color) !important;
+        color: var(--global-hover-color, var(--global-theme-color)) !important;
       }
     }
   }
 
   d-footnote {
     scroll-margin-top: 66px;
-    sup span {
+    --citation-color: var(--venue-tag-color);
+
+    sup span,
+    &::part(footnote-number) {
       color: var(--venue-tag-color) !important;
       font-weight: 600 !important;
       transition: color 0.15s ease;
+
       &:hover {
-        color: var(--global-theme-color) !important;
+        color: var(--global-hover-color, var(--global-theme-color)) !important;
       }
+    }
+  }
+
+  d-hover-box {
+    &::part(panel) {
+      background-color: var(--distill-hover-bg) !important;
+      color: var(--distill-hover-text) !important;
+      border: 1px solid var(--distill-hover-border) !important;
+      box-shadow: var(--distill-hover-shadow) !important;
     }
   }
 }
 
-// Distill Appendix (Suggestion 3)
+// Distill Appendix
 d-appendix {
   border-top: 1px solid var(--global-divider-color) !important;
   color: var(--global-text-color-light) !important;
@@ -375,8 +411,7 @@ d-appendix {
     padding-left: 1.4rem;
   }
 
-  a,
-  a.footnote-backlink {
+  a:not(d-citation-list a) {
     color: var(--global-text-color) !important;
     text-decoration: none !important;
     border-bottom: 1px dotted color-mix(in srgb, var(--global-text-color) 40%, transparent) !important;
@@ -390,8 +425,61 @@ d-appendix {
 
   a.footnote-backlink {
     color: var(--global-theme-color) !important;
+    text-decoration: none !important;
     border-bottom: none !important;
     margin-left: 0.35rem;
     font-weight: 500;
+  }
+
+  d-citation-list {
+    a {
+      border-bottom: none !important;
+    }
+
+    ol.references {
+      padding-left: 1.4rem;
+
+      li {
+        margin-bottom: 0.85rem;
+        color: var(--global-text-color-light) !important;
+
+        .title {
+          font-weight: 600 !important;
+          color: var(--global-text-color) !important;
+
+          a {
+            color: var(--global-text-color) !important;
+            border-bottom: none !important;
+            text-decoration: underline !important;
+            text-decoration-thickness: 1px !important;
+            text-underline-offset: 0.2em !important;
+            text-decoration-color: color-mix(in srgb, var(--global-text-color) 35%, transparent) !important;
+            transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+            &:hover {
+              color: var(--global-theme-color) !important;
+              border-bottom: none !important;
+              text-decoration-color: var(--global-theme-color) !important;
+            }
+          }
+        }
+
+        a:not(.title a) {
+          color: var(--global-theme-color) !important;
+          border-bottom: none !important;
+          text-decoration: underline !important;
+          text-decoration-thickness: 1px !important;
+          text-underline-offset: 0.2em !important;
+          text-decoration-color: color-mix(in srgb, var(--global-theme-color) 40%, transparent) !important;
+          transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+          &:hover {
+            color: var(--global-hover-color, var(--global-theme-color)) !important;
+            border-bottom: none !important;
+            text-decoration-color: var(--global-theme-color) !important;
+          }
+        }
+      }
+    }
   }
 }

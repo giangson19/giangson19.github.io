@@ -896,24 +896,7 @@ ${math}
   }
 
   function link_string(ent) {
-    if ("url" in ent) {
-      var url = ent.url;
-      var arxiv_match = /arxiv\.org\/abs\/([0-9\.]*)/.exec(url);
-      if (arxiv_match != null) {
-        url = `https://arxiv.org/pdf/${arxiv_match[1]}.pdf`;
-      }
-
-      if (url.slice(-4) == ".pdf") {
-        var label = "PDF";
-      } else if (url.slice(-5) == ".html") {
-        var label = "HTML";
-      }
-      return ` &ensp;<a href="${url}" target="_blank">[${label || "link"}]</a>`;
-    } /* else if ("doi" in ent){
-      return ` &ensp;<a href="https://doi.org/${ent.doi}" >[DOI]</a>`;
-    }*/ else {
-      return "";
-    }
+    return "";
   }
   function doi_string(ent, new_line) {
     if ("doi" in ent) {
@@ -932,8 +915,7 @@ ${math}
 
   function bibliography_cite(ent, fancy) {
     if (ent) {
-      var cite = title_string(ent);
-      cite += link_string(ent) + "<br>";
+      var cite = title_string(ent) + "<br>";
       if (ent.author) {
         cite += author_string(ent, "${L}, ${I}", ", ", " and ");
         if (ent.year || ent.date) {
@@ -967,8 +949,11 @@ ${math}
   function hover_cite(ent) {
     if (ent) {
       var cite = "";
-      cite += "<strong>" + ent.title + "</strong>";
-      cite += link_string(ent);
+      if (ent.url) {
+        cite += '<strong><a href="' + ent.url + '" target="_blank">' + ent.title + "</a></strong>";
+      } else {
+        cite += "<strong>" + ent.title + "</strong>";
+      }
       cite += "<br>";
 
       var a_str = author_string(ent, "${I} ${L}", ", ");
@@ -2189,21 +2174,27 @@ d-appendix > distill-appendix {
 }
 
 .citation {
-  color: hsla(206, 90%, 20%, 0.7);
+  color: var(--citation-color, var(--venue-tag-color, #1B75BC));
 }
 
 .citation-number {
-  cursor: default;
+  cursor: pointer;
   white-space: nowrap;
   font-family: -apple-system, BlinkMacSystemFont, "Roboto", Helvetica, sans-serif;
   font-size: 75%;
-  color: hsla(206, 90%, 20%, 0.7);
+  color: var(--citation-color, var(--venue-tag-color, #1B75BC));
   display: inline-block;
   line-height: 1.1em;
   text-align: center;
   position: relative;
   top: -2px;
   margin: 0 2px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.citation-number:hover {
+  color: var(--global-hover-color, var(--global-theme-color, #D71440));
 }
 
 figcaption .citation-number {
@@ -2217,23 +2208,44 @@ ul {
   margin: 0;
   padding: 0;
   list-style-type: none;
+  color: var(--distill-hover-text, var(--global-text-color, #222));
 }
 
 ul li {
-  padding: 15px 10px 15px 10px;
-  border-bottom: 1px solid rgba(0,0,0,0.1)
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--distill-hover-border, var(--global-divider-color, rgba(0,0,0,0.1)));
+  color: var(--distill-hover-text, var(--global-text-color, #222));
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 ul li:last-of-type {
   border-bottom: none;
 }
 
+ul li strong {
+  font-weight: 700;
+  color: var(--distill-hover-text, var(--global-text-color, #111));
+}
+
+ul li a {
+  color: var(--global-theme-color, #D71440);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-left: 0.35em;
+  transition: color 0.15s ease;
+}
+
+ul li a:hover {
+  color: var(--global-hover-color, #ff5c7f);
+}
+
 </style>
 
 <d-hover-box id="hover-box"></d-hover-box>
 
-<div id="citation-" class="citation">
-  <span class="citation-number"></span>
+<div id="citation-" class="citation" part="citation">
+  <span class="citation-number" part="citation-number"></span>
 </div>
 `
   );
@@ -4330,12 +4342,19 @@ sup {
 }
 
 span {
-  color: hsla(206, 90%, 20%, 0.7);
-  cursor: default;
+  color: var(--citation-color, var(--venue-tag-color, #1B75BC));
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+span:hover {
+  color: var(--global-hover-color, var(--global-theme-color, #D71440));
 }
 
 .footnote-container {
-  padding: 10px;
+  padding: 12px 16px;
+  color: var(--distill-hover-text, var(--global-text-color, #222));
 }
 
 </style>
@@ -4347,7 +4366,7 @@ span {
 </d-hover-box>
 
 <sup>
-  <span id="fn-" data-hover-ref=""></span>
+  <span id="fn-" data-hover-ref="" part="footnote-number"></span>
 </sup>
 
 `
@@ -4499,20 +4518,21 @@ d-footnote-list a.footnote-backlink {
   top: 0;
   left: 0;
   width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: rgba(250, 250, 250, 0.95);
-  box-shadow: 0 0 7px rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  border: 1px solid var(--distill-hover-border, var(--global-divider-color, rgba(0, 0, 0, 0.12)));
+  background-color: var(--distill-hover-bg, var(--global-bg-color, #ffffff));
+  color: var(--distill-hover-text, var(--global-text-color, #222));
+  box-shadow: var(--distill-hover-shadow, 0 8px 24px rgba(0, 0, 0, 0.18));
+  border-radius: 6px;
   box-sizing: border-box;
 
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 </style>
 
 <div class="container">
-  <div class="panel">
+  <div class="panel" part="panel">
     <slot></slot>
   </div>
 </div>
