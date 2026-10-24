@@ -64,6 +64,13 @@
       this.affiliation = object.affiliation; // 'Google Brain'
       this.affiliationURL = object.affiliationURL; // 'https://g.co/brain'
       this.affiliations = object.affiliations || []; // new-style affiliations
+      this.isAI = object.isAI || false;
+    }
+
+    get isAiModel() {
+      if (typeof this.isAI === "boolean" && this.isAI) return true;
+      const n = (this.name || "").trim().toLowerCase();
+      return /^(claude|chatgpt|gpt|gemini|llama|deepseek|qwen|copilot|mistral)/i.test(n);
     }
 
     // 'Chris'
@@ -2095,13 +2102,25 @@ d-appendix > distill-appendix {
     const isPortrait = typeof window !== "undefined" && window.matchMedia("(orientation: portrait)").matches;
     const authorAffiliationColumns = isPortrait ? "3.2fr 2fr" : "2.4fr 2.4fr";
 
-    const authorLinks = frontMatter.authors
-      .map((author) =>
-        author.personalURL
-          ? `<a class="name" href="${author.personalURL}">${author.name}</a>`
-          : `<span class="name">${author.name}</span>`
-      )
-      .join(", ");
+    const renderAuthor = (author, isAi) => {
+      if (isAi) {
+        return `<span class="name ai-author">${author.name}</span>`;
+      }
+      return author.personalURL
+        ? `<a class="name" href="${author.personalURL}">${author.name}</a>`
+        : `<span class="name">${author.name}</span>`;
+    };
+
+    const humanAuthors = frontMatter.authors.filter((author) => !author.isAiModel);
+    const aiAuthors = frontMatter.authors.filter((author) => Boolean(author.isAiModel));
+
+    const humanLinks = humanAuthors.map((a) => `<span class="author-item">${renderAuthor(a, false)}</span>`).join(", ");
+    const aiLinks = aiAuthors.map((a) => `<span class="author-item is-ai">${renderAuthor(a, true)}</span>`).join(", ");
+
+    let authorLinks = humanLinks;
+    if (aiLinks) {
+      authorLinks += humanLinks ? `<br><span class="ai-author-line">${aiLinks}</span>` : `<span class="ai-author-line">${aiLinks}</span>`;
+    }
 
     const renderedAffiliations = [];
     let hasOnlyLogoAffiliations = true;

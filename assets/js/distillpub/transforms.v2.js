@@ -70,6 +70,13 @@
       this.affiliation = object.affiliation; // 'Google Brain'
       this.affiliationURL = object.affiliationURL; // 'https://g.co/brain'
       this.affiliations = object.affiliations || []; // new-style affiliations
+      this.isAI = object.isAI || false;
+    }
+
+    get isAiModel() {
+      if (typeof this.isAI === "boolean" && this.isAI) return true;
+      const n = (this.name || "").trim().toLowerCase();
+      return /^(claude|chatgpt|gpt|gemini|llama|deepseek|qwen|copilot|mistral)/i.test(n);
     }
 
     // 'Chris'
@@ -1026,35 +1033,46 @@
   // import style from '../styles/d-byline.css';
 
   function bylineTemplate(frontMatter) {
+    const renderAuthor = (author, isAi) => {
+      if (isAi) {
+        return `<span class="name ai-author">${author.name}</span>`;
+      }
+      return author.personalURL
+        ? `<a class="name" href="${author.personalURL}">${author.name}</a>`
+        : `<span class="name">${author.name}</span>`;
+    };
+
+    const humanAuthors = frontMatter.authors.filter((author) => !author.isAiModel);
+    const aiAuthors = frontMatter.authors.filter((author) => Boolean(author.isAiModel));
+
+    const humanLinks = humanAuthors.map((a) => renderAuthor(a, false)).join(", ");
+    const aiLinks = aiAuthors.map((a) => renderAuthor(a, true)).join(", ");
+
+    let authorContent = humanLinks;
+    if (aiLinks) {
+      authorContent += humanLinks ? `<br><span class="ai-author-line">${aiLinks}</span>` : `<span class="ai-author-line">${aiLinks}</span>`;
+    }
+
     return `
   <div class="byline grid">
     <div class="authors-affiliations grid">
       <h3>Authors</h3>
       <h3>Affiliations</h3>
-      ${frontMatter.authors
-        .map(
-          (author) => `
-        <p class="author">
-          ${
-            author.personalURL
-              ? `
-            <a class="name" href="${author.personalURL}">${author.name}</a>`
-              : `
-            <span class="name">${author.name}</span>`
-          }
-        </p>
-        <p class="affiliation">
-        ${author.affiliations
-          .map((affiliation) =>
-            affiliation.url
-              ? `<a class="affiliation" href="${affiliation.url}">${affiliation.name}</a>`
-              : `<span class="affiliation">${affiliation.name}</span>`
+      <p class="author">${authorContent}</p>
+      <p class="affiliation">
+        ${frontMatter.authors
+          .map((author) =>
+            author.affiliations
+              .map((affiliation) =>
+                affiliation.url
+                  ? `<a class="affiliation" href="${affiliation.url}">${affiliation.name}</a>`
+                  : `<span class="affiliation">${affiliation.name}</span>`
+              )
+              .join(", ")
           )
+          .filter(Boolean)
           .join(", ")}
-        </p>
-      `
-        )
-        .join("")}
+      </p>
     </div>
     <div>
       <h3>Published</h3>
