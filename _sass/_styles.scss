@@ -190,6 +190,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
 
   .author {
     font-size: 0.76rem;
+    color: var(--global-text-color-light); // Level 3: Co-authors without links (clean, neutral, no underline)
   }
 
   .publication-note {
@@ -199,10 +200,43 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     color: var(--global-text-color-light);
   }
 
+  // Level 1: Site Owner / Primary Author
   .self-author {
-    border-bottom: 0;
-    font-weight: 600;
-    color: var(--global-text-color);
+    color: var(--global-theme-color);
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--global-theme-color);
+    padding-bottom: 1px;
+    text-decoration: none;
+
+    // Option 2 modifier: Pill / Badge
+    &.style-pill {
+      background-color: rgba(215, 20, 64, 0.08);
+      border: 1px solid rgba(215, 20, 64, 0.22);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    // Option 3 modifier: Strong text with thick accent underline
+    &.style-bar {
+      color: var(--global-text-color);
+      font-weight: 700;
+      border-bottom: 2.5px solid var(--global-theme-color);
+      padding-bottom: 1px;
+    }
+  }
+
+  // Level 2: Co-authors with links (subtle interactive dashed border)
+  .coauthor-link {
+    color: var(--global-text-color) !important;
+    font-weight: 500;
+    border-bottom: 1px dashed var(--global-divider-color) !important;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: var(--global-theme-color) !important;
+      border-bottom: 1px solid var(--global-theme-color) !important;
+    }
   }
 
   // Action buttons
