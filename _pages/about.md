@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: <a href="/bio/" class="bio-btn">Bio</a>
+subtitle: <a href="/bio/" class="bio-link">Bio</a>
 
 cv:
   enabled: false
