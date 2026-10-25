@@ -157,6 +157,40 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     border-left-color: var(--style-accent);
   }
 
+  // Venue tag and action links on the same line (venue left, buttons right)
+  .venue-and-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.45rem;
+    margin-bottom: 0.35rem;
+
+    .abbr.venue-label {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 0;
+
+      abbr {
+        margin-bottom: 0;
+      }
+    }
+
+    .links {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0;
+      margin-left: auto;
+
+      a.btn {
+        margin: 0;
+      }
+    }
+  }
+
   // NTU Navy venue tag
   .abbr abbr[class] {
     --venue-color: var(--venue-tag-color);
@@ -165,7 +199,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     border: 1px solid color-mix(in srgb, var(--venue-color) 35%, transparent);
     border-radius: 3px;
     padding: 0.12rem 0.38rem;
-    margin-bottom: 0.32rem;
+    margin-bottom: 0;
     font-family: var(--style-meta-font);
     font-size: 0.60rem;
     font-weight: 600;
@@ -241,7 +275,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
 
   // Action buttons
   .links {
-    margin-top: 0.45rem;
+    margin-top: 0;
 
     a.btn {
       background: transparent;
@@ -249,7 +283,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       border-radius: 3px;
       box-shadow: none;
       padding: 0.14rem 0.42rem;
-      margin: 0.15rem 0.35rem 0 0;
+      margin: 0;
       font-family: var(--style-meta-font);
       font-size: 0.68rem;
       font-weight: 400;
