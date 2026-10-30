@@ -2,6 +2,94 @@
  * Minimal, tech/AI-oriented styling for the About (home) page.
  ******************************************************************************/
 
+.home-emblem {
+  --emblem-ink: #7d94b2;
+  --blackbox-ink: color-mix(in srgb, var(--emblem-ink) 72%, var(--global-text-color));
+  --linear-positive: #238779;
+  --linear-negative: #df8088;
+  --linear-steering: var(--global-theme-color);
+  margin-bottom: 1rem;
+
+  html[data-theme="dark"] & {
+    --linear-positive: #59c7b3;
+    --linear-negative: #f5a5ad;
+  }
+
+  .home-emblem-symbol { display: block; width: 4rem; height: 4rem; }
+  .blackbox-top { fill: var(--emblem-ink); opacity: 0.72; }
+  .blackbox-left { fill: var(--emblem-ink); }
+  .blackbox-right, .blackbox-instrument { fill: var(--blackbox-ink); }
+  .blackbox-lens-ring { stroke: var(--blackbox-ink); stroke-width: 3; }
+  .lens-opening { fill: var(--global-bg-color); }
+  .lens-rim-gap { stroke: var(--global-bg-color); stroke-width: 3; }
+  .lens-glint { stroke: var(--global-bg-color); stroke-width: 1.8; stroke-linecap: round; opacity: 0.85; }
+  .linear-plane { fill: var(--emblem-ink); fill-opacity: 0.08; }
+  .linear-offset-guide { stroke: var(--emblem-ink); stroke-width: 0.8; stroke-dasharray: 1.5 2; opacity: 0.4; }
+  .linear-activation { stroke: var(--linear-positive); stroke-width: 1.8; }
+  .linear-steered-activation { stroke: var(--linear-negative); stroke-width: 1.8; }
+  .linear-positive-head { fill: var(--linear-positive); }
+  .linear-negative-head { fill: var(--linear-negative); }
+  .linear-direction { stroke: var(--linear-steering); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .linear-origin { fill: var(--blackbox-ink); stroke: var(--global-bg-color); stroke-width: 0.7; }
+
+  .lens-sweep { animation: home-lens-inspect 10s ease-in-out infinite; }
+}
+
+@keyframes home-lens-inspect {
+  0%, 12%, 100% { transform: translate(0, 0); }
+  36%, 46% { transform: translate(-5px, -2px); }
+  70%, 80% { transform: translate(3px, 1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-emblem {
+    .lens-sweep { animation: none; }
+  }
+}
+
+// Folded tabs give the paper list a small, tactile accent.
+.about-page article > .clearfix > .intro-papers {
+  --paper-marker-color: color-mix(in srgb, #df8088 35%, #ffffff);
+  list-style: none;
+  margin-top: 0;
+  margin-left: 0.75rem;
+  padding-left: 1.1rem;
+
+  > li {
+    position: relative;
+    line-height: 1.6;
+    margin-bottom: 0.3rem;
+
+    &:nth-child(even) {
+      --paper-marker-color: color-mix(in srgb, #238779 30%, #ffffff);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -0.95rem;
+      top: 0.77em;
+      width: 0.58rem;
+      height: 0.72rem;
+      border-radius: 1px;
+      background: var(--paper-marker-color);
+      clip-path: polygon(0 0, 62% 0, 100% 31%, 100% 100%, 0 100%);
+      transform: translateY(-50%);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(-0.95rem + 0.36rem);
+      top: calc(0.77em - 0.36rem);
+      width: 0.22rem;
+      height: 0.22rem;
+      background: var(--global-theme-color);
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
 // Bio inline link in the page subtitle/header
 .bio-link,
 .about-page .desc a {
@@ -181,6 +269,16 @@
 // Shared text treatment for the About and Bio pages.
 .about-page,
 .bio-page {
+  .page-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    .post-title { margin: 0; }
+    .home-emblem { flex-shrink: 0; margin: 0; }
+    .home-emblem-symbol { width: 2.7rem; height: 2.7rem; }
+  }
+
   .keyword-highlight {
     padding: 0.01em 0.2em;
     color: var(--global-hover-text-color);
@@ -354,14 +452,19 @@
 
   // Give the introduction a little more presence than the supporting lists.
   article > .clearfix {
-    border-left: 2px solid color-mix(in srgb, var(--global-theme-color) 42%, transparent);
-    margin-left: -1rem;
-    padding-left: 1rem;
-
     > p {
       font-size: 1.04rem;
       line-height: 1.72;
     }
+
+    > p:has(+ ul) {
+      margin-bottom: 0.4rem;
+    }
+
+    > ul {
+      margin-top: 0;
+    }
+
   }
 
   // Keep supporting material visually subordinate to the biography.
@@ -441,25 +544,6 @@
 
       ol.bibliography {
         li {
-          background: var(--global-card-bg-color);
-          border: 1px solid var(--global-divider-color);
-          border-bottom: 1px solid var(--global-divider-color);
-          border-radius: 0.35rem;
-          margin-bottom: 0.6rem;
-          padding: 0.95rem 1rem;
-          transition: border-color 0.15s ease, background-color 0.15s ease;
-
-          &:last-child {
-            border-bottom: 1px solid var(--global-divider-color);
-          }
-
-          &:hover {
-            background: var(--global-card-bg-color);
-            border-color: color-mix(in srgb, var(--global-theme-color) 42%, var(--global-divider-color));
-            box-shadow: none;
-            transform: none;
-          }
-
           .preview {
             opacity: 0.92;
           }
@@ -476,10 +560,6 @@
           .title {
             font-size: 0.92rem;
             font-weight: 600;
-          }
-
-          .links a.btn {
-            background-color: color-mix(in srgb, var(--action-color) 7%, transparent);
           }
         }
       }

@@ -1,5 +1,6 @@
 ---
 layout: page
+home_emblem: true
 title: Bio
 permalink: /bio/
 # description: A detailed account of my academic and professional journey

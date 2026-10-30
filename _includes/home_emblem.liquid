@@ -1,0 +1,23 @@
+<svg class="home-emblem-symbol" viewBox="0 0 96 96" fill="none" role="img" aria-labelledby="inspecting-box-title inspecting-box-desc">
+  <title id="inspecting-box-title">Inspecting the black box</title>
+  <desc id="inspecting-box-desc">An inspection lens moves across an opaque box, revealing linear representations inside. Teal marks the positive activation, light coral the negative activation, and red the steering direction connecting them.</desc>
+  <defs>
+    <clipPath id="inspecting-box-volume"><path d="m12 29 32-18 32 18v38L44 85 12 67Z"/></clipPath>
+    <clipPath id="inspecting-box-view"><circle class="lens-sweep" cx="57" cy="48" r="18"/></clipPath>
+  </defs>
+  <path class="blackbox-top" d="m12 29 32-18 32 18-32 18Z"/>
+  <path class="blackbox-left" d="m12 29 32 18v38L12 67Z"/>
+  <path class="blackbox-right" d="m44 47 32-18v38L44 85Z"/>
+  <g clip-path="url(#inspecting-box-volume)">
+    <g clip-path="url(#inspecting-box-view)">
+      <path class="lens-opening" d="M0 0H96V96H0Z"/>
+      {% include blackbox_linear.liquid %}
+    </g>
+  </g>
+  <g class="lens-sweep">
+  <path class="blackbox-instrument" d="m67 32 14-15a4 4 0 0 1 6 6L73 38Z"/>
+  <circle class="lens-rim-gap" cx="57" cy="48" r="19"/>
+  <circle class="blackbox-lens-ring" cx="57" cy="48" r="20.5"/>
+  <path class="lens-glint" d="M43 43a15 15 0 0 1 11-10"/>
+  </g>
+</svg>
