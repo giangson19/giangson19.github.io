@@ -8,18 +8,9 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post{% if page.permalink == '/bio/' %} bio-page{% endif %}">
+<div class="post">
   <header class="post-header">
-    {% if page.home_emblem %}
-      <div class="page-title-row">
-        <div class="home-emblem">
-          {% include home_emblem.liquid %}
-        </div>
-        <h1 class="post-title">{{ page.title }}</h1>
-      </div>
-    {% else %}
-      <h1 class="post-title">{{ page.title }}</h1>
-    {% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-description">{{ page.description }}</p>
   </header>
 

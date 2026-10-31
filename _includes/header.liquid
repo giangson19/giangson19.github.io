@@ -3,12 +3,17 @@
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
+        <a class="navbar-brand title font-weight-lighter has-emblem" href="{{ site.baseurl }}/">
+          <span class="home-emblem navbar-emblem" aria-hidden="true">
+            {% include home_emblem.liquid %}
+          </span>
+          <span class="navbar-brand-name">
+            {% if site.title == 'blank' %}
               <span class="font-weight-bold">{{ site.middle_name }} {{ site.first_name }}</span> {{ site.last_name }}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
+            {% else %}
+              {{- site.title -}}
+            {% endif %}
+          </span>
         </a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
