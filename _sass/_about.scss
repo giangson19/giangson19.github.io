@@ -589,10 +589,18 @@
       color: var(--global-text-color-light);
       font: inherit;
       cursor: pointer;
-      opacity: 0.4;
+      opacity: 0;
 
       &:hover, &:focus-visible { color: var(--global-theme-color); opacity: 1; }
       &:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+      @media (hover: none) { opacity: 0.35; }
+    }
+
+    #coadvisor {
+      opacity: 0;
+
+      &:hover, &:focus-within { opacity: 0.55; }
     }
 
     p { font-size: 0.98rem; line-height: 1.7; margin-bottom: 1rem; }
