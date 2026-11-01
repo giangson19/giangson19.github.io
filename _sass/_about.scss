@@ -581,6 +581,20 @@
   .background-content {
     max-width: 43rem;
 
+    .coadvisor-reveal {
+      margin-left: 0.15em;
+      padding: 0 0.15em;
+      border: 0;
+      background: transparent;
+      color: var(--global-text-color-light);
+      font: inherit;
+      cursor: pointer;
+      opacity: 0.4;
+
+      &:hover, &:focus-visible { color: var(--global-theme-color); opacity: 1; }
+      &:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+    }
+
     p { font-size: 0.98rem; line-height: 1.7; margin-bottom: 1rem; }
     p:last-child { margin-bottom: 0; }
     a {

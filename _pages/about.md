@@ -37,13 +37,13 @@ Selected papers:
 <summary>Bio</summary>
 <div class="background-content" markdown="1">
 
-I am a PhD student at [CCDS](https://ntu.edu.sg/computing/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. I am advised by [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/). 
+I am a PhD student at [CCDS](https://ntu.edu.sg/computing/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. I am advised by [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/)<button type="button" class="coadvisor-reveal" aria-label="Reveal more advising information" aria-controls="coadvisor" aria-expanded="false">+</button><span id="coadvisor" hidden> and co-advised by <a href="https://raihanjoty.github.io/">Assoc. Prof. Shafiq Joty</a></span>.
 
 From 2025 to 2026, I was a Research Assistant at [VinUniversity](https://vinuni.edu.vn/) with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). Before that, I was an intern at [AUMOVIO-NTU Corporate Lab](https://www.ntu.edu.sg/ancl).
 
 I received my Master's degree in Data Science from NTU in 2025, where I was a [Class Champion](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai) graduate and a [Vingroup Scholar](https://scholarships.vinuni.edu.vn/).
 
-**Once upon a time:** I was a Data Analyst at [One Mount Group](https://www.onemount.com/) from 2021 to 2024. Before that, I graduated with a High Distinction Bachelor's degree in Finance from [National Economics University (Vietnam)](https://neu.edu.vn/en) in 2022.
+**Once upon a time:** I was a Data Analyst at [One Mount](https://www.onemount.com/) from 2021 to 2024. I graduated with a High Distinction Bachelor's degree in Finance from [National Economics University (Vietnam)](https://neu.edu.vn/en) in 2022.
 {: .background-history}
 
 </div>
