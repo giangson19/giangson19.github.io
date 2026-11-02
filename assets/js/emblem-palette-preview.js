@@ -1,1 +1,0 @@
-const emblemPaletteButtons=document.querySelectorAll(".emblem-palette-preview button");emblemPaletteButtons.forEach((t=>{t.addEventListener("click",(()=>{document.getElementById(t.getAttribute("aria-controls")).dataset.palette=t.dataset.palette,emblemPaletteButtons.forEach((e=>{e.setAttribute("aria-pressed",String(e===t))}))}))}));
