@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 5 88 88" fill="none" role="img" aria-labelledby="inspecting-box-title inspecting-box-desc">
+  <title id="inspecting-box-title">Inspecting the black box</title>
+  <desc id="inspecting-box-desc">An inspection lens reveals teal, coral, and red linear representations inside a dusty-blue box.</desc>
+  <defs>
+    <clipPath id="inspecting-box-volume">
+      <path d="m12 29 32-18 32 18v38L44 85 12 67Z" />
+    </clipPath>
+    <clipPath id="inspecting-box-view">
+      <circle cx="57" cy="48" r="18" />
+    </clipPath>
+  </defs>
+  <path d="m12 29 32-18 32 18-32 18Z" fill="#91b4cf" opacity=".72" />
+  <path d="m12 29 32 18v38L12 67Z" fill="#91b4cf" />
+  <path d="m44 47 32-18v38L44 85Z" fill="#587f9e" />
+  <g clip-path="url(#inspecting-box-volume)">
+    <g clip-path="url(#inspecting-box-view)">
+      <path d="M0 0H96V96H0Z" fill="#fff" />
+      <g>
+        <path d="M48 55 67 52 60 37 41 40Z" fill="#91b4cf" fill-opacity=".08" />
+        <path d="M48 55 41 40 60 37" stroke="#91b4cf" stroke-width=".8" stroke-dasharray="1.5 2" opacity=".4" />
+        <path d="M48 55 65 52.3" stroke="#238779" stroke-width="1.8" />
+        <path d="M48 55 58.8 38.8" stroke="#df8088" stroke-width="1.8" />
+        <path d="M67 52 62 50.5 62.8 54.5Z" fill="#238779" />
+        <path d="M67 52 60 37M62.8 48.8 63.5 44.5 67.2 46.8" stroke="#d71440" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M60 37 55.5 39.2 59 41.5Z" fill="#df8088" />
+        <circle cx="48" cy="55" r="1.9" fill="#587f9e" stroke="#fff" stroke-width=".7" />
+      </g>
+    </g>
+  </g>
+  <g>
+    <path d="m67 32 14-15a4 4 0 0 1 6 6L73 38Z" fill="#587f9e" />
+    <circle cx="57" cy="48" r="19" stroke="#fff" stroke-width="3" />
+    <circle cx="57" cy="48" r="20.5" stroke="#587f9e" stroke-width="3" />
+    <path d="M43 43a15 15 0 0 1 11-10" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85" />
+  </g>
+</svg>
