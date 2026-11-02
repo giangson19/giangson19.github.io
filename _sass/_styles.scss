@@ -139,266 +139,141 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
   }
 }
 
-// Publications list
+// Publications: title, authors, then a quiet line of venue and colored links.
+.publications h2.bibliography::after { display: none; }
+
 #{$pub-li} {
-  // Let spacing and a fine divider separate papers, without a hoverable card.
-  padding: 1rem 0;
+  padding: 1rem 0 1.75rem;
+  border-bottom: 0;
   box-shadow: none;
   transform: none;
   transition: none;
 
-  // Venue tag and action links on the same line (venue left, buttons right)
-  .venue-and-links {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.45rem;
-    margin-bottom: 0.35rem;
-
-    .abbr.venue-label {
-      display: inline-flex;
-      align-items: center;
-      margin-bottom: 0;
-
-      abbr {
-        margin-bottom: 0;
-      }
-    }
-
-    .links {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0;
-      margin-left: auto;
-
-      a.btn {
-        margin: 0;
-      }
-    }
-  }
-
-  // NTU Navy venue tag
-  .abbr abbr[class] {
-    --venue-color: var(--venue-tag-color);
-    display: inline-block;
-    background: color-mix(in srgb, var(--venue-color) 7%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--venue-color) 35%, transparent);
-    border-radius: 3px;
-    padding: 0.12rem 0.38rem;
-    margin-bottom: 0;
-    font-family: var(--style-meta-font);
-    font-size: 0.60rem;
-    font-weight: 600;
-    font-variant: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    line-height: 1.2;
-    text-decoration: none;
-    white-space: nowrap;
-    color: var(--venue-color) !important;
-
-    a {
-      color: inherit !important;
-      text-decoration: none;
-    }
-  }
-
   .title {
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.45;
+    margin-bottom: 0.45rem;
+
   }
 
   .author {
-    font-size: 0.76rem;
-    color: var(--global-text-color-light); // Level 3: Co-authors without links (clean, neutral, no underline)
-  }
-
-  .publication-note {
-    font-size: 0.68rem;
-    line-height: 1.4;
-    margin-top: 0.35rem;
+    font-size: 0.9rem;
     color: var(--global-text-color-light);
   }
 
-  // Level 1: Site Owner / Primary Author
   .self-author {
     color: var(--global-theme-color);
-    font-weight: 600;
+    font-weight: 700;
     border-bottom: 0;
-    padding-bottom: 1px;
-    text-decoration: none;
-
-    // Option 2 modifier: Pill / Badge
-    &.style-pill {
-      background-color: rgba(215, 20, 64, 0.08);
-      border: 1px solid rgba(215, 20, 64, 0.22);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    // Option 3 modifier: Strong text with thick accent underline
-    &.style-bar {
-      color: var(--global-text-color);
-      font-weight: 700;
-      border-bottom: 2.5px solid var(--global-theme-color);
-      padding-bottom: 1px;
-    }
   }
 
-  // Co-author links stay quiet until hovered or focused.
   .coauthor-link {
     color: var(--global-text-color) !important;
-    font-weight: 500;
+    font-weight: 700;
     border-bottom: 0 !important;
-    text-decoration: none;
-    transition: color 0.15s ease;
 
-    &:hover {
+    &:hover, &:focus-visible {
       color: var(--global-theme-color) !important;
       text-decoration: underline;
       text-underline-offset: 0.15em;
     }
   }
 
-  // Action buttons
-  .links {
-    margin-top: 0;
+  .venue-and-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.65rem;
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
 
-    a.btn {
-      background: transparent;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 3px;
-      box-shadow: none;
-      padding: 0.14rem 0.42rem;
+    .abbr.venue-label {
+      display: inline;
       margin: 0;
-      font-family: var(--style-meta-font);
-      font-size: 0.68rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      line-height: 1.35;
-      text-transform: lowercase;
-      color: var(--global-text-color-light);
 
-      // Clean monochrome icons
-      i {
-        display: inline-block;
-        margin-right: 0.22rem;
-        font-size: 0.85em;
-        vertical-align: -0.05em;
-        color: inherit;
-      }
-
-      transition: none;
-
-      &::before {
-        content: none;
-      }
-
-      &:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 3px;
-      }
-
-      &:hover {
-        background: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
-        border-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent);
-        color: var(--global-theme-color);
-
-        &::before {
-          color: var(--global-theme-color);
-        }
-      }
-
-      // Distinct shade for Code (Cool Slate/Graphite)
-      &.action-code {
-        color: var(--code-btn-color);
-        border-color: var(--code-btn-border);
-        background-color: transparent;
-
-        &::before {
-          color: var(--code-btn-color);
-        }
-
-        &:hover {
-          color: var(--code-btn-color);
-          border-color: var(--code-btn-color);
-          background-color: color-mix(in srgb, var(--code-btn-color) 6%, transparent);
-
-          &::before {
-            color: var(--code-btn-color);
-          }
-        }
-      }
-
-      // Distinct shade for Website (Sapphire / NTU Blue)
-      &.action-website {
-        color: var(--website-btn-color);
-        border-color: var(--website-btn-border);
-        background-color: transparent;
-
-        &::before {
-          color: var(--website-btn-color);
-        }
-
-        &:hover {
-          color: var(--website-btn-color);
-          border-color: var(--website-btn-color);
-          background-color: color-mix(in srgb, var(--website-btn-color) 6%, transparent);
-
-          &::before {
-            color: var(--website-btn-color);
-          }
-        }
-      }
-
-      // Distinct shade for Paper / arXiv (Ruby / Crimson)
-      &.action-arxiv,
-      &.action-html,
-      &.action-pdf {
-        color: var(--arxiv-btn-color);
-        border-color: var(--arxiv-btn-border);
-        background-color: transparent;
-
-        &::before {
-          color: var(--arxiv-btn-color);
-        }
-
-        &:hover {
-          color: var(--arxiv-btn-color);
-          border-color: var(--arxiv-btn-color);
-          background-color: color-mix(in srgb, var(--arxiv-btn-color) 6%, transparent);
-
-          &::before {
-            color: var(--arxiv-btn-color);
-          }
-        }
-      }
-
-      // Distinct shade for Proceedings (Forest Green / Sage)
-      &.action-proceedings {
-        color: var(--proceedings-btn-color);
-        border-color: var(--proceedings-btn-border);
-        background-color: transparent;
-
-        &::before {
-          color: var(--proceedings-btn-color);
-        }
-
-        &:hover {
-          color: var(--proceedings-btn-color);
-          border-color: var(--proceedings-btn-color);
-          background-color: color-mix(in srgb, var(--proceedings-btn-color) 6%, transparent);
-
-          &::before {
-            color: var(--proceedings-btn-color);
-          }
-        }
+      &:has(+ .links > .publication-action)::after {
+        content: "|";
+        margin-left: 0.65rem;
+        color: color-mix(in srgb, var(--global-text-color-light) 55%, var(--global-bg-color));
       }
     }
+
+    .abbr abbr.venue-text {
+      display: inline;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent !important;
+      color: var(--venue-tag-color) !important;
+      font: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+      text-decoration: none;
+
+      a { color: inherit; }
+    }
+
+    .links {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.65rem;
+      margin: 0;
+
+      .publication-action {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.65rem;
+
+        &:not(:last-child)::after {
+          content: "|";
+          color: color-mix(in srgb, var(--global-text-color-light) 55%, var(--global-bg-color));
+        }
+      }
+
+      a.btn {
+        display: inline;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        color: var(--action-color);
+        font: inherit;
+        letter-spacing: 0;
+        text-transform: none;
+        transition: none;
+        vertical-align: baseline;
+
+        &::before { content: none; }
+        &.action-code { --action-color: var(--code-btn-color); }
+        &.action-website { --action-color: var(--website-btn-color); }
+        &.action-arxiv, &.action-html { --action-color: var(--global-theme-color); }
+        &.action-proceedings { --action-color: var(--proceedings-btn-color); }
+
+        &:hover {
+          background: transparent;
+          color: var(--action-color);
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+
+        &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+      }
+    }
+  }
+
+  .publication-note {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 0.3rem;
+    color: var(--global-text-color-light);
   }
 }
 
