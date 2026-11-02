@@ -37,7 +37,7 @@ Selected papers:
 <summary>Bio</summary>
 <div class="background-content" markdown="1">
 
-I am a PhD student at [CCDS](https://ntu.edu.sg/computing/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. I am advised by [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/)<button type="button" class="coadvisor-reveal" aria-label="Reveal more advising information" aria-controls="coadvisor" aria-expanded="false">+</button><span id="coadvisor" hidden> and co-advised by <a href="https://raihanjoty.github.io/">Assoc. Prof. Shafiq Joty</a></span>.
+I am a PhD student at [CCDS](https://ntu.edu.sg/computing/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. I am advised by [Asst. Prof. Wenya Wang](https://personal.ntu.edu.sg/wangwy/)<button type="button" class="coadvisor-reveal" aria-label="Reveal more advising information" aria-controls="coadvisor" aria-expanded="false">+</button><span id="coadvisor" hidden> and (soon to be) co-advised by <a href="https://raihanjoty.github.io/">Assoc. Prof. Shafiq Joty</a></span>.
 
 From 2025 to 2026, I was a Research Assistant at [VinUniversity](https://vinuni.edu.vn/) with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). Before that, I was an intern at [AUMOVIO-NTU Corporate Lab](https://www.ntu.edu.sg/ancl).
 
