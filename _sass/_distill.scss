@@ -4,19 +4,10 @@
 
 :root {
   --citation-color: var(--venue-tag-color);
-  --distill-hover-bg: #ffffff;
-  --distill-hover-border: rgba(0, 0, 0, 0.12);
-  --distill-hover-text: #1a1a1a;
-  --distill-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-}
-
-html[data-theme="dark"],
-html[data-theme-setting="dark"] {
-  --citation-color: var(--venue-tag-color);
-  --distill-hover-bg: #1c1d2b;
-  --distill-hover-border: rgba(255, 255, 255, 0.14);
-  --distill-hover-text: #e8e6e3;
-  --distill-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --distill-hover-bg: var(--global-bg-color);
+  --distill-hover-border: var(--global-divider-color);
+  --distill-hover-text: var(--global-text-color);
+  --distill-hover-shadow: 0 4px 12px color-mix(in srgb, var(--global-text-color) 12%, transparent);
 }
 
 d-byline {
@@ -129,7 +120,7 @@ d-article {
     font-family: var(--style-heading-font) !important;
     font-weight: 600 !important;
     letter-spacing: -0.015em !important;
-    color: var(--global-text-color) !important;
+    color: var(--venue-tag-color) !important;
     margin-top: 1.6rem !important;
     margin-bottom: 0.55rem !important;
     line-height: 1.3 !important;
@@ -141,7 +132,7 @@ d-article {
     font-family: var(--style-heading-font) !important;
     font-weight: 600 !important;
     letter-spacing: -0.01em !important;
-    color: var(--global-text-color) !important;
+    color: var(--venue-tag-color) !important;
     margin-top: 1.25rem !important;
     margin-bottom: 0.45rem !important;
     line-height: 1.35 !important;
@@ -184,14 +175,14 @@ d-article {
     display: inline;
   }
 
-  // Blockquotes & Callouts matching the clean minimal red style
+  // Quotations use the same quiet navy rule as standard articles.
   blockquote {
     margin: 1.4rem 0 !important;
     padding: 0.9rem 1.25rem !important;
-    background: color-mix(in srgb, var(--global-theme-color) 4%, transparent) !important;
+    background: transparent !important;
     border: none !important;
-    border-left: 3px solid var(--global-theme-color) !important;
-    border-radius: 0 6px 6px 0 !important;
+    border-left: 1px solid var(--venue-tag-color) !important;
+    border-radius: 0 !important;
     font-style: italic;
     color: var(--global-text-color) !important;
     line-height: 1.65 !important;
@@ -214,7 +205,7 @@ d-article {
 
   pre,
   d-code {
-    border-radius: 6px !important;
+    border-radius: 2px !important;
     border: 1px solid var(--global-divider-color) !important;
     overflow-x: auto;
   }
@@ -227,8 +218,8 @@ d-article {
     img {
       max-width: 100%;
       height: auto;
-      border-radius: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border-radius: 2px;
+      box-shadow: none;
     }
 
     figcaption,
@@ -261,15 +252,17 @@ d-article {
     padding: 8px 12px;
     position: relative;
     border: 1px solid var(--global-divider-color);
-    border-radius: 6px;
+    border-radius: 2px;
     display: block;
     margin-bottom: 20px;
     grid-column: text;
     overflow: auto;
     max-width: 100%;
     summary {
-      color: var(--global-theme-color);
+      color: var(--venue-tag-color);
       cursor: pointer;
+
+      &:hover, &:focus-visible { color: var(--global-theme-color); }
     }
     p {
       margin-top: 0.5rem;
@@ -283,10 +276,10 @@ d-article {
     width: 100%;
     margin: 0.75rem 0 1.5rem 0 !important;
     padding: 0.85rem 1.25rem 1rem 1.25rem !important;
-    background: color-mix(in srgb, var(--venue-tag-color) 4%, transparent);
-    border: 1px solid color-mix(in srgb, var(--venue-tag-color) 20%, transparent);
-    border-left: 4px solid var(--venue-tag-color);
-    border-radius: 6px;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--venue-tag-color);
+    border-radius: 0;
 
     nav {
       margin-top: 0 !important;
@@ -411,7 +404,7 @@ d-appendix {
     font-size: 1.15rem !important;
     font-weight: 600 !important;
     letter-spacing: -0.01em !important;
-    color: var(--global-text-color) !important;
+    color: var(--venue-tag-color) !important;
     margin-top: 1.5rem !important;
     margin-bottom: 0.65rem !important;
   }

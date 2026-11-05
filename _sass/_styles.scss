@@ -1,45 +1,30 @@
 /*******************************************************************************
- * Academic-Minimal Theme (NTU Red Primary + NTU Navy Venue Accents)
+ * Research Notebook Theme (NTU Red Links + NTU Navy Section Accents)
  *
  * - Typography: Source Serif 4
  * - Palette: NTU Red primary (#D71440), NTU Navy venue tags (#181C62)
- * - Details: Dot-grid background, translucent blurred navbar, keyword chips,
- *            quiet publication rows, colored outline buttons with monochrome icons
+ * - Details: Warm paper, quiet dividers, neutral metadata, and plain text links
  ******************************************************************************/
 
 $pub-li: ".publications ol.bibliography li";
 
 :root {
-  --global-bg-color: #ffffff;
+  --global-bg-color: #faf7f1;
   --global-text-color: #1a1a1a;
   --global-text-color-light: #6b6b6b;
   --global-theme-color: #{$ntu-red};
   --global-hover-color: #{$ntu-red};
   --style-accent: #{$ntu-red};
   --venue-tag-color: #{$ntu-blue};
+  --publication-venue-color: #007c48;
+  --publication-preprint-color: #7c223f;
   --button-arrow-color: inherit;
   --global-card-bg-color: transparent;
-  --global-divider-color: rgba(0, 0, 0, 0.09);
+  --global-divider-color: #dedad2;
+  --global-code-bg-color: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color));
   --style-body-font: "Source Serif 4", Georgia, serif;
   --style-heading-font: "Source Serif 4", Georgia, serif;
   --style-meta-font: var(--style-body-font);
-
-  // Distinct shades for code, website, paper, proceedings
-  --code-btn-color: #334155;
-  --code-btn-border: rgba(51, 65, 85, 0.28);
-  --code-btn-bg: rgba(51, 65, 85, 0.05);
-
-  --website-btn-color: #1765ad;
-  --website-btn-border: rgba(23, 101, 173, 0.28);
-  --website-btn-bg: rgba(23, 101, 173, 0.05);
-
-  --proceedings-btn-color: #1b6d4b;
-  --proceedings-btn-border: rgba(27, 109, 75, 0.28);
-  --proceedings-btn-bg: rgba(27, 109, 75, 0.05);
-
-  --arxiv-btn-color: #b91c1c;
-  --arxiv-btn-border: rgba(185, 28, 28, 0.28);
-  --arxiv-btn-bg: rgba(185, 28, 28, 0.05);
 }
 
 html[data-theme="dark"] {
@@ -50,25 +35,11 @@ html[data-theme="dark"] {
   --global-hover-color: #ff5c7f;
   --style-accent: #ff5c7f;
   --venue-tag-color: #8fb8ea;
+  --publication-venue-color: #79d5ac;
+  --publication-preprint-color: #e8a6bd;
   --button-arrow-color: inherit;
-  --global-divider-color: rgba(255, 255, 255, 0.1);
-
-  // Dark mode button shades
-  --code-btn-color: #cbd5e1;
-  --code-btn-border: rgba(203, 213, 225, 0.25);
-  --code-btn-bg: rgba(203, 213, 225, 0.05);
-
-  --website-btn-color: #82b4ea;
-  --website-btn-border: rgba(130, 180, 234, 0.28);
-  --website-btn-bg: rgba(130, 180, 234, 0.06);
-
-  --proceedings-btn-color: #52b788;
-  --proceedings-btn-border: rgba(82, 183, 136, 0.28);
-  --proceedings-btn-bg: rgba(82, 183, 136, 0.06);
-
-  --arxiv-btn-color: #ff6b8b;
-  --arxiv-btn-border: rgba(255, 107, 139, 0.28);
-  --arxiv-btn-bg: rgba(255, 107, 139, 0.06);
+  --global-divider-color: #38394a;
+  --global-code-bg-color: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color));
 }
 
 body {
@@ -102,6 +73,48 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
 }
 .nav-link {
   font-size: 0.98rem;
+}
+
+.home-emblem {
+  --emblem-ink: color-mix(in srgb, var(--venue-tag-color) 65%, var(--global-bg-color));
+  --blackbox-ink: var(--venue-tag-color);
+}
+
+.post > article > h2,
+.post > article > h3,
+.projects h2.category {
+  color: var(--venue-tag-color);
+}
+
+blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
+  background: transparent;
+  border-left: 1px solid var(--venue-tag-color);
+  border-radius: 0;
+}
+
+.projects .card,
+.featured-posts .card,
+.cv .card {
+  &, &:hover {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--global-divider-color);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.bibsearch-form-input {
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+  border-radius: 2px;
+  box-shadow: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
 }
 
 .about-page .post-title {
@@ -139,101 +152,112 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
   }
 }
 
-// Publications: title, authors, then a quiet line of venue and colored links.
-.publications h2.bibliography::after { display: none; }
+// Quiet publication rows: leading title, authors, then a compact venue/resource line.
+.publications h2.bibliography {
+  color: var(--venue-tag-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 3.25rem 0 1rem;
+
+  &:first-of-type { margin-top: 2.5rem; }
+  &::after { display: block; }
+}
 
 #{$pub-li} {
-  padding: 1rem 0 1.75rem;
-  border-bottom: 0;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
   box-shadow: none;
   transform: none;
   transition: none;
 
+  &:last-child { border-bottom: 0; }
+
   .title {
-    font-size: 1.05rem;
+    color: var(--venue-tag-color);
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: -0.012em;
-    line-height: 1.45;
-    margin-bottom: 0.45rem;
+    line-height: 1.35;
+    margin-bottom: 0.15rem;
 
+    a {
+      color: inherit;
+      &:hover { color: var(--global-theme-color); }
+    }
   }
 
   .author {
     font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
     color: var(--global-text-color-light);
   }
 
   .self-author {
     color: var(--global-theme-color);
-    font-weight: 700;
+    font-weight: 600;
     border-bottom: 0;
+    text-decoration: none;
   }
 
   .coauthor-link {
     color: var(--global-text-color) !important;
-    font-weight: 700;
+    font-weight: 500;
     border-bottom: 0 !important;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--venue-tag-color) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
 
     &:hover, &:focus-visible {
       color: var(--global-theme-color) !important;
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
+      text-decoration-color: currentColor;
     }
+  }
+
+  .abbr.venue-label {
+    display: block;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .abbr abbr.venue-text {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    color: var(--publication-venue-color) !important;
+    font: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &.venue-arxiv { color: var(--publication-preprint-color) !important; }
+
+    a { color: inherit; }
   }
 
   .venue-and-links {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.15rem 0.65rem;
-    margin: 0.35rem 0 0;
+    gap: 0.125rem 0.75rem;
+    margin: 0.2rem 0 0;
     font-size: 0.875rem;
-    line-height: 1.6;
-
-    .abbr.venue-label {
-      display: inline;
-      margin: 0;
-
-      &:has(+ .links > .publication-action)::after {
-        content: "|";
-        margin-left: 0.65rem;
-        color: color-mix(in srgb, var(--global-text-color-light) 55%, var(--global-bg-color));
-      }
-    }
-
-    .abbr abbr.venue-text {
-      display: inline;
-      padding: 0;
-      margin: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent !important;
-      color: var(--venue-tag-color) !important;
-      font: inherit;
-      letter-spacing: 0;
-      text-transform: none;
-      white-space: nowrap;
-      text-decoration: none;
-
-      a { color: inherit; }
-    }
+    line-height: 1.4;
 
     .links {
-      display: inline-flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.15rem 0.65rem;
-      margin: 0;
+      // Let each resource share the venue's line and wrap individually on mobile.
+      display: contents;
 
       .publication-action {
         display: inline-flex;
         align-items: baseline;
-        gap: 0.65rem;
-
-        &:not(:last-child)::after {
-          content: "|";
-          color: color-mix(in srgb, var(--global-text-color-light) 55%, var(--global-bg-color));
-        }
       }
 
       a.btn {
@@ -244,7 +268,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
         border-radius: 0;
         box-shadow: none;
         background: transparent;
-        color: var(--action-color);
+        color: var(--global-theme-color);
         font: inherit;
         letter-spacing: 0;
         text-transform: none;
@@ -252,14 +276,9 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
         vertical-align: baseline;
 
         &::before { content: none; }
-        &.action-code { --action-color: var(--code-btn-color); }
-        &.action-website { --action-color: var(--website-btn-color); }
-        &.action-arxiv, &.action-html { --action-color: var(--global-theme-color); }
-        &.action-proceedings { --action-color: var(--proceedings-btn-color); }
-
         &:hover {
           background: transparent;
-          color: var(--action-color);
+          color: var(--global-theme-color);
           text-decoration: underline;
           text-underline-offset: 0.2em;
         }
@@ -271,8 +290,8 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
 
   .publication-note {
     font-size: 0.82rem;
-    line-height: 1.5;
-    margin-top: 0.3rem;
+    line-height: 1.4;
+    margin-top: 0.2rem;
     color: var(--global-text-color-light);
   }
 }
@@ -326,16 +345,14 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
 
     .post-tag-chip {
       color: var(--global-theme-color);
-      background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
-      border: 1px solid color-mix(in srgb, var(--global-theme-color) 22%, transparent);
-      border-radius: 4px;
-      padding: 0.08em 0.45em;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
       font-size: 0.78rem;
       text-decoration: none !important;
-      transition: background-color 0.15s ease;
-
       &:hover {
-        background: color-mix(in srgb, var(--global-theme-color) 16%, transparent);
+        text-decoration: underline !important;
       }
     }
   }
@@ -345,6 +362,8 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     font-size: 1.02rem;
     line-height: 1.72;
     color: var(--global-text-color);
+
+    h1 { color: var(--venue-tag-color); }
 
     p {
       margin-bottom: 1.25rem;
@@ -372,7 +391,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       margin-top: 2.2rem;
       margin-bottom: 0.75rem;
       line-height: 1.3;
-      color: var(--global-text-color);
+      color: var(--venue-tag-color);
       border-bottom: 1px solid var(--global-divider-color);
       padding-bottom: 0.35rem;
     }
@@ -384,7 +403,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       margin-top: 1.6rem;
       margin-bottom: 0.6rem;
       line-height: 1.35;
-      color: var(--global-text-color);
+      color: var(--venue-tag-color);
     }
 
     h4 {
@@ -395,14 +414,14 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       color: var(--global-text-color);
     }
 
-    // Table of Contents (Option B: In-line boxed card)
+    // Contents use a quiet margin rule, like the Distill article layout.
     #table-of-contents {
       margin: 1rem 0 1.75rem 0;
       padding: 0.95rem 1.25rem 1.1rem 1.25rem;
-      background: color-mix(in srgb, var(--venue-tag-color) 4%, transparent);
-      border: 1px solid color-mix(in srgb, var(--venue-tag-color) 20%, transparent);
-      border-left: 4px solid var(--venue-tag-color);
-      border-radius: 6px;
+      background: transparent;
+      border: 0;
+      border-left: 1px solid var(--venue-tag-color);
+      border-radius: 0;
 
       .toc-title {
         font-family: var(--style-heading-font);
@@ -446,9 +465,9 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
     blockquote {
       margin: 2.2rem 0;
       padding: 1.1rem 1.4rem;
-      background: color-mix(in srgb, var(--global-theme-color) 4%, transparent);
-      border-left: 3px solid var(--global-theme-color) !important;
-      border-radius: 0 6px 6px 0;
+      background: transparent;
+      border-left: 1px solid var(--venue-tag-color) !important;
+      border-radius: 0;
       font-style: italic;
       color: var(--global-text-color);
       line-height: 1.7;
@@ -466,7 +485,7 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       img {
         max-width: 100%;
         height: auto;
-        border-radius: 6px;
+        border-radius: 2px;
       }
 
       figcaption {
@@ -513,6 +532,136 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       border-radius: 4px;
       padding: 0.15em 0.35em;
       color: var(--global-text-color);
+    }
+  }
+}
+
+// Homepage details share the site-wide paper, ink, and NTU accent palette.
+body.home-page {
+  .about-page .post-header {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 0.875rem;
+    column-gap: 1rem;
+    align-items: center;
+
+    .home-emblem {
+      grid-area: 1 / 1;
+      margin: 0;
+    }
+
+    .post-title {
+      grid-area: 1 / 2;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .desc {
+      grid-column: 2 / -1;
+      margin: 0.75rem 0 0;
+    }
+  }
+
+  .home-bookmark {
+    grid-area: 1 / 3;
+    position: relative;
+    align-self: stretch;
+    width: 0.875rem;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      // A compact tab hangs from the navbar, independent of the header's height.
+      top: -3rem;
+      left: 0;
+      width: 100%;
+      height: 2rem;
+      background: var(--global-theme-color);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.4375rem), 0 100%);
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .about-page .post-header {
+      grid-template-columns: 3rem minmax(0, 1fr) 0.875rem;
+      column-gap: 0.75rem;
+
+      .home-emblem-symbol {
+        width: 3rem;
+        height: 3rem;
+      }
+    }
+  }
+
+  // The original three-mark ornament, with GLINT-inspired sparkle shapes.
+  .home-glint-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    height: 1.25rem;
+    margin: 2rem auto 2.5rem;
+    pointer-events: none;
+
+    > span {
+      display: block;
+      width: 0.5rem;
+      height: 0.75rem;
+      background: var(--venue-tag-color);
+      clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+    }
+
+    > span:nth-child(2) {
+      background: var(--global-theme-color);
+      transform: translateY(-0.2rem);
+    }
+  }
+
+  .about-page article > .clearfix > p:has(+ .intro-papers) {
+    color: var(--venue-tag-color);
+    font-weight: 500;
+  }
+
+  .about-page article > .clearfix > .intro-papers {
+    margin-bottom: 1.75rem;
+
+    > li {
+      --paper-marker-color: var(--global-theme-color);
+      color: var(--global-text-color-light);
+      margin-bottom: 0.75rem;
+
+      strong { color: var(--global-text-color); }
+
+      &:nth-child(even) {
+        --paper-marker-color: var(--venue-tag-color);
+      }
+
+      &::after {
+        background: color-mix(in srgb, var(--paper-marker-color) 70%, var(--global-bg-color));
+      }
+    }
+  }
+
+  .home-background {
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 0.9rem;
+
+    > summary {
+      color: var(--venue-tag-color);
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover, &:focus-visible {
+        color: var(--global-theme-color);
+        text-decoration: underline;
+        text-decoration-color: currentColor;
+      }
+    }
+
+    .background-history {
+      --background-secondary-red: var(--global-theme-color);
     }
   }
 }
@@ -607,8 +756,8 @@ h1, h2, h3, h4, .navbar-brand, .post-title {
       }
 
       .post-thumbnail {
-        border-radius: 6px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        border-radius: 2px;
+        box-shadow: none;
         width: 100%;
         height: auto;
         object-fit: cover;

@@ -3,6 +3,9 @@ layout: default
 ---
 <div class="post about-page">
   <header class="post-header">
+    {% if page.permalink == '/' %}
+      <span class="home-bookmark" aria-hidden="true"></span>
+    {% endif %}
     {% if page.home_emblem %}
       <div class="home-emblem">
         {% include home_emblem.liquid %}
@@ -44,6 +47,9 @@ layout: default
     {% endif %}
 
     <div class="clearfix">{{ content }}</div>
+    {% if page.permalink == '/' %}
+      <div class="home-glint-ornament" aria-hidden="true"><span></span><span></span><span></span></div>
+    {% endif %}
 
     <!-- CV -->
   <div class="news">
