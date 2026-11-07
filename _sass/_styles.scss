@@ -69,11 +69,23 @@ h1, h2, h3, h4, .post-title {
 
 // Compact return link on interior pages; the homepage holds the section links.
 .site-return {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   padding-top: 1.5rem;
+}
+
+.page-bookmark {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  width: 0.875rem;
+  height: 2rem;
+  background: var(--style-structure-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.4375rem), 0 100%);
+  pointer-events: none;
 }
 
 .site-return-links {
@@ -289,16 +301,16 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   }
 
   .coauthor-link {
-    color: var(--global-text-color) !important;
+    color: var(--person-link-color, var(--global-text-color)) !important;
     font-weight: 500;
     border-bottom: 0 !important;
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--venue-tag-color) 45%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--person-link-color, var(--venue-tag-color)) 45%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
 
     &:hover, &:focus-visible {
-      color: var(--global-theme-color) !important;
+      color: var(--person-link-hover, var(--global-theme-color)) !important;
       text-decoration-color: currentColor;
     }
   }
@@ -854,6 +866,7 @@ body.home-page {
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: 2px;
+      background-color: #fff;
     }
   }
 }
@@ -937,4 +950,30 @@ d-article iframe[data-auto-resize] {
   display: block;
   width: 100%;
   border: 0;
+}
+
+// Personal link colors taken from each supervisor's own website palette.
+$supervisor-palettes: (
+  "https://andrew-dungle.github.io/": (#1d4fd8, #163ea6),
+  "https://raihanjoty.github.io/": (#416aac, #2a6496),
+  "https://personal.ntu.edu.sg/wangwy/": (#2c5f7f, #1a4a63)
+);
+
+@each $url, $palette in $supervisor-palettes {
+  a[href^="#{$url}"] {
+    --person-link-color: #{nth($palette, 1)};
+    --person-link-hover: #{nth($palette, 2)};
+    color: var(--person-link-color) !important;
+    border-bottom-color: color-mix(in srgb, var(--person-link-color) 40%, transparent);
+
+    &:hover, &:focus-visible {
+      color: var(--person-link-hover) !important;
+      border-bottom-color: currentColor;
+    }
+
+    html[data-theme="dark"] & {
+      --person-link-color: #{mix(#ffffff, nth($palette, 1), 50%)};
+      --person-link-hover: #{mix(#ffffff, nth($palette, 1), 70%)};
+    }
+  }
 }

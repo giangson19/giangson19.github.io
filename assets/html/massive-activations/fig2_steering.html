@@ -12,6 +12,12 @@
   text { font-family: inherit; }
   .hint { font-size: 12px; color: #888; margin: -2px 0 4px; }
   .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
+  .ctrl button {
+    border: 1px solid #d7d1c8; border-radius: 4px; background: transparent;
+    color: #D71440; padding: 6px 10px; font: inherit; cursor: pointer;
+  }
+  .ctrl button:hover { background: #fdf2f4; }
+  .ctrl button:focus-visible { outline: 2px solid #D71440; outline-offset: 2px; }
   .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
   b, strong { font-weight: 700; }
   .cap { font-size: 13px; color: #555; line-height: 1.6; margin: 6px 0 4px; }
@@ -22,7 +28,7 @@
 <div class="wrap">
 <svg id="plot" viewBox="0 0 600 420" role="img"
      aria-label="3D cartoon of activation steering: two clusters of activation vectors, a steering vector between their means, a boundary plane, and one negative example being pushed across."></svg>
-<div class="hint">Drag to rotate.</div>
+<div class="hint">Drag to rotate; release to coast. Use Replay to animate the example.</div>
 <div class="ctrl">
   <label for="alpha">Steering strength α</label>
   <input id="alpha" type="range" min="0" max="1.5" step="0.05" value="1">
@@ -35,13 +41,14 @@ The grey plane illustrates a boundary between negative and positive outputs. Add
 use the slider to vary the steering strength. Real activation vectors have thousands of dimensions; only three are shown here.</p>
 </div>
 
+<script src="../../js/figure-motion.js"></script>
 <script>
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("plot");
   const NEG = "#D71440", POS = "#1B75BC", V = "#181C62";
   const CX = 300, CY = 215, S = 105;
-  let yaw = 0.15, pitch = 0.45;
+  const view = { yaw: 0.15, pitch: 0.45 };
 
   function el(tag, attrs, parent, text) {
     const e = document.createElementNS(NS, tag);
@@ -90,10 +97,10 @@ use the slider to vary the steering strength. Real activation vectors have thous
   // projection: x right, y up, z toward viewer
   function P(p) {
     const [x, y, z] = p;
-    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
-    const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
-    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
-    const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+    const x1 = x * Math.cos(view.yaw) + z * Math.sin(view.yaw);
+    const z1 = -x * Math.sin(view.yaw) + z * Math.cos(view.yaw);
+    const y2 = y * Math.cos(view.pitch) - z1 * Math.sin(view.pitch);
+    const z2 = y * Math.sin(view.pitch) + z1 * Math.cos(view.pitch);
     return [CX + S * x1, CY - S * y2, z2];
   }
   function line(a, b, attrs) { const p = P(a), q = P(b); return el("line", Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, attrs), scene); }
@@ -106,8 +113,7 @@ use the slider to vary the steering strength. Real activation vectors have thous
 
   const slider = document.getElementById("alpha"), aval = document.getElementById("aval"), out = document.getElementById("readout");
 
-  function draw() {
-    const a = parseFloat(slider.value);
+  function draw(a) {
     aval.textContent = a.toFixed(2);
     while (scene.firstChild) scene.removeChild(scene.firstChild);
 
@@ -146,19 +152,10 @@ use the slider to vary the steering strength. Real activation vectors have thous
       : 'After steering, the vector is still on the <b style="color:' + NEG + '">negative</b> side of the plane. Try a bigger α.';
   }
 
-  slider.addEventListener("input", draw);
-  let drag = null;
-  svg.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; svg.setPointerCapture(e.pointerId); svg.style.cursor = "grabbing"; });
-  svg.addEventListener("pointermove", e => {
-    if (!drag) return;
-    yaw = drag[2] + (e.clientX - drag[0]) * 0.01;
-    pitch = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.01));
-    draw();
+  createFigureMotion({
+    surface: svg, slider, view, render: draw,
+    replayLabel: "Replay activation steering"
   });
-  const stop = () => { drag = null; svg.style.cursor = "grab"; };
-  svg.addEventListener("pointerup", stop);
-  svg.addEventListener("pointercancel", stop);
-  draw();
 })();
 </script>
 </body>

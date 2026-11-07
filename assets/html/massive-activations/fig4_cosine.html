@@ -11,9 +11,20 @@
   svg { width: 100%; height: auto; display: block; }
   text { font-family: inherit; }
   h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; font-weight: 700; }
-  .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
-  .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
-  .ctrl label { font-weight: 600; color: #181C62; }
+  .ctrl {
+    display: grid; grid-template-columns: minmax(0, 1fr) 4ch auto;
+    align-items: center; gap: 4px 12px; font-size: 14px; margin: 12px 0;
+  }
+  .ctrl button {
+    border: 1px solid #d7d1c8; border-radius: 4px; background: transparent;
+    color: #D71440; padding: 6px 10px; min-height: 44px; font: inherit; cursor: pointer;
+  }
+  .ctrl button:hover { background: #fdf2f4; }
+  .ctrl button:focus-visible { outline: 2px solid #D71440; outline-offset: 2px; }
+  .ctrl input { width: 100%; min-width: 0; min-height: 44px; margin: 0; accent-color: #D71440; }
+  .ctrl label { grid-column: 1 / -1; font-weight: 600; color: #181C62; }
+  .ctrl output { text-align: right; font-variant-numeric: tabular-nums; color: #181C62; }
+  .ctrl input:focus-visible { outline: 2px solid #D71440; outline-offset: 2px; }
   .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 4px; }
   .num { background: #fdf5f7; border: 1px solid #fae1e6; border-radius: 6px; padding: 6px 8px; font-size: 12px; color: #555; }
   .num b { display: block; font-size: 18px; color: #181C62; font-weight: 700; margin-top: 2px; }
@@ -28,11 +39,11 @@
 <h4>(a) Toy example in 3D: a = (M, 1, 2) and b = (M, −2, 1)</h4>
 <svg id="toy" viewBox="0 0 600 400" role="img" style="cursor:grab;touch-action:none"
      aria-label="Two 3D vectors. In the two ordinary dimensions they are at a right angle. As the shared massive dimension grows, both vectors lean toward the massive axis and the angle between them shrinks."></svg>
-<div style="font-size:12px;color:#888;margin:-4px 0 4px">Drag to rotate.</div>
+<div style="font-size:12px;color:#888;margin:-4px 0 4px">Drag the diagram to rotate. Adjust M below to change the vectors.</div>
 <div class="ctrl">
-  <label for="m">Size of the massive dimension M</label>
+  <label for="m">Massive coordinate M</label>
   <input id="m" type="range" min="0" max="15" step="0.1" value="5">
-  <span id="mval">5.0</span>
+  <output id="mval" for="m">5.0</output>
 </div>
 <div class="nums">
   <div class="num">Cosine (all dimensions)<b id="cfull"></b></div>
@@ -53,6 +64,7 @@ In Gemma 3 1B, it raises cosine from 0.54 to 0.64 because that dimension is larg
 Qwen and Llama change little.</p>
 </div>
 
+<script src="../../js/figure-motion.js"></script>
 <script>
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -76,22 +88,21 @@ Qwen and Llama change little.</p>
   const slider = document.getElementById("m"), mval = document.getElementById("mval");
   const cfull = document.getElementById("cfull"), share = document.getElementById("share");
   const CX = 240, CY = 205, S = 125;
-  let yaw = -0.45, pitch = 0.3;
+  const view = { yaw: -0.45, pitch: 0.3 };
 
   // world axes: x = massive dimension, y = dim 2 (up), z = dim 3
   function P(v) {
     const [x, y, z] = v;
-    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
-    const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
-    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    const x1 = x * Math.cos(view.yaw) + z * Math.sin(view.yaw);
+    const z1 = -x * Math.sin(view.yaw) + z * Math.cos(view.yaw);
+    const y2 = y * Math.cos(view.pitch) - z1 * Math.sin(view.pitch);
     return [CX + S * x1, CY - S * y2];
   }
   const unit = v => { const n = Math.hypot(...v); return n ? v.map(c => c / n) : v; };
   function line(a, b, attrs) { const p = P(a), q = P(b); return el(dyn, "line", Object.assign({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] }, attrs)); }
   function txt(v, t, attrs) { const p = P(v); return el(dyn, "text", Object.assign({ x: p[0], y: p[1], "font-size": 13 }, attrs), t); }
 
-  function draw() {
-    const M = parseFloat(slider.value);
+  function draw(M) {
     mval.textContent = M.toFixed(1);
     while (dyn.firstChild) dyn.removeChild(dyn.firstChild);
 
@@ -132,20 +143,11 @@ Qwen and Llama change little.</p>
     cfull.textContent = cs.toFixed(2);
     share.textContent = (100 * M * M / (M * M + 5)).toFixed(0) + "%";
   }
-  slider.addEventListener("input", draw);
-
-  let drag = null;
-  toy.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; toy.setPointerCapture(e.pointerId); toy.style.cursor = "grabbing"; });
-  toy.addEventListener("pointermove", e => {
-    if (!drag) return;
-    yaw = drag[2] + (e.clientX - drag[0]) * 0.01;
-    pitch = Math.max(-1.4, Math.min(1.4, drag[3] + (e.clientY - drag[1]) * 0.01));
-    draw();
+  createFigureMotion({
+    surface: toy, slider, view, render: draw,
+    replayLabel: "Replay the effect of a massive dimension",
+    smoothInput: false
   });
-  const stop = () => { drag = null; toy.style.cursor = "grab"; };
-  toy.addEventListener("pointerup", stop);
-  toy.addEventListener("pointercancel", stop);
-  draw();
 
   // ---------- (b) bars ----------
   const data = [
