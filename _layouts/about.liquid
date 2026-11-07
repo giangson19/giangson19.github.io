@@ -3,9 +3,6 @@ layout: default
 ---
 <div class="post about-page">
   <header class="post-header">
-    {% if page.permalink == '/' %}
-      <span class="home-bookmark" aria-hidden="true"></span>
-    {% endif %}
     {% if page.home_emblem %}
       <div class="home-emblem">
         {% include home_emblem.liquid %}
@@ -14,7 +11,7 @@ layout: default
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.middle_name }} {{ site.first_name }}</span> 
-        <span style="font-weight: 300">{{ site.last_name }}</span>
+        <span class="family-name">{{ site.last_name }}</span>
       {% else %}
         {{ site.title }}
       {% endif %}

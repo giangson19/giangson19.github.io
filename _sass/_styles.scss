@@ -1,8 +1,8 @@
 /*******************************************************************************
- * Research Notebook Theme (NTU Red Links + NTU Navy Section Accents)
+ * Research Notebook Theme (NTU Red Links + Deep Blue Structure)
  *
  * - Typography: Source Serif 4
- * - Palette: NTU Red primary (#D71440), NTU Navy venue tags (#181C62)
+ * - Palette: NTU Red links (#D71440), deep blue structure (#24577A)
  * - Details: Warm paper, quiet dividers, neutral metadata, and plain text links
  ******************************************************************************/
 
@@ -15,9 +15,9 @@ $pub-li: ".publications ol.bibliography li";
   --global-theme-color: #{$ntu-red};
   --global-hover-color: #{$ntu-red};
   --style-accent: #{$ntu-red};
-  --style-structure-color: #587f9e;
+  --style-structure-color: #24577a;
   --style-structure-rule: color-mix(in srgb, var(--style-structure-color) 32%, var(--global-bg-color));
-  --venue-tag-color: #{$ntu-blue};
+  --venue-tag-color: var(--style-structure-color);
   --publication-venue-color: #007c48;
   --publication-preprint-color: #7c223f;
   --button-arrow-color: inherit;
@@ -28,6 +28,10 @@ $pub-li: ".publications ol.bibliography li";
   --style-heading-font: "Source Serif 4", Georgia, serif;
   --style-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --style-meta-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --archive-row-space: 1.25rem;
+  --archive-section-space: 2.25rem;
+  --archive-thumbnail-width: 5.5rem;
+  --archive-meta-size: 0.8rem;
 }
 
 html[data-theme="dark"] {
@@ -38,7 +42,7 @@ html[data-theme="dark"] {
   --global-hover-color: #ff5c7f;
   --style-accent: #ff5c7f;
   --style-structure-color: #91b4cf;
-  --venue-tag-color: #8fb8ea;
+  --venue-tag-color: var(--style-structure-color);
   --publication-venue-color: #79d5ac;
   --publication-preprint-color: #e8a6bd;
   --button-arrow-color: inherit;
@@ -75,17 +79,6 @@ h1, h2, h3, h4, .post-title {
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   padding-top: 1.5rem;
-}
-
-.page-bookmark {
-  position: absolute;
-  top: 0;
-  right: 15px;
-  width: 0.875rem;
-  height: 2rem;
-  background: var(--style-structure-color);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.4375rem), 0 100%);
-  pointer-events: none;
 }
 
 .site-return-links {
@@ -151,13 +144,8 @@ h1, h2, h3, h4, .post-title {
 }
 
 .home-emblem {
-  --emblem-ink: color-mix(in srgb, #24577a 65%, var(--global-bg-color));
-  --blackbox-ink: #24577a;
-
-  html[data-theme="dark"] & {
-    --emblem-ink: color-mix(in srgb, #91b4cf 65%, var(--global-bg-color));
-    --blackbox-ink: #91b4cf;
-  }
+  --emblem-ink: color-mix(in srgb, var(--style-structure-color) 65%, var(--global-bg-color));
+  --blackbox-ink: var(--style-structure-color);
 }
 
 .post > article > h2,
@@ -198,14 +186,15 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 }
 
 .about-page .post-title {
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.015em;
-  .font-weight-bold {
-    font-weight: 600;
-  }
-  span[style] {
-    font-weight: 400 !important;
-  }
+  .font-weight-bold { font-weight: 600 !important; }
+  .family-name { font-weight: 400 !important; }
+}
+
+.about-page article {
+  strong { font-weight: 600; }
+  a strong { font-weight: 500; }
 }
 
 // Inline emphasis for research interests.
@@ -257,14 +246,14 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  margin: 3.25rem 0 1rem;
+  margin: var(--archive-section-space) 0 0.5rem;
 
-  &:first-of-type { margin-top: 2.5rem; }
+  &:first-of-type { margin-top: var(--archive-section-space); }
   &::after { display: block; }
 }
 
 #{$pub-li} {
-  padding: 1.5rem 0;
+  padding: var(--archive-row-space) 0;
   border-bottom: 1px solid var(--global-divider-color);
   box-shadow: none;
   transform: none;
@@ -278,7 +267,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
     font-weight: 600;
     letter-spacing: -0.012em;
     line-height: 1.35;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.25rem;
 
     a {
       color: inherit;
@@ -289,7 +278,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   .author {
     font-size: 0.9rem;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--global-text-color-light);
   }
 
@@ -318,8 +307,9 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   .abbr.venue-label {
     display: block;
     margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    font-family: var(--style-ui-font);
+    font-size: var(--archive-meta-size);
+    line-height: 1.5;
   }
 
   .abbr abbr.venue-text {
@@ -345,10 +335,11 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.125rem 0.75rem;
+    gap: 0.375rem 1rem;
     margin: 0.2rem 0 0;
-    font-size: 0.875rem;
-    line-height: 1.4;
+    font-family: var(--style-ui-font);
+    font-size: var(--archive-meta-size);
+    line-height: 1.5;
 
     .links {
       // Let each resource share the venue's line and wrap individually on mobile.
@@ -389,7 +380,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 
   .publication-note {
     font-size: 0.82rem;
-    line-height: 1.4;
+    line-height: 1.5;
     margin-top: 0.2rem;
     color: var(--global-text-color-light);
   }
@@ -646,7 +637,7 @@ body.home-page {
   .about-page .post-header {
     max-width: 43rem;
     display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr) 0.875rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
     column-gap: 1rem;
     align-items: center;
 
@@ -671,29 +662,9 @@ body.home-page {
     }
   }
 
-  .home-bookmark {
-    grid-area: 1 / 3;
-    position: relative;
-    align-self: stretch;
-    width: 0.875rem;
-    pointer-events: none;
-
-    &::before {
-      content: "";
-      position: absolute;
-      // A compact tab hangs from the top edge, independent of the header's height.
-      top: -3rem;
-      left: 0;
-      width: 100%;
-      height: 2rem;
-      background: var(--style-structure-color);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.4375rem), 0 100%);
-    }
-  }
-
   @media (max-width: 575.98px) {
     .about-page .post-header {
-      grid-template-columns: 3rem minmax(0, 1fr) 0.875rem;
+      grid-template-columns: 3rem minmax(0, 1fr);
       column-gap: 0.75rem;
 
       .home-emblem-symbol {
@@ -784,8 +755,7 @@ body.home-page {
 // Writing rows share the publication list's scale and quiet hierarchy.
 .blog-page {
   .writing-header {
-    padding: 0 0 1rem;
-    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0;
   }
 
   .writing-topics {
@@ -803,7 +773,7 @@ body.home-page {
   }
 
   .writing-year {
-    padding-top: 2.25rem;
+    padding-top: var(--archive-section-space);
 
     > h2 {
       font-size: 0.9rem;
@@ -819,7 +789,7 @@ body.home-page {
     padding: 0;
 
     > li {
-      padding: 1.15rem 0;
+      padding: var(--archive-row-space) 0;
       border-bottom: 1px solid var(--global-divider-color);
       &:last-child { border-bottom: 0; }
     }
@@ -830,7 +800,7 @@ body.home-page {
       gap: 1rem;
       align-items: start;
 
-      &.has-thumbnail { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+      &.has-thumbnail { grid-template-columns: minmax(0, 1fr) var(--archive-thumbnail-width); }
     }
 
     h3 {
@@ -854,9 +824,9 @@ body.home-page {
     }
 
     .post-meta {
-      font-family: var(--style-meta-font);
-      font-size: 0.7rem;
-      line-height: 1.6;
+      font-family: var(--style-ui-font);
+      font-size: var(--archive-meta-size);
+      line-height: 1.5;
       color: var(--global-text-color-light);
       margin: 0;
     }
@@ -901,9 +871,9 @@ d-article {
 
 @media (max-width: 575.98px) {
   .blog-page {
-    .writing-year { padding-top: 1.5rem; }
+    .writing-year { padding-top: var(--archive-section-space); }
     .post-list .writing-entry.has-thumbnail {
-      grid-template-columns: minmax(0, 1fr) 4rem;
+      grid-template-columns: minmax(0, 1fr) var(--archive-thumbnail-width);
       gap: 0.75rem;
     }
   }
@@ -981,3 +951,59 @@ $supervisor-palettes: (
   }
 }
 /*! purgecss end ignore */
+
+// Shared archive details keep Writing and Publications on the same visual rhythm.
+.blog-page .writing-year > h2,
+.publications-page .publications h2.bibliography {
+  display: flex;
+  align-items: center;
+  font-family: var(--style-heading-font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+
+  &::after {
+    content: "";
+    display: block;
+    flex: 1;
+    height: 1px;
+    margin-left: 0.85rem;
+    background: var(--global-divider-color);
+  }
+}
+
+#{$pub-li} {
+  > .row {
+    flex-wrap: nowrap;
+    flex-direction: row-reverse;
+    gap: 1rem;
+    margin: 0;
+
+    > .col { min-width: 0; padding: 0; }
+    > .preview-col {
+      flex: 0 0 var(--archive-thumbnail-width);
+      max-width: var(--archive-thumbnail-width);
+      figure { margin: 0; }
+    }
+  }
+
+  .preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 2px !important;
+    background: #fff;
+  }
+}
+
+@media (max-width: 575.98px) {
+  :root {
+    --archive-section-space: 1.5rem;
+    --archive-thumbnail-width: 4rem;
+  }
+  #{$pub-li} > .row { gap: 0.75rem; }
+}

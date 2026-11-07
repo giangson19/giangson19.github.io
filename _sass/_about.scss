@@ -3,8 +3,8 @@
  ******************************************************************************/
 
 .home-emblem {
-  --emblem-ink: #91b4cf;
-  --blackbox-ink: #587f9e;
+  --emblem-ink: color-mix(in srgb, var(--style-structure-color) 65%, var(--global-bg-color));
+  --blackbox-ink: var(--style-structure-color);
   --linear-positive: #238779;
   --linear-negative: #df8088;
   --linear-steering: var(--global-theme-color);
@@ -295,11 +295,11 @@
   }
 
   article a {
-    border-bottom: 1px solid color-mix(in srgb, var(--global-theme-color) 42%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 42%, transparent);
     transition: border-color 0.15s ease, color 0.15s ease;
 
     &:hover {
-      border-bottom-color: var(--global-theme-color);
+      border-bottom-color: currentColor;
       text-decoration: none;
     }
   }

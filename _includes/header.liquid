@@ -1,8 +1,5 @@
 {% unless page.permalink == '/' %}
   <header class="site-return container">
-    {% if page.permalink == '/blog/' or page.permalink == '/publications/' %}
-      <span class="page-bookmark" aria-hidden="true"></span>
-    {% endif %}
     <a class="site-home-link" href="{{ '/' | relative_url }}">
       <span class="home-emblem return-emblem" aria-hidden="true">
         {% include home_emblem.liquid %}
