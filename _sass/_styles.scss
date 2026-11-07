@@ -959,6 +959,8 @@ $supervisor-palettes: (
   "https://personal.ntu.edu.sg/wangwy/": (#2c5f7f, #1a4a63)
 );
 
+// Preserve URL-based link identities through the production CSS cleanup.
+/*! purgecss start ignore */
 @each $url, $palette in $supervisor-palettes {
   a[href^="#{$url}"] {
     --person-link-color: #{nth($palette, 1)};
@@ -977,3 +979,4 @@ $supervisor-palettes: (
     }
   }
 }
+/*! purgecss end ignore */
