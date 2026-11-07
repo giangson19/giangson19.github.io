@@ -2114,7 +2114,20 @@ d-appendix > distill-appendix {
     const humanAuthors = frontMatter.authors.filter((author) => !author.isAiModel);
     const aiAuthors = frontMatter.authors.filter((author) => Boolean(author.isAiModel));
 
-    const humanLinks = humanAuthors.map((a) => `<span class="author-item">${renderAuthor(a, false)}</span>`).join(", ");
+    const inlineAffiliations = humanAuthors.length === 1;
+    const humanLinks = humanAuthors.map((author) => {
+      const affiliations = inlineAffiliations
+        ? (author.affiliations || []).map((affiliation) => {
+            const label = affiliation.logo
+              ? `<img src="${affiliation.logo}" alt="${affiliation.logoAlt || affiliation.name || "Affiliation"}">`
+              : affiliation.name || "";
+            return affiliation.url
+              ? `<a class="affiliation author-affiliation" href="${affiliation.url}">${label}</a>`
+              : `<span class="affiliation author-affiliation">${label}</span>`;
+          }).join(" ")
+        : "";
+      return `<span class="author-item">${renderAuthor(author, false)}${affiliations ? ` ${affiliations}` : ""}</span>`;
+    }).join(", ");
     const aiLinks = aiAuthors.map((a) => `<span class="author-item is-ai">${renderAuthor(a, true)}</span>`).join(", ");
 
     let authorLinks = humanLinks;
@@ -2151,14 +2164,12 @@ d-appendix > distill-appendix {
 
     return `
   <div class="byline grid" style="grid-template-columns:minmax(0, 1fr) auto;align-items:start;column-gap:1.25rem;">
-    <div class="authors-affiliations grid" style="grid-template-columns:${authorAffiliationColumns};grid-column-end:auto;">
-      <h3>Authors</h3>
-      <h3>Affiliations</h3>
+    <div class="authors-affiliations grid" style="grid-template-columns:${inlineAffiliations ? "minmax(0, 1fr)" : authorAffiliationColumns};grid-column-end:auto;">
+      ${inlineAffiliations ? "" : "<h3>Authors</h3><h3>Affiliations</h3>"}
       <p class="author">${authorLinks}</p>
-      <p class="affiliation">${renderedAffiliations.join(hasOnlyLogoAffiliations ? " " : ", ")}</p>
+      ${inlineAffiliations ? "" : `<p class="affiliation">${renderedAffiliations.join(hasOnlyLogoAffiliations ? " " : ", ")}</p>`}
     </div>
     <div style="justify-self:end;text-align:right;white-space:nowrap;">
-      <h3>Published</h3>
       ${
         frontMatter.publishedDate
           ? `

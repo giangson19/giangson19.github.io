@@ -1033,6 +1033,9 @@
   // import style from '../styles/d-byline.css';
 
   function bylineTemplate(frontMatter) {
+    const isPortrait = typeof window !== "undefined" && window.matchMedia("(orientation: portrait)").matches;
+    const authorAffiliationColumns = isPortrait ? "3.2fr 2fr" : "2.4fr 2.4fr";
+
     const renderAuthor = (author, isAi) => {
       if (isAi) {
         return `<span class="name ai-author">${author.name}</span>`;
@@ -1045,37 +1048,62 @@
     const humanAuthors = frontMatter.authors.filter((author) => !author.isAiModel);
     const aiAuthors = frontMatter.authors.filter((author) => Boolean(author.isAiModel));
 
-    const humanLinks = humanAuthors.map((a) => renderAuthor(a, false)).join(", ");
-    const aiLinks = aiAuthors.map((a) => renderAuthor(a, true)).join(", ");
+    const inlineAffiliations = humanAuthors.length === 1;
+    const humanLinks = humanAuthors.map((author) => {
+      const affiliations = inlineAffiliations
+        ? (author.affiliations || []).map((affiliation) => {
+            const label = affiliation.logo
+              ? `<img src="${affiliation.logo}" alt="${affiliation.logoAlt || affiliation.name || "Affiliation"}">`
+              : affiliation.name || "";
+            return affiliation.url
+              ? `<a class="affiliation author-affiliation" href="${affiliation.url}">${label}</a>`
+              : `<span class="affiliation author-affiliation">${label}</span>`;
+          }).join(" ")
+        : "";
+      return `<span class="author-item">${renderAuthor(author, false)}${affiliations ? ` ${affiliations}` : ""}</span>`;
+    }).join(", ");
+    const aiLinks = aiAuthors.map((a) => `<span class="author-item is-ai">${renderAuthor(a, true)}</span>`).join(", ");
 
-    let authorContent = humanLinks;
+    let authorLinks = humanLinks;
     if (aiLinks) {
-      authorContent += humanLinks ? `<br><span class="ai-author-line">${aiLinks}</span>` : `<span class="ai-author-line">${aiLinks}</span>`;
+      authorLinks += humanLinks ? `<br><span class="ai-author-line">${aiLinks}</span>` : `<span class="ai-author-line">${aiLinks}</span>`;
+    }
+
+    const renderedAffiliations = [];
+    let hasOnlyLogoAffiliations = true;
+    const seenAffiliations = new Set();
+    for (const author of frontMatter.authors) {
+      const affiliations = author.affiliations || [];
+      for (const affiliation of affiliations) {
+        const key = `${affiliation.name || ""}|${affiliation.url || ""}|${affiliation.logo || ""}`;
+        if (seenAffiliations.has(key)) {
+          continue;
+        }
+        seenAffiliations.add(key);
+
+        const logo = affiliation.logo
+          ? `<img src="${affiliation.logo}" alt="${affiliation.logoAlt || affiliation.name || "Affiliation"}" style="height:1.8em;vertical-align:middle;margin-right:0.35em;">`
+          : "";
+        const hasName = Boolean((affiliation.name || "").trim());
+        if (!affiliation.logo || hasName) {
+          hasOnlyLogoAffiliations = false;
+        }
+        const label = hasName ? `<span>${affiliation.name}</span>` : "";
+        const inner = `${logo}${label}`;
+        renderedAffiliations.push(
+          affiliation.url ? `<a class="affiliation" href="${affiliation.url}">${inner}</a>` : `<span class="affiliation">${inner}</span>`
+        );
+      }
     }
 
     return `
-  <div class="byline grid">
-    <div class="authors-affiliations grid">
-      <h3>Authors</h3>
-      <h3>Affiliations</h3>
-      <p class="author">${authorContent}</p>
-      <p class="affiliation">
-        ${frontMatter.authors
-          .map((author) =>
-            author.affiliations
-              .map((affiliation) =>
-                affiliation.url
-                  ? `<a class="affiliation" href="${affiliation.url}">${affiliation.name}</a>`
-                  : `<span class="affiliation">${affiliation.name}</span>`
-              )
-              .join(", ")
-          )
-          .filter(Boolean)
-          .join(", ")}
-      </p>
+  <div class="byline grid" style="grid-template-columns:minmax(0, 1fr) auto;align-items:start;column-gap:1.25rem;">
+    <div class="authors-affiliations grid" style="grid-template-columns:${inlineAffiliations ? "minmax(0, 1fr)" : authorAffiliationColumns};grid-column-end:auto;">
+      ${inlineAffiliations ? "" : "<h3>Authors</h3><h3>Affiliations</h3>"}
+      <p class="author">${authorLinks}</p>
+      ${inlineAffiliations ? "" : `<p class="affiliation">${renderedAffiliations.join(hasOnlyLogoAffiliations ? " " : ", ")}</p>`}
     </div>
-    <div>
-      <h3>Published</h3>
+    <div style="justify-self:end;text-align:right;white-space:nowrap;">
       ${
         frontMatter.publishedDate
           ? `
