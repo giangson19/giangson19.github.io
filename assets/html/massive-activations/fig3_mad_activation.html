@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Massive Activation Example</title>
 <style>
-  body { margin: 0; background: #fff; color: #222;
+  body { margin: 0; background: transparent; color: #222;
          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .wrap { max-width: 680px; margin: 0 auto; padding: 8px 16px; }
   svg { width: 100%; height: auto; display: block; }
   text { font-family: inherit; }
   h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; font-weight: 700; }
   .hint { font-size: 12px; color: #64748b; margin: 0 0 4px; min-height: 16px; font-weight: 500; }
-  .cap { font-size: 13px; color: #555; line-height: 1.45; margin: 6px 0 4px; }
+  .cap { font-size: 13px; color: #555; line-height: 1.6; margin: 6px 0 4px; }
   .cap b { color: #181C62; font-weight: 700; }
   b, strong { font-weight: 700; }
 </style>
@@ -26,10 +26,10 @@
 <svg id="after" viewBox="0 0 600 250" role="img"
      aria-label="The same vector with dimension 443 set to zero. The remaining values range from about -540 to 298."></svg>
 <div class="hint" id="hover">Hover over a plot to see the value of each dimension.</div>
-<p class="cap"><b>Figure 3.</b> One activation vector from Gemma-3-4B (layer 13, one token position), with one bar per dimension.
-(a) Dimension 443 has a value of 25,984, about 2,600&times; the median absolute value (9.9), and carries 99.8% of the vector&rsquo;s squared length.
-At this scale, the other 2,559 dimensions are too small to see.
-(b) After setting dimension 443 to 0 and zooming in, the rest of the vector becomes visible. The next-largest value is &minus;540, at dimension 1365.</p>
+<p class="cap"><b>Figure 3.</b> An activation vector from Gemma 3 4B (layer 13, one token position), with one bar per dimension.
+(a) Dimension 443 has a value of 25,984, about 2,600&times; the median absolute activation (9.9), and accounts for 99.8% of the vector&rsquo;s squared norm.
+The other 2,559 dimensions are barely visible at this scale.
+(b) Setting dimension 443 to zero and rescaling the y-axis reveals the remaining activations. The next-largest activation by absolute value is &minus;540, at dimension 1365.</p>
 </div>
 
 <script>

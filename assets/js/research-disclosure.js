@@ -1,0 +1,1 @@
+const researchDisclosure=document.querySelector(".research-disclosure");researchDisclosure?.addEventListener("click",(()=>{const e=document.getElementById(researchDisclosure.getAttribute("aria-controls"));e.hidden=!e.hidden,researchDisclosure.setAttribute("aria-expanded",String(!e.hidden))}));
