@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Activation Steering</title>
 <style>
-  body { margin: 0; background: #fff; color: #222;
+  body { margin: 0; background: transparent; color: #222;
          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .wrap { max-width: 680px; margin: 0 auto; padding: 8px 16px; }
   svg { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
@@ -14,7 +14,7 @@
   .ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; flex-wrap: wrap; }
   .ctrl input { flex: 1; min-width: 160px; accent-color: #D71440; }
   b, strong { font-weight: 700; }
-  .cap { font-size: 13px; color: #555; line-height: 1.45; margin: 6px 0 4px; }
+  .cap { font-size: 13px; color: #555; line-height: 1.6; margin: 6px 0 4px; }
   .cap b { color: #181C62; font-weight: 700; }
 </style>
 </head>
@@ -29,11 +29,10 @@
   <span id="aval">1.00</span>
 </div>
 <div class="read" id="readout"></div>
-<p class="cap"><b>Figure 2.</b> A 3D cartoon of linear steering. Each dot is an activation vector h for one input.
-The steering vector <b>v</b> is the difference between the two cluster means (difference-in-means, as in CAA).
-The grey plane is where later layers switch from reading the input as negative to positive.
-Adding α·v to a negative example moves it across this plane, and later layers then produce a positive output.
-Real activation vectors have thousands of dimensions; this picture keeps three.</p>
+<p class="cap"><b>Figure 2.</b> A three-dimensional illustration of linear activation steering. Each dot represents an activation vector h for one input.
+The steering vector <b>v</b> is the difference between the positive and negative cluster means, as in CAA.
+The grey plane illustrates a boundary between negative and positive outputs. Adding αv shifts a negative activation toward the positive side;
+use the slider to vary the steering strength. Real activation vectors have thousands of dimensions; only three are shown here.</p>
 </div>
 
 <script>

@@ -42,10 +42,10 @@ layout: default
 
   <article class="post-content">
     {% if page.toc and page.toc.beginning %}
-      <div id="table-of-contents">
-        <div class="toc-title">Contents</div>
+      <nav id="table-of-contents" aria-labelledby="contents-title">
+        <div class="toc-title" id="contents-title">Contents</div>
         {% toc %}
-      </div>
+      </nav>
     {% endif %}
     <div id="markdown-content">
       {{ content }}

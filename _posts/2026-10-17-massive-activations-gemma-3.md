@@ -7,6 +7,7 @@ date: 2026-10-17
 tags: machine-learning, deep-learning, interpretability, llm, ai
 categories: research
 giscus_comments: true
+auto_resize_figures: true
 
 authors:
   - name: Giang Son Nguyen
@@ -34,7 +35,7 @@ toc:
 
 <div class="l-page">
   <figure>
-    <img src="{{ '/assets/img/posts/massive_activations/headline_combined.svg' | relative_url }}" alt="Summary of massive activations in Gemma 3: (a) Gemma 3 4B activation, (b) Effect on direction, and (c) Cross-lingual cosine similarity" style="width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);">
+    <img src="{{ '/assets/img/posts/massive_activations/headline_combined.svg' | relative_url }}" alt="Summary of massive activations in Gemma 3: (a) Gemma 3 4B activation, (b) Effect on direction, and (c) Cross-lingual cosine similarity" style="width: 100%; height: auto;">
   </figure>
 </div>
 
@@ -45,7 +46,7 @@ toc:
 **The residual stream.** Conceptually, an LLM can be thought of as a multi-layer model that reads representations, computes and applies updates to them, and then reads the final representations to produce the output. In particular, a transformer block, which itself contains an attention layer and a feed-forward layer, reads from these embeddings, performs some black-box computation, then applies the change to the input embeddings via a residual connection. We call the output of a transformer block an activation vector $h_l \in \mathbb{R}^{d_{model}}$. The outputs of all layers are also called the "residual stream" <d-cite key="elhage2021mathematical"></d-cite>, because information gets read from and written to this stream (Figure 1). Note that $X$ is also $h_0$, i.e., the token embedding is the first step in the residual stream.
 
 <div class="l-page">
-  <iframe src="{{ '/assets/html/massive-activations/fig1_residual_stream.html' | relative_url }}" frameborder="0" scrolling="no" height="880px" width="100%"></iframe>
+  <iframe data-auto-resize title="Figure 1: The residual stream" src="{{ '/assets/html/massive-activations/fig1_residual_stream.html' | relative_url }}" frameborder="0" scrolling="no" height="880px" width="100%"></iframe>
 </div>
 
 **Interpretability.** It turns out that activation vectors are not mere numbers; they contain information about what the LLM has learned, i.e., how models "represent" the input data. That is to say, if we read the activation vectors, we can identify geometric structures that correspond to human concepts. So, we also sometimes refer to activation vectors as "model representations", especially if we can find specific vectors that seem to represent actual concepts.
@@ -57,7 +58,7 @@ toc:
 **Linear activation steering.** Let's say the model is processing some negative input $X^{neg}$, has some negative representation $h^{neg}$, and outputs some negative token $Y^{neg}$, but we want a positive output instead. We can directly intervene on $h$ by adding a steering vector $v^{neg \rightarrow pos}$ which points from negative to positive, so that $h^{neg} + v \rightarrow h^{pos}$. The later layers will then read from this representation and produce the positive output $Y^{pos}$ <d-cite key="turner2023activation,zou2023representation"></d-cite> (Figure 2). In practice, this typically works well for concepts that have clear opposites, such as harmful → harmless, or hate → love, but less well for concepts with no clear polarity, such as numbers.
 
 <div class="l-page">
-  <iframe src="{{ '/assets/html/massive-activations/fig2_steering.html' | relative_url }}" frameborder="0" scrolling="no" height="700px" width="100%"></iframe>
+  <iframe data-auto-resize title="Figure 2: Linear activation steering" src="{{ '/assets/html/massive-activations/fig2_steering.html' | relative_url }}" frameborder="0" scrolling="no" height="700px" width="100%"></iframe>
 </div>
 
 This activation steering technique is what I'm working with. To sum up, we can manipulate a model's behavior by directly changing its activation vector, and we can do this by adding a steering vector. How the steering vector is computed is another topic, but typically it's a difference-in-means over some dataset, as in Contrastive Activation Addition (CAA) <d-cite key="rimsky2024steering"></d-cite>.
@@ -93,14 +94,14 @@ I ranked dimensions by their mean absolute value across languages, and compared 
 | Qwen3.5 9B | 3994 | 166× | 0.0–1.3% |
 | Llama 3.1 8B | 4055 | 38× | 0.1–1.9% |
 
-*Table 1. The top-ranked dimension of the steering vectors in each model. "Ratio to median" compares its mean absolute value to the median dimension. "Share of squared length" is the fraction of the vector's squared norm that this one dimension carries, across the four languages.*
+*Table 1. The steering-vector dimension with the largest mean absolute value in each model. "Ratio to median" compares this value with the median across dimensions. "Share of squared length" gives the range of contributions to the vector's squared norm across the four languages.*
 
 In Gemma 3 4B and 12B, this one dimension carries around 90% of the steering vector's squared length. In Gemma 3 1B, it is large in some languages but small in others. In Qwen and Llama, the top dimension carries at most a few percent.
 
 The massive dimension is not only in the steering vectors; it is already in the model's activations. For example, dimension 443 in Gemma 3 4B's layer 13 has an activation value of about 26,000, roughly 2,600$\times$ the median absolute value (Figure 3). This is so large that if we plot it on a linear scale, it dwarfs every other dimension. Only after setting it to 0 and zooming in can we see the rest of the vector.
 
 <div class="l-page">
-  <iframe src="{{ '/assets/html/massive-activations/fig3_mad_activation.html' | relative_url }}" frameborder="0" scrolling="no" height="800px" width="100%"></iframe>
+  <iframe data-auto-resize title="Figure 3: Massive activation example" src="{{ '/assets/html/massive-activations/fig3_mad_activation.html' | relative_url }}" frameborder="0" scrolling="no" height="800px" width="100%"></iframe>
 </div>
 
 ### Why massive activations inflate cosine similarity
@@ -118,7 +119,7 @@ As a toy example, take $a = [1000, 1, 2]$ and $b = [1000, -2, 1]$. If we ignore 
 The massive dimension can also do the opposite. If it is large in one vector but small in the other, the two vectors point in different directions and the cosine is pulled down. This is what happens in Gemma 3 1B.
 
 <div class="l-page">
-  <iframe src="{{ '/assets/html/massive-activations/fig4_cosine.html' | relative_url }}" frameborder="0" scrolling="no" height="1100px" width="100%"></iframe>
+  <iframe data-auto-resize title="Figure 4: Massive dimensions and cosine similarity" src="{{ '/assets/html/massive-activations/fig4_cosine.html' | relative_url }}" frameborder="0" scrolling="no" height="1100px" width="100%"></iframe>
 </div>
 
 ### Dealing with massive activations
@@ -133,7 +134,7 @@ First, I tested whether zeroing out these dimensions had any effect on my steeri
 | Gemma 3 4B | 0.4 pp | 2 pp |
 | Gemma 3 12B | 0.5 pp | 4 pp |
 
-*Table 2. Change in steering results after zeroing the massive dimension, across all within-language and cross-language settings.*
+*Table 2. Absolute changes in flip rate after zeroing the massive dimension and restoring the steering vector's original norm, across within-language and cross-language settings. Changes are reported in percentage points (pp).*
 
 Second, I recomputed cosine similarity. This time, the cross-language cosine similarity of Gemma models was much more in line with Qwen and Llama (Figure 4b). Perhaps surprisingly, they all landed in the 0.64–0.68 range. Note that for Gemma 3 1B, the cosine actually went up (0.540 → 0.642), because its massive dimension was large in some languages but small in others.
 

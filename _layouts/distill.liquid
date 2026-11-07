@@ -73,7 +73,7 @@
     </script>
   </d-front-matter>
 
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
@@ -130,5 +130,8 @@
 
     <!-- JavaScripts -->
     {% include distill_scripts.liquid %}
+    {% if page.auto_resize_figures %}
+      <script defer src="{{ '/assets/js/figure-frames.js' | relative_url | bust_file_cache }}"></script>
+    {% endif %}
   </body>
 </html>

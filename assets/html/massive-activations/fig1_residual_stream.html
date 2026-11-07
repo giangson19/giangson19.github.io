@@ -9,7 +9,7 @@
     --ntu-red: #D71440;
     --ntu-blue: #181C62;
     --ntu-light-blue: #1B75BC;
-    --bg: #ffffff;
+    --bg: transparent;
     --text: #1c1c1d;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -23,7 +23,7 @@
   .wrap { max-width: 560px; margin: 0 auto; padding: 8px 16px; }
   svg { width: 100%; height: auto; display: block; }
   text { font-family: inherit; }
-  .cap { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 8px 0 4px; }
+  .cap { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 4px; }
   b, strong { font-weight: 700; }
   .cap b { color: var(--ntu-blue); font-weight: 700; }
   .eq {
@@ -92,11 +92,10 @@
 
 <div class="eq">h′ = h<sub>l−1</sub> + Attn(Norm(h<sub>l−1</sub>))<br>h<sub>l</sub> = h′ + MLP(Norm(h′))</div>
 
-<p class="cap"><b>Figure 1.</b> The residual-stream view of a decoder-only transformer (one token position shown).
-Each of the L layers has two sublayers, attention and MLP. Each sublayer reads from the stream, computes an update,
-and adds it back (⊕). Attention is the only part that also reads from other token positions.
-The activation vectors h<sub>0</sub>, …, h<sub>L</sub> are what we analyze and steer.
-Details such as the exact placement of normalization layers differ between models and are omitted.</p>
+<p class="cap"><b>Figure 1.</b> The residual stream of a decoder-only transformer, shown for one token position.
+Each of the L layers contains attention and MLP sublayers, which read from the stream and add their updates back to it (⊕).
+Attention also reads from other token positions. The vectors h<sub>0</sub>, …, h<sub>L</sub> are the activations we analyse and steer.
+Model-specific details, including the placement of normalisation layers, are omitted.</p>
 </div>
 
 <script>

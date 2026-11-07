@@ -23,9 +23,9 @@ latest_posts:
   limit: 2 # leave blank to include all the blog posts
 ---
 
-<img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.15em;width:1.15em;object-fit:contain;vertical-align:-0.18em;margin-right:0.15rem;opacity:0.95"> I am a PhD student at [GLINT Lab](https://personal.ntu.edu.sg/wangwy/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. My research interest is in <span class="keyword-highlight">LLM interpretability</span>.
+<img src="/assets/img/ntu_favicon.png" alt="NTU" style="height:1.15em;width:1.15em;object-fit:contain;vertical-align:-0.18em;margin-right:0.15rem;opacity:0.95"> I am a PhD student at [GLINT Lab](https://personal.ntu.edu.sg/wangwy/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. My research interest is in <button type="button" class="keyword-highlight research-disclosure" aria-expanded="false" aria-controls="research-note">LLM interpretability<span class="disclosure-marker" aria-hidden="true">▸</span></button>.
 
-Would we ever completely reverse engineer AI models? Probably not. Is still useful to do interpretabilty? Possibly yes. <br> Is this research fascinating? To me, very.
+<p id="research-note" hidden>Will we ever completely reverse engineer AI models? Probably not. Is it still useful to do interpretability research? Possibly yes. <br> Is this research fascinating? To me, very.</p>
 
 Selected papers:
 

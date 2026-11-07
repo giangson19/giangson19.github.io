@@ -15,15 +15,15 @@ toc:
 > Disclaimer: Renting GPUs, at least the way described in this blog post, is not totally secured, nor is it the only choice, nor are my practices best practices. Readers can feel free to suggest better methods, I am in need of them too. I also assume your know some Linux commands (like `cd`) and when to use them.
 > 
 
-# Why rent GPU
+## Why rent GPU
 
 In my last semester at NTU, I had to do some work with deep learning, including both model training and inference. It needed the power of the GPU, but I only have measly Macbook Air. My options include: to build a PC with GPU (too expensive, although I want one down the line so I can play PC games too), to use the school’s provided GPU (too much of a hassle since I’m not familiar with the procedure, also I don’t think it is that powerful), to use Google Colab (slow, also not enough VRAM), or to rent a GPU for a few hours via some online service. The last option is the most convenient and quite price effective, as we shall see below.
 
-# Where to rent and pricing
+## Where to rent and pricing
 
 You can go on Google and search for “rent GPU” and it will return plenty of sites. I personally used [vast.ai](http://vast.ai) (not affiliated, just the first site that came up in my search). Go to their website and you will see plenty of options: you can choose from a wide range of GPU and storage options, with different pricing of course. I can go as low as RTX 3090 (~0.2\$/hr) or as high as A100 (~0.9\$/hr), which I think is not too expensive – my last group project costed about 10\$ in total to train on an A100. Choosing a GPU is matter of need and experience, and unfortunately in this issue I have no advice – I am just as confused as the next guy. 
 
-# Caveats
+## Caveats
 
 If you use your own machine, or Colab for that matter, than you’d be used to having everything set up from the get go (machine learning packages already installed, etc.). This is not the case when renting GPU. Everytime you rent a new GPU, you’d have to configure git, and set up the Python environment, etc. When you rent GPUs, you only rent them temporarily (for a few hours a day), so if you have to work over the course of a few days, chances are you’d have to repeat the setting up process several times. That’s also why I wrote this post, to share some tricks that will speedup the process.
 
@@ -31,11 +31,11 @@ Not to mention, you’d also have to re-download your data onto the new machine,
 
 On top of all this, as far as I know renting a GPU is not totally secured, since you’d be putting your data on what is essentially a stranger’s machine. I’m not a security expert but who knows what can happen, so it’s best keep the use cases to just homework or personal projects.
 
-# Getting started
+## Getting started
 
 To rent a GPU is quite simple, the UI is pretty much self-explanatory so you can just go on the website, choose which GPU you want, and press RENT.
 
-# Interacting with the GPU
+## Interacting with the GPU
 
 For a more comprehensive guide, do check out the documentation of your chosen service provider. I’ll only summarize a few of my practices here. (That said, I find vastai documentation to be quite confusing to a beginner).
 
@@ -45,7 +45,7 @@ Vastai provides a Jupyter Lab / Jupyter Notebook interface plus a terminal, so y
 
 The second option, which I prefer for several reasons, is that you can connect to the virtual machine using SSH (from now on let’s just call the machine with GPU the “virtual machine”, I don’t have a better terminology). This has the added benefit of being able to use your own terminal and code editor (I am quite picky when it comes to the choice of editor), which I shall explain below.
 
-# SSH Keys
+### SSH Keys
 
 To connect via SSH, you’d need to first create a public/private key pair on your local machine. You’d provide the public key to the virtual machine, so that when your local machine connects, the virtual machine knows that it’s you. You may have done this when setting up your GitHub account. I *feel* like it’s better to have a separate key pair for the GPU renting purpose (although I can’t quite explain why). 
 
@@ -77,7 +77,7 @@ First, you can go vastai and add this key to the virtual machine so that it can 
 
 Second, you can go to GitHub and add this to your list of SSH keys, i.e you’ll also use this public-private keypair to authenticate with GitHub. 
 
-# SSH Connect
+### SSH Connect
 
 Once you’ve added the public key to the machine, you’ll see this command pop up: 
 
@@ -91,7 +91,7 @@ Anyway, once you have the command specific to your machine, run it in the termin
 {% include figure.liquid path="assets/img/posts/renting_gpus/ssh_connected.png"  class="img-fluid z-depth-1" style = "width:75%" %}
 
 
-# Setting up Git and the environment
+## Setting up Git and the environment
 
 In the previous step we have added a public key to your GitHub account, now to use it on the VM it’d need to have the corresponding private key. 
 
@@ -135,7 +135,7 @@ git config --global user.name "your name"
 git config --global user.email "your_email@example.com"
 ```
 
-# Your repo
+### Your repo
 
 One thing that I haven’t mentioned is that it is better to have your code written before renting the GPU and after renting you’d need to just execute it (to save time and money). Most likely you’ve written your machine learning code and pushed it to your repo. Even better if you have some code to automatically load data (which is already the case when you’re working with generic datasets, i.e: MNIST, CIFAR and such). 
 
@@ -189,7 +189,7 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-# VSCode Remote
+### VSCode Remote
 
 If you’re a pro then from the previous step you’re already set up to run your program in the terminal like this:
 
@@ -207,7 +207,7 @@ Once this is done, VSCode will have a pop up asking you to connect (just press c
 
 And you’re ready to code. If you’re already familiar with VSCode then I think you can find your way from here on in.
 
-# Tmux
+### Tmux
 
 One final trick that I’ve just recently learn is Tmux. If you’ve used Colab then you know that as soon as you’re disconnected (say, your laptop goes to sleep), then your programm stops running and you’ll have to restart – which can be quite frustrating. Same goes for GPU renting.
 
@@ -237,11 +237,11 @@ and see that whatever program you’ve start is still running or have finished w
 
 For more about tmux and its command, look up “tmux cheat sheet” on Google.
 
-# Terminating the GPU instance
+## Terminating the GPU instance
 
 Once you’re done training your ML model, be sure to terminate the VM session otherwise vastai will charge you money. On the vastai UI there’s a Destroy instance button (self-explanatory). Next time you need to use GPU again, just rent another one and repeat this setup process.
 
-# Summary
+## Summary
 
 So that’s how I did some of my assignments this semester. As you’ve seen, renting and paying isn’t the problem, mostly it’s the setting up and getting used to the process that is most time consuming. I personally keep a bash file around so I can run it every time I need to rent a new machine, which includes all the commands I’ve listed in this post. It looks something like this:
 

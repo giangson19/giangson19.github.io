@@ -19,6 +19,12 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
+    {% if page.permalink == '/' %}
+      <nav class="home-links" aria-label="Explore the site">
+        <a href="{{ '/blog/' | relative_url }}">[Writing]</a>
+        <a href="{{ '/publications/' | relative_url }}">[Publications]</a>
+      </nav>
+    {% endif %}
     {% if page.subtitle %}<p class="desc">{{ page.subtitle }}</p>{% endif %}
   </header>
 
@@ -124,3 +130,4 @@ layout: default
 
 </div>
 <script src="{{ '/assets/js/coadvisor.js' | relative_url }}" defer></script>
+<script src="{{ "/assets/js/research-disclosure.js" | relative_url | bust_file_cache }}" defer></script>
