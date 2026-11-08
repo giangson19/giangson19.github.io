@@ -376,6 +376,74 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   }
 }
 
+// Distinct cues for authorship, venue, and the resource group.
+.publications-page {
+  --archive-thumbnail-width: 8rem;
+
+  #{$pub-li} {
+    .author {
+      margin-top: 0.35rem;
+      font-family: var(--style-body-font);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .self-author {
+      color: var(--style-structure-color);
+      font-weight: 500;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .venue-and-links {
+      gap: 0.3rem 0.5rem;
+      margin-top: 0.15rem;
+
+      .abbr abbr.venue-text {
+        display: inline;
+        padding: 0;
+        border-radius: 0;
+        color: color-mix(in srgb, var(--publication-venue-color) 65%, var(--global-text-color-light)) !important;
+        background: transparent !important;
+        font-weight: 500;
+
+        &.venue-arxiv {
+          color: color-mix(in srgb, var(--publication-preprint-color) 65%, var(--global-text-color-light)) !important;
+        }
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 0.5rem;
+        flex: 1 1 14rem;
+        margin-top: 0;
+        padding-left: 0.5rem;
+        border-left: 1px solid var(--global-divider-color);
+
+        a.btn {
+          color: color-mix(in srgb, var(--global-theme-color) 65%, var(--global-text-color-light));
+
+          &:hover, &:focus-visible {
+            color: var(--global-theme-color);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .publications-page { --archive-thumbnail-width: 5rem; }
+
+  .publications-page #{$pub-li} .venue-and-links .links {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
 /*******************************************************************************
  * Post Page Styling (Minimal Reading Experience)
  ******************************************************************************/
@@ -989,13 +1057,17 @@ $supervisor-palettes: (
 
   .preview {
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
     margin: 0;
     border-radius: 2px !important;
     background: #fff;
+
+    &:not(.medium-zoom-image--opened) {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(var(--archive-thumbnail-width) * 0.9);
+      margin-inline: auto;
+    }
   }
 }
 
