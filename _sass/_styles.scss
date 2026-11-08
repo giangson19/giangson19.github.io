@@ -693,8 +693,11 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 // Homepage details share the site-wide paper, ink, and NTU accent palette.
 body.home-page {
   > .container[role="main"] {
-    // Match the text column, including Bootstrap's 15px padding on each side.
-    max-width: calc(43rem + 30px);
+    // Keep the 43rem text column centered, with Bootstrap's padding outside it.
+    // Avoid calc(): production minification removes its required operator spaces.
+    box-sizing: content-box;
+    width: auto;
+    max-width: 43rem;
   }
 
   .about-page .post-header {
