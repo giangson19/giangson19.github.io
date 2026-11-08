@@ -1,0 +1,117 @@
+<svg width="1120" height="396" viewBox="0 0 1120 396" role="img" aria-labelledby="pi-title pi-desc" xmlns="http://www.w3.org/2000/svg"><style>
+    .dg-box { fill: #ffffff; stroke-width: 1.5; }
+
+    .dg-en { stroke: #2f4a7d; }
+
+    .dg-vi { stroke: #c8303a; }
+
+    .dg-vi-fill { fill: #fdeef0; stroke: #c8303a; stroke-width: 1.5; }
+
+    .dg-proc { fill: #f4f6f9; stroke: #8a93a3; stroke-width: 1.5; }
+
+    .dg-out { fill: #eaf5ef; stroke: #1f7a52; stroke-width: 1.5; }
+
+    .dg-note { fill: #fbfbfc; stroke: #b9c0cc; stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+    .dg-lane { fill: #fafbfc; stroke: #dfe3ea; stroke-width: 1.2; }
+
+    .dg-t { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 12.5px; font-weight: 700; fill: #363636; }
+
+    .dg-t-en { fill: #2f4a7d; }
+
+    .dg-t-vi { fill: #c8303a; }
+
+    .dg-t-out { fill: #1f7a52; }
+
+    .dg-s { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 10.5px; fill: #5a6472; }
+
+    .dg-lbl { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 10px; fill: #6f7987; }
+
+    .dg-stage { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 11px; font-weight: 700; fill: #9aa3b0; letter-spacing: 0.04em; }
+
+    .dg-num { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 10px; font-weight: 700; fill: #ffffff; }
+
+    .dg-ar { stroke: #8a93a3; stroke-width: 1.6; fill: none; }
+
+    .dg-ar-vi { stroke: #c8303a; stroke-width: 1.6; fill: none; }
+
+    .dg-mono { font-family: 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #363636; }</style>
+      <title id="pi-title">The PiDA augmentation pipeline</title>
+      <desc id="pi-desc">A one-off precomputation phase converts a Vietnamese syllable inventory to IPA, embeds it with XPhoneBERT and builds a FAISS index of each syllable's nearest phonetic neighbours. The per-sentence augmentation phase marks words for corruption using real ASR error statistics, then replaces each marked syllable with a neighbour drawn from a temperature-scaled softmax over cosine similarity, producing a noisy training pair with the unchanged English translation.</desc>
+      <defs><marker id="pi-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a3"/></marker>
+      <marker id="pi-av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8303a"/></marker></defs>
+
+      <rect x="8" y="28" width="1104" height="128" rx="10" class="dg-lane"/>
+      <text x="24" y="49" class="dg-stage">PRECOMPUTATION &#8212; ONCE PER LANGUAGE</text>
+
+      <rect x="24" y="60" width="252" height="80" rx="8" class="dg-box dg-proc"/>
+      <circle cx="46" cy="82" r="10" fill="#5a6472"/><text x="46" y="86" text-anchor="middle" class="dg-num">1</text>
+      <text x="64" y="86" class="dg-t">Syllable inventory</text>
+      <text x="46" y="109" class="dg-s">Top 50k Vietnamese words from</text>
+      <text x="46" y="124" class="dg-s">wordfreq &#8594; ~9,400 syllables</text>
+
+      <rect x="308" y="60" width="252" height="80" rx="8" class="dg-box dg-proc"/>
+      <circle cx="330" cy="82" r="10" fill="#5a6472"/><text x="330" y="86" text-anchor="middle" class="dg-num">2</text>
+      <text x="348" y="86" class="dg-t">Phoneme conversion</text>
+      <text x="330" y="109" class="dg-s">CharsiuG2P maps each syllable</text>
+      <text x="330" y="124" class="dg-s">to an IPA phoneme sequence</text>
+
+      <rect x="592" y="60" width="252" height="80" rx="8" class="dg-box dg-proc"/>
+      <circle cx="614" cy="82" r="10" fill="#5a6472"/><text x="614" y="86" text-anchor="middle" class="dg-num">3</text>
+      <text x="632" y="86" class="dg-t">Embedding extraction</text>
+      <text x="614" y="109" class="dg-s">XPhoneBERT states, mean-pooled</text>
+      <text x="614" y="124" class="dg-s">&#8594; one 768-d vector per syllable</text>
+
+      <rect x="876" y="60" width="220" height="80" rx="8" class="dg-box dg-out"/>
+      <circle cx="898" cy="82" r="10" fill="#1f7a52"/><text x="898" y="86" text-anchor="middle" class="dg-num">4</text>
+      <text x="916" y="86" class="dg-t dg-t-out">Similarity index</text>
+      <text x="898" y="109" class="dg-s">FAISS; cache the top-50</text>
+      <text x="898" y="124" class="dg-s">phonetic neighbours</text>
+
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M276,100 H303"/>
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M560,100 H587"/>
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M844,100 H871"/>
+
+      <rect x="8" y="186" width="1104" height="128" rx="10" class="dg-lane"/>
+      <text x="24" y="207" class="dg-stage">AUGMENTATION &#8212; PER SENTENCE</text>
+
+      <rect x="24" y="218" width="212" height="80" rx="8" class="dg-box dg-en"/>
+      <text x="130" y="248" text-anchor="middle" class="dg-t dg-t-en">Clean Vietnamese</text>
+      <text x="130" y="270" text-anchor="middle" class="dg-s">FLEURS train, paired with</text>
+      <text x="130" y="285" text-anchor="middle" class="dg-s">its English translation</text>
+
+      <rect x="268" y="218" width="252" height="80" rx="8" class="dg-box dg-proc"/>
+      <circle cx="290" cy="240" r="10" fill="#5a6472"/><text x="290" y="244" text-anchor="middle" class="dg-num">5</text>
+      <text x="308" y="244" class="dg-t">Error annotation</text>
+      <text x="290" y="267" class="dg-s">Mark each word with prob. p = WER;</text>
+      <text x="290" y="282" class="dg-s">delete or substitute, per real ASR mix</text>
+
+      <rect x="552" y="218" width="292" height="80" rx="8" class="dg-box dg-vi"/>
+      <circle cx="574" cy="240" r="10" fill="#c8303a"/><text x="574" y="244" text-anchor="middle" class="dg-num">6</text>
+      <text x="592" y="244" class="dg-t dg-t-vi">Phonetic corruption</text>
+      <text x="574" y="267" class="dg-s">Draw the replacement from the top-k (k=5) neighbours</text>
+      <text x="574" y="282" class="dg-s">by softmax over cosine similarity, temperature &#964;=0.5</text>
+
+      <rect x="876" y="218" width="220" height="80" rx="8" class="dg-box dg-vi-fill"/>
+      <text x="986" y="248" text-anchor="middle" class="dg-t dg-t-vi">Noisy training pair</text>
+      <text x="986" y="270" text-anchor="middle" class="dg-s">corrupted Vietnamese +</text>
+      <text x="986" y="285" text-anchor="middle" class="dg-s">unchanged English target</text>
+
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M236,258 H263"/>
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M520,258 H547"/>
+      <path class="dg-ar" marker-end="url(#pi-a)" d="M844,258 H871"/>
+      <path class="dg-ar-vi" marker-end="url(#pi-av)" d="M986,140 V213" stroke-dasharray="5 4"/>
+      <text x="1000" y="180" class="dg-lbl" style="fill:#c8303a">phonetic neighbours</text>
+
+      <rect x="8" y="334" width="11" height="11" rx="2.5" fill="#fff" stroke="#2f4a7d" stroke-width="1.5"/>
+      <text x="25" y="343" class="dg-lbl">Clean text</text>
+      <rect x="128" y="334" width="11" height="11" rx="2.5" fill="#fff" stroke="#c8303a" stroke-width="1.5"/>
+      <text x="145" y="343" class="dg-lbl">Corrupted text</text>
+      <rect x="266" y="334" width="11" height="11" rx="2.5" fill="#f4f6f9" stroke="#8a93a3" stroke-width="1.5"/>
+      <text x="283" y="343" class="dg-lbl">Processing step</text>
+      <rect x="410" y="334" width="11" height="11" rx="2.5" fill="#eaf5ef" stroke="#1f7a52" stroke-width="1.5"/>
+      <text x="427" y="343" class="dg-lbl">Reusable artefact</text>
+
+      <text x="8" y="380" class="dg-s" style="font-weight:700;fill:#4a5460">Where the baselines differ:</text>
+      <text x="176" y="380" class="dg-s">random augmentation draws the replacement from a frequency-weighted syllable list, ignoring pronunciation; MEDSAGE asks an LLM to write it.</text>
+      </svg>
