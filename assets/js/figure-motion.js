@@ -1,5 +1,5 @@
 // Shared interaction physics for the article's two 3D illustrations.
-window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoothInput = true }) => {
+window.createFigureMotion = ({ surface, slider, view, render, smoothInput = true }) => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const initialValue = Number(slider.value);
   const minimum = Number(slider.min);
@@ -12,12 +12,10 @@ window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoot
   let drag = null;
   let frame = null;
   let lastTime = 0;
-  let replaying = false;
   let visible = true;
   const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
   const paint = () => {
-    if (replaying) slider.value = String(value);
     render(value);
   };
 
@@ -52,7 +50,6 @@ window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoot
     if (!movingValue) { value = target; speed = 0; }
     paint();
     if (movingValue || movingView) wake();
-    else replaying = false;
   };
 
   const wake = () => {
@@ -63,7 +60,6 @@ window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoot
 
   slider.addEventListener('input', () => {
     target = Number(slider.value);
-    replaying = false;
     if (preference.matches || !smoothInput) { value = target; speed = 0; paint(); }
     else wake();
   });
@@ -101,20 +97,6 @@ window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoot
   surface.addEventListener('pointercancel', release);
   surface.addEventListener('lostpointercapture', release);
 
-  const replay = document.createElement('button');
-  replay.type = 'button';
-  replay.textContent = 'Replay';
-  replay.setAttribute('aria-label', replayLabel);
-  replay.addEventListener('click', () => {
-    target = replaying ? target : Number(slider.value) || initialValue;
-    value = preference.matches ? target : minimum;
-    speed = 0;
-    replaying = true;
-    paint();
-    wake();
-  });
-  slider.parentElement.appendChild(replay);
-
   const settle = () => {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
@@ -123,7 +105,6 @@ window.createFigureMotion = ({ surface, slider, view, render, replayLabel, smoot
     drag = null;
     surface.style.cursor = 'grab';
     paint();
-    replaying = false;
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); });
   preference.addEventListener('change', settle);

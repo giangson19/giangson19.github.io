@@ -39,7 +39,7 @@ Selected papers:
 
 I am a PhD student at [CCDS](https://ntu.edu.sg/computing/), <a href="https://www.ntu.edu.sg/"><strong style="color: inherit">Nanyang Technological University</strong></a>. I am advised by <a class="supervisor-link" href="https://personal.ntu.edu.sg/wangwy/">Asst. Prof. Wenya Wang</a> and co-advised by <a href="https://raihanjoty.github.io/">Assoc. Prof. Shafiq Joty</a>.
 
-From 2025 to 2026, I was a Research Assistant at [VinUniversity](https://vinuni.edu.vn/) with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/). Before that, I was an intern at [AUMOVIO-NTU Corporate Lab](https://www.ntu.edu.sg/ancl).
+From 2025 to 2026, I was a Research Assistant at [VinUniversity](https://vinuni.edu.vn/) with [Asst. Prof. Le Duy Dung](https://andrew-dungle.github.io/) and [Prof. Wray Buntine](https://vinuni.edu.vn/people/wray-buntine-phd/). Before that, I was an intern at [AUMOVIO-NTU Corporate Lab](https://www.ntu.edu.sg/ancl).
 
 I received my Master's degree in Data Science from NTU in 2025, where I was a [Class Champion](https://www.ntu.edu.sg/computing/news-events/news/detail/nguyen-giang-son--from-finance-to-future-facing-ai) graduate and a [Vingroup Scholar](https://scholarships.vinuni.edu.vn/).
 

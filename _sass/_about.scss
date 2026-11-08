@@ -35,18 +35,6 @@
   .lens-sweep { animation: none; }
 }
 
-@keyframes home-lens-inspect {
-  0%, 12%, 100% { transform: translate(0, 0); }
-  36%, 46% { transform: translate(-5px, -2px); }
-  70%, 80% { transform: translate(3px, 1px); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body.home-page .about-page .post-header .home-emblem .lens-sweep {
-    animation: home-lens-inspect 8s ease-in-out 2 forwards;
-  }
-}
-
 // Folded tabs give the paper list a small, tactile accent.
 .about-page article > .clearfix > .intro-papers {
   --paper-marker-color: color-mix(in srgb, #df8088 35%, #ffffff);
@@ -268,7 +256,7 @@
 // Text treatment for the About page.
 .about-page {
   .post-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-section);
   }
 
   .post-title {
@@ -291,7 +279,7 @@
     color: var(--global-text-color);
     font-size: 1rem;
     line-height: 1.68;
-    margin-bottom: 1.45rem;
+    margin-bottom: var(--space-paragraph);
   }
 
   article a {

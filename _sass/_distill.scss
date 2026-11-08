@@ -126,7 +126,7 @@ d-article {
   }
 
   p {
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-paragraph);
   }
 
   h1,
@@ -135,8 +135,8 @@ d-article {
     font-weight: 600 !important;
     letter-spacing: -0.015em !important;
     color: var(--venue-tag-color) !important;
-    margin-top: 1.6rem !important;
-    margin-bottom: 0.55rem !important;
+    margin-top: var(--space-section) !important;
+    margin-bottom: 0.75rem !important;
     line-height: 1.3 !important;
     border-bottom: 1px solid var(--global-divider-color) !important;
     padding-bottom: 0.3rem !important;
@@ -147,8 +147,8 @@ d-article {
     font-weight: 600 !important;
     letter-spacing: -0.01em !important;
     color: var(--venue-tag-color) !important;
-    margin-top: 1.25rem !important;
-    margin-bottom: 0.45rem !important;
+    margin-top: var(--space-paragraph) !important;
+    margin-bottom: 0.75rem !important;
     line-height: 1.35 !important;
     border-bottom: none !important;
   }
