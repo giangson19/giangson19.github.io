@@ -12,15 +12,9 @@
   text { font-family: inherit; }
   h4 { font-size: 14px; margin: 10px 0 4px; color: #181C62; font-weight: 700; }
   .ctrl {
-    display: grid; grid-template-columns: minmax(0, 1fr) 4ch auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) 4ch;
     align-items: center; gap: 4px 12px; font-size: 14px; margin: 12px 0;
   }
-  .ctrl button {
-    border: 1px solid #d7d1c8; border-radius: 4px; background: transparent;
-    color: #D71440; padding: 6px 10px; min-height: 44px; font: inherit; cursor: pointer;
-  }
-  .ctrl button:hover { background: #fdf2f4; }
-  .ctrl button:focus-visible { outline: 2px solid #D71440; outline-offset: 2px; }
   .ctrl input { width: 100%; min-width: 0; min-height: 44px; margin: 0; accent-color: #D71440; }
   .ctrl label { grid-column: 1 / -1; font-weight: 600; color: #181C62; }
   .ctrl output { text-align: right; font-variant-numeric: tabular-nums; color: #181C62; }
@@ -145,7 +139,6 @@ Qwen and Llama change little.</p>
   }
   createFigureMotion({
     surface: toy, slider, view, render: draw,
-    replayLabel: "Replay the effect of a massive dimension",
     smoothInput: false
   });
 
