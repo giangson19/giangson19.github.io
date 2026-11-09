@@ -214,22 +214,11 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 }
 
 .about-page .research-disclosure {
-  cursor: pointer;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
+  color: var(--global-theme-color);
+  cursor: text;
+  text-decoration: none;
 
-  &:hover { text-decoration-style: solid; }
   &:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-  .disclosure-marker {
-    display: inline-block;
-    margin-left: 0.2em;
-    font-size: 0.75em;
-    text-decoration: none;
-  }
-
-  &[aria-expanded="true"] .disclosure-marker { transform: rotate(90deg); }
 }
 
 // Section titles
@@ -767,19 +756,50 @@ body.home-page {
   }
 
   .about-page article > .clearfix > p:has(+ .intro-papers) {
-    color: var(--global-text-color-light);
+    color: var(--global-text-color);
     font-weight: 500;
   }
 
   .about-page article > .clearfix > .intro-papers {
     margin-bottom: var(--space-section);
 
+    .home-paper-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+      margin-left: 0.5rem;
+      font-family: var(--style-ui-font);
+      font-size: 0.8rem;
+
+      a {
+        color: var(--style-structure-color);
+        border-bottom: 0;
+        text-decoration: none;
+        text-underline-offset: 0.2em;
+
+        &:hover, &:focus-visible { text-decoration: underline; }
+        &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+      }
+    }
+
     > li {
       --paper-marker-color: color-mix(in srgb, var(--style-structure-color) 50%, var(--global-bg-color));
       color: var(--global-text-color-light);
-      margin-bottom: 1rem;
+      margin-bottom: 0.375rem;
 
       strong { color: var(--global-text-color); }
+
+      strong > a {
+        color: var(--style-structure-color);
+        font-weight: 400;
+        border-bottom: 0;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+
+        &:hover, &:focus-visible { text-decoration: underline; }
+      }
 
       &:nth-child(even) {
         --paper-marker-color: color-mix(in srgb, var(--style-structure-color) 50%, var(--global-bg-color));
