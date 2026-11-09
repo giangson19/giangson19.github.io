@@ -28,7 +28,7 @@ latest_posts:
 
 My research interest is in understanding LLMs via <button type="button" class="keyword-highlight research-disclosure" aria-expanded="false" aria-controls="research-note">mechanistic interpretability</button>.
 
-<p id="research-note" hidden> I am specifically keen on developing rigorous explanations of model components and representations by mapping them to human-understandable mechanisms or concepts and characterizing their causal role in model behavior. I have a hunch that such explanations can enable precise control over model outputs.</p>
+<p id="research-note" hidden> I am specifically keen on developing rigorous explanations of model components and representations by mapping them to human-understandable mechanisms or concepts and characterizing their causal role in model behavior. I have a hunch that such explanations can enable precise control over LLMs.</p>
 
 Selected papers:
 
