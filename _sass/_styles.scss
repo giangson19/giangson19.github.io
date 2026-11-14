@@ -365,72 +365,91 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   }
 }
 
-// Distinct cues for authorship, venue, and the resource group.
+// Title above the venue and full author list, with resources on their own line.
 .publications-page {
-  --archive-thumbnail-width: 8rem;
+  --archive-thumbnail-width: 5.5rem;
 
   #{$pub-li} {
+    > .row > .col:not(.preview-col) {
+      font-family: var(--style-ui-font);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .title {
+      display: block;
+      color: var(--global-text-color);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: inherit;
+      margin: 0 0 0.15rem;
+    }
+
+    .abbr.venue-label {
+      display: inline;
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+
+      abbr.venue-text {
+        color: color-mix(in srgb, var(--style-structure-color) 70%, var(--global-text-color-light)) !important;
+        font-style: italic;
+        font-weight: 400;
+        white-space: normal;
+      }
+    }
+
     .author {
-      margin-top: 0.35rem;
-      font-family: var(--style-body-font);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      display: inline;
+      margin: 0;
+      color: var(--global-text-color-light);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
     }
 
     .self-author {
-      color: var(--style-structure-color);
-      font-weight: 500;
+      color: var(--global-text-color);
+      font-weight: 400;
       font-style: italic;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
       white-space: nowrap;
     }
 
     .venue-and-links {
-      gap: 0.3rem 0.5rem;
-      margin-top: 0.15rem;
-
-      .abbr abbr.venue-text {
-        display: inline;
-        padding: 0;
-        border-radius: 0;
-        color: color-mix(in srgb, var(--publication-venue-color) 65%, var(--global-text-color-light)) !important;
-        background: transparent !important;
-        font-weight: 500;
-
-        &.venue-arxiv {
-          color: color-mix(in srgb, var(--publication-preprint-color) 65%, var(--global-text-color-light)) !important;
-        }
-      }
+      display: block;
+      margin-top: 0.35rem;
 
       .links {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 0.25rem 0.5rem;
-        flex: 1 1 14rem;
-        margin-top: 0;
-        padding-left: 0.5rem;
-        border-left: 1px solid var(--global-divider-color);
+        gap: 0.15rem 0.85rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
 
         a.btn {
-          color: color-mix(in srgb, var(--global-theme-color) 65%, var(--global-text-color-light));
-
-          &:hover, &:focus-visible {
-            color: var(--global-theme-color);
-          }
+          color: var(--global-theme-color);
+          line-height: 1.75;
         }
       }
+    }
+
+    .publication-note {
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      opacity: 1;
     }
   }
 }
 
 @media (max-width: 575.98px) {
-  .publications-page { --archive-thumbnail-width: 5rem; }
-
-  .publications-page #{$pub-li} .venue-and-links .links {
-    flex-basis: 100%;
-    padding-left: 0;
-    border-left: 0;
-  }
+  .publications-page #{$pub-li} > .row > .preview-col { display: none; }
 }
 
 /*******************************************************************************

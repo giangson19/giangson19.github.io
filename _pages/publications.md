@@ -5,6 +5,7 @@ title: Publications
 # description: coming soon.
 nav: true
 nav_order: 2
+publication_index: true
 ---
 <div class="post publications-page">
   <h1 class="sr-only">{{ page.title }}</h1>

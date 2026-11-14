@@ -54,14 +54,19 @@
         {{ entry.title }}
       {% endif %}
     </div>
+    {% if page.publication_index %}
+      {% include publication_venue.liquid %}
+    {% endif %}
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
 
       {% assign author_array_limit = author_array_size %}
-      {% if site.max_author_limit and author_array_size > site.max_author_limit %}
-        {% assign author_array_limit = site.max_author_limit %}
-      {% endif %}
+      {% unless page.publication_index %}
+        {% if site.max_author_limit and author_array_size > site.max_author_limit %}
+          {% assign author_array_limit = site.max_author_limit %}
+        {% endif %}
+      {% endunless %}
 
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
@@ -74,9 +79,11 @@
         {%- endif -%}
         {%- if forloop.length > 1 -%}
           {% if forloop.first == false -%}
-            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
+            {%- if page.publication_index or forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
           {%- endif %}
-          {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
+          {%- unless page.publication_index -%}
+            {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
+          {%- endunless -%}
         {% endif %}
         {%- if author_is_self -%}
           <span class="self-author">
@@ -87,6 +94,7 @@
           {{- author.first }}
           {{ author_last_html -}}
         {%- endif -%}
+        {%- if page.publication_index and forloop.last %}.{% endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
@@ -137,26 +145,9 @@
 
     <!-- Venue and paper links -->
     <div class="venue-and-links">
-      {% if entry.abbr %}
-        <div class="abbr venue-label">
-          {% assign abbr_label = entry.abbr %}
-          {% assign abbr_type = entry.abbr | downcase %}
-          {% if abbr_type == 'arxiv' %}
-            {% assign abbr_label = 'Preprint' %}
-          {% endif %}
-          {% if entry.year %}
-            {% assign short_year = entry.year | append: '' | slice: -2, 2 %}
-            {% assign abbr_label = abbr_label | append: " '" | append: short_year %}
-          {% endif %}
-          <abbr class="venue-text venue-{{ entry.abbr | downcase }}">
-            {% if site.data.venues[entry.abbr] and site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ abbr_label }}</a>
-            {% else %}
-              {{- abbr_label -}}
-            {% endif %}
-          </abbr>
-        </div>
-      {% endif %}
+      {% unless page.publication_index %}
+        {% include publication_venue.liquid %}
+      {% endunless %}
       <!-- Links/Buttons -->
       <div class="links">
         {% if entry.proceedings or entry.doi %}
