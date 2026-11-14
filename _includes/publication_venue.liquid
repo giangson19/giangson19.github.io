@@ -13,9 +13,6 @@
         {% assign abbr_label = abbr_label | append: " '" | append: short_year %}
       {% endif %}
     {% endif %}
-    {% if page.publication_index %}
-      {% assign abbr_label = abbr_label | prepend: '(' | append: ')' %}
-    {% endif %}
     <abbr class="venue-text venue-{{ entry.abbr | downcase }}">
       {%- if site.data.venues[entry.abbr] and site.data.venues[entry.abbr].url -%}
         <a href="{{ site.data.venues[entry.abbr].url }}">{{ abbr_label }}</a>
