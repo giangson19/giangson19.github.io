@@ -391,7 +391,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
       display: inline;
       margin: 0;
       font-family: inherit;
-      font-size: inherit;
+      font-size: 0.85rem;
       line-height: inherit;
 
       abbr.venue-text {
@@ -407,7 +407,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
       margin: 0;
       color: var(--global-text-color-light);
       font-family: inherit;
-      font-size: inherit;
+      font-size: 0.85rem;
       line-height: inherit;
     }
 
