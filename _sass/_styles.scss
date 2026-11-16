@@ -137,7 +137,7 @@ h1, h2, h3, h4, .post-title {
     text-decoration: none;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
-    color: var(--style-structure-color);
+    color: var(--home-blue-link-color, var(--style-structure-color));
     &:hover, &:focus-visible { text-decoration: underline; }
   }
 }
@@ -700,6 +700,12 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 
 // Homepage details share the site-wide paper, ink, and NTU accent palette.
 body.home-page {
+  --home-blue-link-color: #416aac;
+
+  html[data-theme="dark"] & {
+    --home-blue-link-color: #{mix(#ffffff, #416aac, 50%)};
+  }
+
   > .container[role="main"] {
     // Keep the 43rem text column centered, with Bootstrap's padding outside it.
     // Avoid calc(): production minification removes its required operator spaces.
@@ -792,7 +798,7 @@ body.home-page {
       font-size: 0.8rem;
 
       a {
-        color: var(--style-structure-color);
+        color: var(--home-blue-link-color);
         border-bottom: 0;
         text-decoration: none;
         text-underline-offset: 0.2em;
@@ -810,7 +816,7 @@ body.home-page {
       strong { color: var(--global-text-color); }
 
       strong > a {
-        color: var(--style-structure-color);
+        color: var(--home-blue-link-color);
         font-weight: 400;
         border-bottom: 0;
         text-decoration: underline;
@@ -1055,6 +1061,12 @@ $supervisor-palettes: (
     html[data-theme="dark"] & {
       --person-link-color: #{mix(#ffffff, nth($palette, 1), 50%)};
       --person-link-hover: #{mix(#ffffff, nth($palette, 1), 70%)};
+    }
+
+    // Match the homepage's other blue links in both themes.
+    body.home-page & {
+      --person-link-color: var(--home-blue-link-color);
+      --person-link-hover: var(--home-blue-link-color);
     }
   }
 }
