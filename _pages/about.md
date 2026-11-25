@@ -32,8 +32,13 @@ My research interest is in understanding LLMs via <button type="button" class="k
 
 Selected papers:
 
-- **["Not" is Not Lost in Translation](https://arxiv.org/abs/2610.32281)** (preprint '26) <span class="home-paper-links"><a href="{% post_url 2026-10-17-massive-activations-gemma-3 %}">Notes</a></span>
-- **[Recurrence Is Not Enough](https://aclanthology.org/2026.blackboxnlp-1.61)** (BlackBoxNLP '26) <span class="home-paper-links"><a href="{% post_url 2026-03-27-into-the-sae-verse %}">Notes</a></span>
+{% assign massive_activations_post = site.posts | where: "path", "_posts/2026-10-17-massive-activations-gemma-3.md" | first %}
+{% assign sae_post = site.posts | where: "path", "_posts/2026-03-27-into-the-sae-verse.md" | first %}
+
+- **["Not" is Not Lost in Translation](https://arxiv.org/abs/2610.32281)** (preprint '26)
+  {% if massive_activations_post %}<span class="home-paper-post">Related writing: <a href="{{ massive_activations_post.url | relative_url }}">{{ massive_activations_post.title | escape }}</a></span>{% endif %}
+- **[Recurrence Is Not Enough](https://aclanthology.org/2026.blackboxnlp-1.61)** (BlackBoxNLP '26)
+  {% if sae_post %}<span class="home-paper-post">Related writing: <a href="{{ sae_post.url | relative_url }}">{{ sae_post.title | escape }}</a></span>{% endif %}
 {: .intro-papers role="list"}
 
 ---
