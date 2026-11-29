@@ -780,6 +780,23 @@ body.home-page {
     }
   }
 
+  .about-page article > .clearfix {
+    > p { font-weight: 350; }
+
+    > p a,
+    > .intro-papers a {
+      border-bottom: 0;
+      text-decoration: none;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+
+      &:hover, &:focus-visible { text-decoration-line: underline; }
+      &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+    }
+
+    > p a { font-weight: 600; }
+  }
+
   .about-page article > .clearfix > p:has(+ .intro-papers) {
     color: var(--global-text-color);
     font-weight: 500;
@@ -796,16 +813,7 @@ body.home-page {
       line-height: 1.4;
       color: var(--global-text-color-light);
 
-      a {
-        color: inherit;
-        border-bottom: 0;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.2em;
-
-        &:hover, &:focus-visible { color: var(--home-blue-link-color); }
-        &:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-      }
+      a { color: var(--home-blue-link-color); }
     }
 
     > li {
@@ -818,12 +826,6 @@ body.home-page {
       strong > a {
         color: var(--home-blue-link-color);
         font-weight: 400;
-        border-bottom: 0;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.2em;
-
-        &:hover, &:focus-visible { text-decoration: underline; }
       }
 
       &:nth-child(even) {
