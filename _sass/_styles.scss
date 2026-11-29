@@ -9,7 +9,7 @@
 $pub-li: ".publications ol.bibliography li";
 
 :root {
-  --global-bg-color: #faf7f1;
+  --global-bg-color: #fcfaf6;
   --global-text-color: #1a1a1a;
   --global-text-color-light: #6b6b6b;
   --global-theme-color: #{$ntu-red};
@@ -38,7 +38,7 @@ $pub-li: ".publications ol.bibliography li";
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #12131c;
+  --global-bg-color: #15161c;
   --global-text-color: #e8e6e3;
   --global-text-color-light: #9a9aa6;
   --global-theme-color: #ff5c7f;
