@@ -5,7 +5,7 @@
     {% if abbr_type == 'arxiv' %}
       {% assign abbr_label = 'Preprint' %}
     {% endif %}
-    {% if entry.year %}
+    {% if entry.year and abbr_type != 'arxiv' %}
       {% if page.publication_index %}
         {% assign abbr_label = abbr_label | append: ' ' | append: entry.year %}
       {% else %}
