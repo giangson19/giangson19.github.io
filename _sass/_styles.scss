@@ -378,10 +378,10 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 
     .title {
       display: block;
-      color: var(--global-text-color);
+      color: #{$ntu-light-blue};
       font-family: inherit;
       font-size: inherit;
-      font-weight: 700;
+      font-weight: 400;
       letter-spacing: 0;
       line-height: inherit;
       margin: 0 0 0.15rem;
@@ -442,7 +442,8 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
 
     .publication-note {
       margin-top: 0.35rem;
-      font-size: 0.8rem;
+      font-size: 0.65rem;
+      font-style: italic;
       opacity: 1;
     }
   }
