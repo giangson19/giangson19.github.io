@@ -54,9 +54,6 @@
         {{ entry.title }}
       {% endif %}
     </div>
-    {% if page.publication_index %}
-      {% include publication_venue.liquid %}
-    {% endif %}
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -145,9 +142,7 @@
 
     <!-- Venue and paper links -->
     <div class="venue-and-links">
-      {% unless page.publication_index %}
-        {% include publication_venue.liquid %}
-      {% endunless %}
+      {% include publication_venue.liquid %}
       <!-- Links/Buttons -->
       <div class="links">
         {% if entry.proceedings or entry.doi %}

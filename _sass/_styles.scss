@@ -365,7 +365,7 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
   }
 }
 
-// Title above the venue and full author list, with resources on their own line.
+// Title and full author list above the venue and resources.
 .publications-page {
   --archive-thumbnail-width: 5.5rem;
 
@@ -388,7 +388,6 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
     }
 
     .abbr.venue-label {
-      display: inline;
       margin: 0;
       font-family: inherit;
       font-size: 0.85rem;
@@ -403,7 +402,6 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
     }
 
     .author {
-      display: inline;
       margin: 0;
       color: var(--global-text-color-light);
       font-family: inherit;
@@ -421,22 +419,11 @@ blockquote:not(.block-tip):not(.block-warning):not(.block-danger) {
     }
 
     .venue-and-links {
-      display: block;
+      gap: 0.15rem 0.85rem;
       margin-top: 0.35rem;
 
-      .links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.15rem 0.85rem;
-        margin: 0;
-        padding: 0;
-        border: 0;
-
-        a.btn {
-          color: var(--global-theme-color);
-          line-height: 1.75;
-        }
+      .links a.btn {
+        line-height: 1.75;
       }
     }
 
