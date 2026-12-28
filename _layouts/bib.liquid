@@ -208,9 +208,11 @@
       </div>
     </div>
 
-    {% if entry.note %}
+    {% assign shared_note = site.data.publication_notes[entry.key] | escape %}
+    {% assign publication_note = shared_note | default: entry.note %}
+    {% if publication_note %}
       <div class="publication-note">
-        {{ entry.note | strip }}
+        {{ publication_note | strip }}
       </div>
     {% endif %}
 
