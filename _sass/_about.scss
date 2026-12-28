@@ -78,6 +78,22 @@
   }
 }
 
+.home-paper-popover {
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+
+  .arrow { display: none; }
+
+  .popover-body {
+    padding: 0.3rem 0.5rem;
+    overflow-x: auto;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--global-text-color) 76%, var(--global-bg-color));
+  }
+}
+
 // Optional inline link in the page subtitle/header
 .about-page .desc a {
   display: inline;
