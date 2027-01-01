@@ -154,9 +154,6 @@
         {% if entry.code %}
           <span class="publication-action"><a href="{{ entry.code }}" class="action-code btn btn-sm z-depth-0" aria-label="Code">[Code]</a></span>
         {% endif %}
-        {% if entry.website %}
-          <span class="publication-action"><a href="{{ entry.website }}" class="action-website btn btn-sm z-depth-0" aria-label="Project">[Project]</a></span>
-        {% endif %}
         {% if entry.award %}
           <span class="publication-action"><a class="award action-award btn btn-sm z-depth-0" role="button">[{%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}]</a></span>
         {% endif %}
